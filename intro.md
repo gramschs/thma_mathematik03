@@ -10,9 +10,11 @@ site:
 
 TH Mannheim
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 ### Vorlesungsskript Mathematik 3
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 ![Mathematics](title.png)
 

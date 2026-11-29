@@ -133,7 +133,8 @@ und die konstante Lösung $u = 0$. Nach der Resubstitution sind das
 $y = -x - \frac{1}{x + C}$ und die Gerade $y = -x$. Die Gerade bestätigen wir
 sofort durch Einsetzen, denn $y' = -1$ und $(x - x)^2 - 1 = -1$.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Trennung der Variable nach vorheriger Substitution" von Prof. Hielscher (TH Mannheim)
 <iframe width="927" height="588"
 src="https://www.youtube.com/embed/A0Cg4tRNrfI?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
@@ -150,7 +151,8 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
 picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
 allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Wie hilft die Substitution $u = y/x$?
 

@@ -37,7 +37,8 @@ Exponentialfunktion $A\,e^{-ax}$, und in der Lösungsformel aus Kapitel 10.2
 werden die beiden Faktoren $e^{\int f(x)\,dx}$ und $e^{-\int f(x)\,dx}$ zu
 $e^{ax}$ und $e^{-ax}$. Nur das Integral über die Störfunktion bleibt übrig.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 ```{admonition} Was ist ... die Lösungsformel bei konstanten Koeffizienten?
 :class: note
 Die allgemeine Lösung der linearen DGL $y' + a\,y = g(x)$ mit einer
@@ -49,7 +50,8 @@ y = \underbrace{A\,e^{-ax}}_{y_h} +
 \qquad A \in \mathbb{R}.
 \end{equation*}
 ```
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Als erste Probe nehmen wir $y' + 2y = 4$ aus Kapitel 9. Mit $a = 2$ und
 $g(x) = 4$ ist $\int 4\,e^{2x}\,dx = 2\,e^{2x}$, und mit dem Faktor $e^{-2x}$
@@ -140,7 +142,8 @@ partikuläre Lösung wie mit der Lösungsformel, nur ohne partielle Integration.
 Einen Ansatz, der die Bauart der Störfunktion nachahmt, nennen wir **Ansatz vom
 Typ der rechten Seite**.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{admonition} Welcher Ansatz passt zu welcher Störfunktion?
 :class: note
 Für die DGL $y' + a\,y = g(x)$ mit einer Konstanten $a$ finden wir eine
@@ -158,7 +161,8 @@ Funktionen, auch wenn $\alpha$ oder $\beta$ null ist. Ist $g$ eine Summe
 solcher Funktionen, ist der Ansatz die Summe der Ansätze. Ist $g$ ein Produkt,
 ist der Ansatz das Produkt, etwa $(C_1x + C_0)\,e^{bx}$ für $x\,e^{bx}$.
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 Mit dieser Tabelle lösen wir ein Versprechen aus Kapitel 9.4 ein. Dort haben
 wir für $y' - y = x$ die partikuläre Lösung $-x - 1$ angegeben, ohne zu sagen,
@@ -179,7 +183,8 @@ Lösungsformel, weil wir nur ableiten und ein Gleichungssystem lösen. Die
 Lösungsformel brauchen wir bei variablen Koeffizienten und bei
 Störfunktionen, die in keiner Zeile der Tabelle stehen.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Lineare DGL 1. Ordnung mit konstanten Koeffizienten" von Prof. Hielscher (TH Mannheim)
 <iframe width="927" height="588"
 src="https://www.youtube.com/embed/AkJjvVmJuh8?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
@@ -196,7 +201,8 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
 picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
 allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Was passiert, wenn $g$ schon in $y_h$ steckt?
 

@@ -120,7 +120,8 @@ In der folgenden App können Sie den Startpunkt selbst wählen. Die Lösungskurv
 durch diesen Punkt erscheint sofort, und das Linienelement im Startpunkt ist
 rot hervorgehoben.
 
-<!-- markdownlint-disable MD033 -->
+% <!-- markdownlint-disable MD033 -->
+
 <div id="applet-container-750">
 
 <iframe
@@ -131,7 +132,8 @@ rot hervorgehoben.
 </iframe>
 
 </div>
-<!-- markdownlint-enable MD033 -->
+
+% <!-- markdownlint-enable MD033 -->
 
 Wie wir den Startpunkt auch wählen, die Lösungskurven kreuzen sich nie. Das
 passt zu unserer Beobachtung aus Kapitel 8.1, dass durch jeden Punkt der Ebene

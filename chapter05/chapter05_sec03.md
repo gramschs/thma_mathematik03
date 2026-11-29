@@ -123,7 +123,8 @@ Raum drehen. Schauen wir senkrecht auf sie, sehen wir ein Quadrat mit den Seiten
 $\vec{v}_1$ und $\vec{w}_2$ und der Diagonalen $\vec{v}_2$, denn auch
 $\vec{w}_2$ hat die Länge $\sqrt{1 + 4 + 4} = 3$.
 
-<!-- markdownlint-disable MD033 -->
+% <!-- markdownlint-disable MD033 -->
+
 <div id="applet-container-850">
 
 <iframe
@@ -134,7 +135,8 @@ $\vec{w}_2$ hat die Länge $\sqrt{1 + 4 + 4} = 3$.
 </iframe>
 
 </div>
-<!-- markdownlint-enable MD033 -->
+
+% <!-- markdownlint-enable MD033 -->
 
 Beim Rechnen mit der Projektion dürfen wir $\vec{w}$ im Bruch übrigens nicht
 kürzen. Zähler und Nenner sind Skalarprodukte, also Zahlen, und ein Bruch aus

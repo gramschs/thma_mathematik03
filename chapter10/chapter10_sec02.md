@@ -57,7 +57,8 @@ $e^{K} \cdot e^{-K} = 1$ hebt sich die Zahl $K$ heraus. Die Konstante des
 erzeugen, also einen Teil der homogenen Lösung. Weil wir $y_h$ ohnehin
 addieren, lassen wir auch sie weg.
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 ```{admonition} Was ist ... die Lösungsformel für lineare DGL 1. Ordnung?
 :class: note
 Die allgemeine Lösung der linearen DGL $y' + f(x)\,y = g(x)$ ist
@@ -71,7 +72,8 @@ e^{-\int f(x)\,dx}}_{y_p}, \qquad A \in \mathbb{R}.
 Für die Integrale genügt jeweils irgendeine Stammfunktion, eine
 Integrationskonstante ist nicht nötig.
 ```
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Für unser Beispiel $y' + \frac{1}{x}\,y = x$ ist $f(x) = \frac{1}{x}$ und
 $g(x) = x$. Eine Stammfunktion von $f$ ist $\ln|x|$, auf dem Intervall $x > 0$
@@ -93,7 +95,8 @@ Form $x\,y' + y = x^2$ ist die linke Seite nach der Produktregel die Ableitung
 $(x\,y)'$. Aus $(x\,y)' = x^2$ folgt durch Integrieren $x\,y = \frac{x^3}{3} +
 A$, und Teilen durch $x$ liefert wieder $y = \frac{A}{x} + \frac{x^2}{3}$.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Lineare Differentialgleichung (DGL) 1. Ordnung" von MathePeter
 <iframe width="927" height="521" src="https://www.youtube.com/embed/qwJPZHmNcIs"
 title="Lineare Differentialgleichung (DGL) 1. Ordnung" frameborder="0"
@@ -101,7 +104,8 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
 picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
 allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Wie legt ein Anfangswert die Konstante fest?
 

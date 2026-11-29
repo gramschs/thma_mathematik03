@@ -3,269 +3,306 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 11.1 Lineare ODE 2. Ordnung: wenn auch die Beschleunigung eine Rolle spielt
+# 11.1 Lineare DGL 2. Ordnung
 
-```{admonition} Dieses Kapitel wird gerade überarbeitet
-:class: warning
-Das Skript wird gerade an den neuen Zeitplan angepasst. Dieses Kapitel ist
-rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin können
-sich Aufbau und Inhalt noch ändern.
-```
-
-Die Wuppertaler Schwebebahn hängt wie ein Pendel an ihrer Schiene: Der
-Fahrwagen ist über ein Drehgelenk am Fahrwerk befestigt und kann seitlich
-ausschwingen. Bei einer Kurvenfahrt wird er durch die Zentripetalkraft aus der
-Ruhelage gedrückt und nimmt eine neue Gleichgewichtslage ein. Verlässt die
-Bahn die Kurve, pendelt der Wagen zurück. *Wie schnell schwingt er? Klingt die
-Schwingung vor der nächsten Haltestelle ab, oder schaukelt sie sich auf?* Solche
-Fragen lassen sich nicht mit einer ODE 1. Ordnung beantworten, denn die
-Beschleunigung des Wagens spielt eine entscheidende Rolle. Wir brauchen eine
-Gleichung, in der auch die zweite Ableitung der gesuchten Funktion auftritt.
+Mit Kapitel 10 haben wir den Teil über DGL 1. Ordnung abgeschlossen. Bei einer
+linearen DGL 2. Ordnung setzt sich die homogene Lösung aus zwei Funktionen
+zusammen statt aus einer. In diesem Kapitel sehen wir,
+warum das so ist und wie zwei Anfangswerte die beiden Konstanten festlegen.
+Dabei hilft uns wieder die lineare Algebra, vom Superpositionsprinzip bis zu
+den linearen Gleichungssystemen. Im Maschinenbau beschreiben lineare DGL
+2. Ordnung vor allem Schwingungen, etwa die einer Masse an einer Feder oder
+einer Welle, die sich elastisch verdreht.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie kennen die Definition einer **linearen ODE 2. Ordnung mit konstanten
-  Koeffizienten** der Form $y'' + ay' + by = g(x)$ mit $a, b \in \mathbb{R}$.
-* [ ] Sie können zu einer gegebenen inhomogenen linearen ODE 2. Ordnung die
-  **zugehörige homogene ODE** aufstellen.
-* [ ] Sie wissen, dass die allgemeine Lösung der inhomogenen ODE 2. Ordnung die
-  Struktur
-  \begin{equation*}
-  y_{\text{allgemein}} = y_h + y_p
-  \end{equation*}
-  hat, und dass $y_h$ zwei freie Konstanten $C_1$ und $C_2$ enthält.
-* [ ] Sie können eine **partikuläre Lösung** durch Einsetzen der beiden
-  Anfangswerte $y(x_0) = y_0$ und $y'(x_0) = v_0$ bestimmen.
+* [ ] Sie erkennen eine **lineare DGL 2. Ordnung mit konstanten
+  Koeffizienten** 
+  $$y'' + a\,y' + b\,y = g(x)$$ 
+  und können die zugehörige homogene DGL angeben.
+* [ ] Sie können mit dem Superpositionsprinzip begründen, warum jede
+  Linearkombination $C_1\,y_1 + C_2\,y_2$ zweier Lösungen der homogenen DGL
+  wieder eine Lösung ist.
+* [ ] Sie wissen, dass die allgemeine Lösung einer linearen DGL 2. Ordnung zwei
+  freie Konstanten enthält und als $y = y_h + y_p$ aufgebaut ist.
+* [ ] Sie können die beiden Konstanten aus zwei Anfangswerten $y(x_0)$ und
+  $y'(x_0)$ mit einem linearen Gleichungssystem bestimmen.
 ```
 
-## Wie entsteht eine ODE 2. Ordnung aus der Pendelbewegung?
+## Was macht eine DGL 2. Ordnung linear?
 
-Der Fahrwagen der Schwebebahn verhält sich bei kleinen Auslenkungen wie ein
-mathematisches Pendel der Länge $L$. Wir beschreiben seine Lage durch den
-Auslenkungswinkel $\varphi(t)$ zur Zeit $t$, gemessen von der senkrechten
-Ruhelage. Drei Kräfte bestimmen die Bewegung: die rücktreibende Komponente
-der Schwerkraft, eine Dämpfungskraft proportional zur Winkelgeschwindigkeit
-$\varphi'(t)$ (durch Luftwiderstand und mechanische Reibung) sowie eine
-mögliche äußere Störkraft $F(t)$, zum Beispiel durch Seitenwind.
+Eine lineare DGL **2. Ordnung** hat die Form
 
-Das zweite Newtonsche Gesetz für die Winkelbewegung liefert, mit der
-Kleinwinkelnäherung $\sin\varphi \approx \varphi$:
+$$y'' + f_1(x)\,y' + f_0(x)\,y = g(x),$$
 
-\begin{equation*}
-mL\,\varphi''(t) = -mg\,\varphi(t) - d\,\varphi'(t) + F(t).
-\end{equation*}
-
-Hier ist $m$ die Masse des Wagens, $g \approx 9.81~\text{m\,s}^{-2}$ die
-Erdbeschleunigung und $d \geq 0$ die Dämpfungskonstante. Division durch $mL$
-und die Abkürzungen $a = d/(mL)$, $b = g/L$ sowie $g(t) = F(t)/(mL)$ ergeben
+in der $y$, $y'$ und $y''$ nur einzeln und in der ersten Potenz vorkommen. Wir
+beschränken uns ab jetzt auf konstante Koeffizienten und schreiben dann $a$
+statt $f_1(x)$ und $b$ statt $f_0(x)$. Zwei solche DGL kennen wir schon,
+nämlich $y'' + 9y = 0$ mit $a = 0$ und $b = 9$ sowie $y'' = -\sin(x)$ mit
+$a = b = 0$ und der Störfunktion $-\sin(x)$. Als durchgehendes Beispiel
+betrachten wir in diesem Kapitel die DGL
 
 \begin{equation*}
-\varphi''(t) + a\,\varphi'(t) + b\,\varphi(t) = g(t).
+y'' + 3y' + 2y = 4.
 \end{equation*}
 
-Die gesuchte Funktion $\varphi$ und ihre ersten beiden Ableitungen treten
-ausschließlich zur ersten Potenz auf, multipliziert mit Konstanten. Das ist das
-Muster, das wir im gesamten Kapitel untersuchen.
+Die Koeffizienten sind $a = 3$ und $b = 2$, die Störfunktion ist die Konstante
+$g(x) = 4$. Die DGL ist also inhomogen, und ersetzen wir die Störfunktion
+durch null, erhalten wir die zugehörige homogene DGL $y'' + 3y' + 2y = 0$.
 
-```{admonition} Was ist ... eine lineare ODE 2. Ordnung mit konstanten Koeffizienten?
+Wir fassen die linke Seite als Vorschrift auf, die aus einer
+Funktion $y$ eine neue Funktion macht:
+
+\begin{equation*}
+L(y) = y'' + 3y' + 2y.
+\end{equation*}
+
+Probieren wir die Funktion $y = e^{-x}$ aus. Ihre Ableitungen sind
+$y' = -e^{-x}$ und $y'' = e^{-x}$, und damit ist
+
+\begin{equation*}
+L\big(e^{-x}\big) = e^{-x} - 3e^{-x} + 2e^{-x} = 0.
+\end{equation*}
+
+Die Funktion $e^{-x}$ löst also die homogene DGL. Woher wir sie kennen, bleibt
+vorerst ein Rätsel. Für die inhomogene DGL ist sie dagegen keine Lösung, denn
+rechts müsste $4$ stehen. Jede Lösung der homogenen DGL liefert auf der linken
+Seite null und kann die Störfunktion deshalb nicht erzeugen.
+
+*Warum heißt die DGL linear?* Die Vorschrift $L$ verhält sich wie eine lineare
+Abbildung aus Kapitel 4.2. Die Ableitung einer Summe ist die Summe der
+Ableitungen, und ein konstanter Faktor bleibt beim Ableiten erhalten, auch
+beim zweiten Ableiten. Deshalb gilt $L(y_1 + y_2) = L(y_1) + L(y_2)$ und
+$L(\alpha\,y) = \alpha\,L(y)$ für alle zweimal differenzierbaren Funktionen.
+Bei $y'' + y\,y' = 0$ ist das anders, denn dort werden $y$ und $y'$
+miteinander multipliziert, und bei $y'' + \sin(y) = 0$ steckt $y$ im Sinus.
+Beide DGL sind nichtlinear.
+
+```{admonition} Was ist ... eine lineare DGL 2. Ordnung mit konstanten Koeffizienten?
 :class: note
-Eine Gleichung der Form
+Eine DGL der Form
 
 \begin{equation*}
-y''(x) + a\,y'(x) + b\,y(x) = g(x), \quad a, b \in \mathbb{R},
+y'' + a\,y' + b\,y = g(x)
 \end{equation*}
 
-heißt **lineare gewöhnliche Differentialgleichung 2. Ordnung mit konstanten
-Koeffizienten**. Die Funktion $g(x)$ auf der rechten Seite heißt
-**Störfunktion**. Die Ordnung 2 gibt an, dass die höchste vorkommende Ableitung
-die zweite Ableitung $y''$ ist.
+mit Zahlen $a, b \in \mathbb{R}$ und einer stetigen Funktion $g$ auf einem
+Intervall $I$ heißt **lineare DGL 2. Ordnung mit konstanten Koeffizienten**.
+Sie ist homogen, wenn $g$ die Nullfunktion ist, sonst inhomogen. Die
+zugehörige homogene DGL lautet $y'' + a\,y' + b\,y = 0$.
 ```
 
-Für die Schwebebahn mit einer Pendellänge von $L = 3.0~\text{m}$ lautet die
-Gleichung ohne Dämpfung und ohne Störkraft konkret:
+Steht vor $y''$ eine Zahl ungleich eins, teilen wir zuerst durch sie. Aus
+$2y'' + 6y' + 4y = 8$ wird so unser Beispiel $y'' + 3y' + 2y = 4$, und die
+Störfunktion ist $4$, nicht $8$. Fehlt ein Term, ist sein Koeffizient null. Die
+DGL $y'' + 5y' = e^x$ hat also $a = 5$, $b = 0$ und die zugehörige homogene DGL
+$y'' + 5y' = 0$.
 
-\begin{equation*}
-\varphi''(t) +
-\underbrace{\frac{9.81~\text{m\,s}^{-2}}{3.0~\text{m}}}_{b\,=\,3.27~\text{s}^{-2}}
-\,\varphi(t) = 0.
-\end{equation*}
-
-Der Koeffizient $b = g/L \approx 3.27~\text{s}^{-2}$ ist das Quadrat der
-**Eigenkreisfrequenz** $\omega_0 = \sqrt{g/L} \approx 1.81~\text{rad\,s}^{-1}$.
-In der Technischen Mechanik und in der Schwingungslehre ist $\omega_0$ eine
-der zentralen Kenngrößen eines schwingfähigen Systems: Sie gibt an, wie schnell
-ein ungedämpftes Pendel ohne äußeren Antrieb schwingt.
-
-## Was unterscheidet die homogene von der inhomogenen ODE?
-
-*Was passiert, wenn kein Wind weht und der Wagen einfach aus einer Auslenkung
-losgelassen wird?* In diesem Fall ist die äußere Kraft null, also $g(t) = 0$.
-Die Gleichung lautet dann
-
-\begin{equation*}
-\varphi''(t) + a\,\varphi'(t) + b\,\varphi(t) = 0.
-\end{equation*}
-
-Diese Gleichung besitzt keine Störfunktion auf der rechten Seite und beschreibt
-eine **freie Schwingung**: Das System entwickelt sich ausschließlich aus seinen
-Anfangsbedingungen heraus. In Analogie zu Abschnitt 8.1 nennen wir sie die
-**zugehörige homogene ODE**. Man erhält sie, indem man in der inhomogenen
-Gleichung die Störfunktion durch null ersetzt. Sobald eine äußere Kraft wirkt,
-etwa ein periodischer Seitenwind $F(t) = F_0\sin(\Omega t)$, spricht man von
-einer **erzwungenen Schwingung** und die Gleichung ist **inhomogen**.
-
-Die Lösungsstruktur folgt demselben Superpositionsprinzip, das wir aus
-Kapitel 8 kennen:
-
-```{admonition} Was ist ... die allgemeine Lösung der inhomogenen ODE 2. Ordnung?
-:class: note
-Die allgemeine Lösung der inhomogenen linearen ODE 2. Ordnung
-$y'' + ay' + by = g(x)$ lautet
-
-\begin{equation*}
-y_{\text{allgemein}}(x) = y_h(x) + y_p(x),
-\end{equation*}
-
-wobei $y_h$ die allgemeine Lösung der zugehörigen homogenen ODE
-und $y_p$ eine partikuläre Lösung der inhomogenen ODE ist. Der homogene
-Anteil $y_h$ enthält zwei freie Konstanten $C_1, C_2 \in \mathbb{R}$.
-```
-
-Welche Bedingung $y_1$ und $y_2$ erfüllen müssen, damit $y_h = C_1 y_1 + C_2 y_2$
-wirklich alle Lösungen der homogenen ODE abdeckt, klärt Abschnitt 10.2.
-Die partikuläre Lösung $y_p$ der inhomogenen Gleichung wird in Kapitel 11
-bestimmt.
-
-## Warum brauchen wir jetzt zwei freie Konstanten?
-
-Bei einer ODE 1. Ordnung genügt eine Anfangsbedingung, um die Lösung
-eindeutig festzulegen: Wir geben den Wert der gesuchten Funktion zum Zeitpunkt
-$t_0$ vor, und die einzige Integrationskonstante ist bestimmt. Bei einer ODE
-2. Ordnung tritt die zweite Ableitung $y''$ auf, und zur eindeutigen Festlegung
-der Lösung müssen wir zusätzlich den Wert der ersten Ableitung $y'(t_0)$
-vorgeben. Diese zwei Vorgaben legen genau die zwei freien Konstanten $C_1$ und
-$C_2$ in $y_h$ fest.
-
-Für die Schwebebahn bedeutet das: Wir müssen den Auslenkungswinkel
-$\varphi(t_0)$ beim Verlassen der Kurve und die Winkelgeschwindigkeit
-$\varphi'(t_0)$ in diesem Moment vorgeben. Das ergibt ein **Anfangswertproblem**:
-
-\begin{equation*}
-y''(x) + a\,y'(x) + b\,y(x) = g(x),
-\quad y(x_0) = y_0,
-\quad y'(x_0) = v_0.
-\end{equation*}
-
-In der Strukturdynamik, einem wichtigen Teilgebiet des Maschinenbaus, ist genau
-das die Standardaufgabe: Die Bewegung eines schwingenden Bauteils wird aus
-vorgegebener Anfangslage und Anfangsgeschwindigkeit vorhergesagt. Beispiele
-reichen von Antriebswellen über Brücken bis eben zum Fahrwagen der Schwebebahn.
-
-## Wie bestimmt man die Konstanten aus Anfangsbedingungen?
-
-Wir kehren zur Schwebebahn zurück und berechnen die Anfangsbedingungen.
-Bei einer Kurvenfahrt mit $v = 60~\text{km/h} \approx 16.67~\text{m\,s}^{-1}$
-und Kurvenradius $R = 120~\text{m}$ hält der Wagen eine Gleichgewichtslage ein,
-in der Zentripetalkraft und rücktreibende Schwerkraftkomponente im Gleichgewicht
-stehen:
-
-\begin{equation*}
-\tan(\varphi_0) = \frac{v^2 / R}{g}
-= \frac{(16.67)^2}{120 \cdot 9.81}
-\approx 0.236
-\qquad \Rightarrow \qquad
-\varphi_0 \approx 0.231~\text{rad} \approx 13.3°.
-\end{equation*}
-
-Sobald die Bahn die Kurve verlässt, entfällt die Zentripetalkraft abrupt. Der
-Wagen schwingt aus der Auslenkung $\varphi_0$ heraus, zunächst ohne
-Anfangswinkelgeschwindigkeit. Die Anfangsbedingungen lauten daher
-
-\begin{equation*}
-\varphi(0) = 0.231~\text{rad},
-\qquad
-\varphi'(0) = 0~\text{rad\,s}^{-1}.
-\end{equation*}
-
-Wir werden in Abschnitt 10.3 systematisch zeigen, wie man die homogene Lösung
-findet. Als Vorschau: Für die ungedämpfte Schwebebahn-Gleichung
-$\varphi'' + \omega_0^2\,\varphi = 0$ lautet sie
-
-\begin{equation*}
-\varphi_h(t) = C_1\cos(\omega_0 t) + C_2\sin(\omega_0 t),
-\quad \omega_0 \approx 1.81~\text{rad\,s}^{-1},
-\end{equation*}
-
-mit $C_1, C_2\in\mathbb{R}$. Wir prüfen das durch Einsetzen. Zweimaliges Ableiten ergibt
-$\varphi_h'' = -\omega_0^2 C_1\cos(\omega_0 t) - \omega_0^2 C_2\sin(\omega_0 t)
-= -\omega_0^2\,\varphi_h$, also
-
-\begin{equation*}
-\varphi_h'' + \omega_0^2\,\varphi_h = -\omega_0^2\,\varphi_h + \omega_0^2\,\varphi_h = 0.
-\quad \checkmark
-\end{equation*}
-
-Nun setzen wir die Anfangsbedingungen ein. Aus $\varphi_h(0) = 0.231$ folgt:
-
-\begin{equation*}
-C_1\cos(0) + C_2\sin(0) = C_1 \stackrel{!}{=} 0.231
-\qquad \Rightarrow \qquad C_1 = 0.231.
-\end{equation*}
-
-Aus $\varphi_h'(0) = 0$ folgt:
-
-<!-- markdownlint-disable -->
-\begin{equation*}
--\omega_0 C_1\underbrace{\sin(0)}_{=\,0} +
-\omega_0 C_2\underbrace{\cos(0)}_{=\,1}
-= \omega_0 C_2
-\stackrel{!}{=} 0
-\qquad \Rightarrow \qquad C_2 = 0.
-\end{equation*}
-<!-- markdownlint-enable -->
-
-Die partikuläre Lösung des Anfangswertproblems lautet damit:
-
-\begin{equation*}
-\varphi(t) = 0.231\cdot\cos(1.81\,t).
-\end{equation*}
-
-Der Wagen schwingt mit der Periode $T = 2\pi / \omega_0 \approx 3.5~\text{s}$
-und konstanter Amplitude $0.231~\text{rad}$. *Ist das realistisch?* Ohne
-Dämpfung würde die Schwingung nie abklingen. Im realen Betrieb sorgt die
-Dämpfungskonstante $a > 0$ für ein Abklingen, und die Frage, ob der Wagen
-dabei überhaupt noch sichtbar schwingt oder direkt in die Ruhelage zurückgleitet,
-hängt vom Verhältnis von $a$ und $\omega_0$ ab. Genau diese Fallunterscheidung
-ist Thema der Abschnitte 10.3 und 10.4.
-
-<!-- markdownlint-disable -->
 ```{dropdown} Video "Lineare DGL 2. Ordnung (Teil 1)" von Prof. Hielscher (TH Mannheim)
-<iframe width="1106" height="702" src="https://www.youtube.com/embed/7XrIDsaySJA?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07" title="Lineare DGL 2. Ordnung mit konstanten
-Koeffizienten - Definition" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+<iframe width="927" height="588"
+src="https://www.youtube.com/embed/7XrIDsaySJA?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
+title="Lineare DGL 2. Ordnung mit konstanten Koeffizienten - Definition"
+frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture; web-share"
 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
 
-```{dropdown} Video "Lineare DGL 2. Ordnung (Teil 2)" von Prof. Hielscher (TH Mannheim)
-<iframe width="1106" height="702" src="https://www.youtube.com/embed/4h2x8hwFmvs?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07" title="Lineare DGL 2. Ordnung mit konstanten
-Koeffizienten - zum AWP und zur Lösungsstrategie" frameborder="0" allow="accelerometer;
-autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+## Warum lassen sich Lösungen addieren?
+
+Die Funktion $e^{-x}$ ist nicht die einzige Lösung der homogenen DGL. Auch
+$y = e^{-2x}$ passt, denn mit $y' = -2e^{-2x}$ und $y'' = 4e^{-2x}$ ist
+
+\begin{equation*}
+L\big(e^{-2x}\big) = 4e^{-2x} - 6e^{-2x} + 2e^{-2x} = 0.
+\end{equation*}
+
+*Was passiert, wenn wir die beiden Lösungen kombinieren?* Weil $L$ linear ist,
+dürfen wir die beiden Teile einzeln einsetzen. Für beliebige Zahlen $C_1$ und
+$C_2$ ergibt sich
+
+\begin{equation*}
+L\big(C_1\,e^{-x} + C_2\,e^{-2x}\big)
+= C_1\,L\big(e^{-x}\big) + C_2\,L\big(e^{-2x}\big)
+= C_1 \cdot 0 + C_2 \cdot 0 = 0.
+\end{equation*}
+
+Jede Linearkombination der beiden Lösungen ist also wieder eine Lösung der
+homogenen DGL. Das ist das Superpositionsprinzip, und es gilt für jede
+homogene lineare DGL. Bei einer homogenen linearen DGL 1. Ordnung genügte eine
+Grundlösung, deren Vielfache alle Lösungen bildeten. Jetzt haben wir zwei
+Grundlösungen und damit eine Schar mit zwei frei wählbaren Konstanten, so wie
+beim zweimaligen Integrieren von $y'' = -\sin(x)$ zwei Integrationskonstanten
+entstehen.
+
+Für die inhomogene DGL fehlt uns noch eine partikuläre Lösung. Weil die
+Störfunktion konstant ist, versuchen wir eine Konstante
+$y = c$. Beide Ableitungen sind null, und die DGL verlangt $2c = 4$, also
+$c = 2$. Zur Probe ist $L(2) = 0 + 0 + 2 \cdot 2 = 4$. Wieder dürfen wir wegen
+der Linearität die Teile einzeln einsetzen:
+
+\begin{equation*}
+L\big(C_1\,e^{-x} + C_2\,e^{-2x} + 2\big)
+= \underbrace{L\big(C_1\,e^{-x} + C_2\,e^{-2x}\big)}_{=\,0} + L(2)
+= 4.
+\end{equation*}
+
+Damit löst $y = C_1\,e^{-x} + C_2\,e^{-2x} + 2$ die inhomogene DGL für jede
+Wahl der beiden Konstanten. Außerdem ist die Differenz zweier Lösungen der
+inhomogenen DGL eine Lösung der homogenen DGL, denn
+$L(y_2 - y_1) = L(y_2) - L(y_1) = 4 - 4 = 0$. Der Aufbau der Lösung ist also
+derselbe wie bei den DGL 1. Ordnung in Kapitel 9.4.
+
+```{admonition} Wie ist die Lösung einer linearen DGL 2. Ordnung aufgebaut?
+:class: note
+Sind $y_1$ und $y_2$ Lösungen der homogenen DGL $y'' + a\,y' + b\,y = 0$, so
+ist auch jede Linearkombination
+
+\begin{equation*}
+y_h = C_1\,y_1 + C_2\,y_2, \qquad C_1, C_2 \in \mathbb{R},
+\end{equation*}
+
+eine Lösung. Ist $y_p$ eine partikuläre Lösung der inhomogenen DGL
+$y'' + a\,y' + b\,y = g(x)$, so löst $y = y_h + y_p$ die inhomogene DGL. Die
+allgemeine Lösung einer linearen DGL 2. Ordnung enthält zwei freie Konstanten,
+sofern keine der beiden Lösungen $y_1$, $y_2$ ein Vielfaches der anderen ist.
 ```
-<!-- markdownlint-enable -->
+
+Für unser Beispiel ist $y_1 = e^{-x}$, $y_2 = e^{-2x}$ und $y_p = 2$, also
+
+\begin{equation*}
+y = C_1\,e^{-x} + C_2\,e^{-2x} + 2, \qquad C_1, C_2 \in \mathbb{R}.
+\end{equation*}
+
+Zur Probe leiten wir zweimal ab und erhalten
+$y' = -C_1\,e^{-x} - 2C_2\,e^{-2x}$ sowie $y'' = C_1\,e^{-x} + 4C_2\,e^{-2x}$.
+In $y'' + 3y' + 2y$ sammeln wir die Terme mit $C_1$, das ergibt
+$(1 - 3 + 2)\,C_1\,e^{-x} = 0$, und die mit $C_2$, das ergibt
+$(4 - 6 + 2)\,C_2\,e^{-2x} = 0$. Übrig bleibt $2 \cdot 2 = 4$. Eine Frage ist
+allerdings noch offen. *Sind das wirklich alle Lösungen, oder gibt es Lösungen,
+die sich nicht aus $e^{-x}$ und $e^{-2x}$ zusammensetzen lassen?* Die Antwort
+hängt davon ab, welche beiden Grundlösungen wir wählen.
+
+## Wie legen zwei Anfangswerte die Konstanten fest?
+
+In Kapitel 8.2 haben wir für $y'' + 9y = 0$ gesehen, dass eine DGL 2. Ordnung
+zwei Bedingungen braucht, um aus der Schar eine einzige Lösung auszuwählen.
+Bei einem Anfangswertproblem geben wir den Funktionswert und die Steigung an
+derselben Stelle vor. Wir beginnen mit der homogenen DGL und fordern
+
+\begin{equation*}
+y'' + 3y' + 2y = 0, \qquad y(0) = 1, \qquad y'(0) = 0.
+\end{equation*}
+
+Die Kurve soll also bei $x = 0$ den Wert $1$ und eine waagerechte Tangente
+haben. Wir setzen $x = 0$ in $y_h = C_1\,e^{-x} + C_2\,e^{-2x}$ und in
+$y_h' = -C_1\,e^{-x} - 2C_2\,e^{-2x}$ ein. Wegen $e^0 = 1$ entsteht das lineare
+Gleichungssystem
+
+\begin{align*}
+C_1 + C_2 &= 1, \\
+-C_1 - 2C_2 &= 0.
+\end{align*}
+
+Addieren wir beide Gleichungen, folgt $-C_2 = 1$, also $C_2 = -1$ und
+$C_1 = 2$. Die spezielle Lösung lautet
+
+\begin{equation*}
+y = 2e^{-x} - e^{-2x}.
+\end{equation*}
+
+Zur Probe ist $y(0) = 2 - 1 = 1$, und mit $y' = -2e^{-x} + 2e^{-2x}$ ist
+$y'(0) = -2 + 2 = 0$. In Matrixschreibweise hat das
+Gleichungssystem die Koeffizientenmatrix
+
+\begin{equation*}
+\mathbf{A} = \begin{pmatrix} 1 & 1 \\ -1 & -2 \end{pmatrix}.
+\end{equation*}
+
+Die erste Zeile enthält die Werte von $e^{-x}$ und $e^{-2x}$ bei $x = 0$, die
+zweite Zeile ihre Ableitungen. Die Determinante ist
+$\det(\mathbf{A}) = -2 + 1 = -1 \neq 0$, die Matrix $\mathbf{A}$ ist also
+invertierbar. Damit hat das Gleichungssystem für jeden Startwert $y(0)$ und
+jede Startsteigung $y'(0)$ genau eine Lösung $C_1, C_2$. Die rechte Seite des
+Gleichungssystems hängt von den Anfangswerten ab, die Matrix dagegen nur von
+den beiden Grundlösungen.
+
+Jetzt lösen wir ein Anfangswertproblem für die inhomogene DGL, und zwar
+
+\begin{equation*}
+y'' + 3y' + 2y = 4, \qquad y(0) = 0, \qquad y'(0) = 0.
+\end{equation*}
+
+Dabei kommt es auf die Reihenfolge an. Wir setzen erst die allgemeine Lösung
+$y = C_1\,e^{-x} + C_2\,e^{-2x} + 2$ zusammen und passen danach die Konstanten
+an. Würden wir die Konstanten von $y_h$ schon an die gegebenen Anfangswerte
+anpassen und erst dann $y_p$ addieren, wären diese im Allgemeinen nicht mehr
+erfüllt. Einsetzen von $x = 0$
+ergibt
+
+\begin{align*}
+C_1 + C_2 + 2 &= 0, \\
+-C_1 - 2C_2 &= 0.
+\end{align*}
+
+Die Matrix ist wieder $\mathbf{A}$, nur die rechte Seite hat sich geändert. Aus
+der zweiten Gleichung folgt $C_1 = -2C_2$, eingesetzt in die erste
+$-C_2 + 2 = 0$. Also ist $C_2 = 2$ und $C_1 = -4$, und die spezielle Lösung
+lautet
+
+\begin{equation*}
+y = 2 - 4e^{-x} + 2e^{-2x}.
+\end{equation*}
+
+Zur Probe ist $y(0) = 2 - 4 + 2 = 0$, und mit $y' = 4e^{-x} - 4e^{-2x}$ ist
+$y'(0) = 4 - 4 = 0$. Die folgende Abbildung zeigt beide speziellen Lösungen.
+Die Lösung der homogenen DGL fällt vom Startwert $1$ auf null ab, die Lösung
+der inhomogenen DGL steigt von null auf den Wert $2$. Für große $x$ werden
+$e^{-x}$ und $e^{-2x}$ beliebig klein, und es bleibt die partikuläre Lösung
+$y_p = 2$ als Gleichgewicht übrig.
+
+```{figure} pics/awp_zweite_ordnung.svg
+---
+name: awp_zweite_ordnung
+---
+Darstellung der speziellen Lösungen von $y'' + 3y' + 2y = 0$ mit $y(0) = 1$,
+$y'(0) = 0$ und von $y'' + 3y' + 2y = 4$ mit $y(0) = 0$, $y'(0) = 0$.
+(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
+```
+
+Die beiden Bedingungen können auch an verschiedenen Stellen stehen, dann
+handelt es sich um ein Randwertproblem. Wir rechnen genauso,
+setzen also die beiden Stellen in die allgemeine Lösung ein und lösen das
+Gleichungssystem. Die Matrix enthält dann aber die Werte der Grundlösungen an
+zwei verschiedenen Stellen, und ihre Determinante kann null sein. Ein
+Randwertproblem hat deshalb nicht immer genau eine Lösung. Ein
+Anfangswertproblem hat dagegen immer genau eine Lösung, ganz gleich, welchen
+Startwert und welche Startsteigung wir vorgeben.
+
+% <!-- markdownlint-disable MD013 -->
+
+```{dropdown} Video "Lineare DGL 2. Ordnung (Teil 2)" von Prof. Hielscher (TH Mannheim)
+<iframe width="927" height="588"
+src="https://www.youtube.com/embed/4h2x8hwFmvs?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
+title="Lineare DGL 2. Ordnung mit konstanten Koeffizienten - zum AWP und zur Lösungsstrategie"
+frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+```
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Zusammenfassung und Ausblick
 
-Aus dem physikalischen Modell der Wuppertaler Schwebebahn haben wir die
-lineare ODE 2. Ordnung $y'' + ay' + by = g(x)$ als Modellgleichung für
-Schwingungsvorgänge abgeleitet. Im Vergleich zur ODE 1. Ordnung aus den
-Kapiteln 8 und 9 enthält der homogene Anteil der allgemeinen Lösung jetzt
-zwei freie Konstanten, die durch Anfangslage und Anfangsgeschwindigkeit
-festgelegt werden. Im ungedämpften Fall konnten wir die Konstanten bereits
-berechnen und das Schwingungsverhalten quantitativ beschreiben.
-
-Damit die Formel $y_h = C_1 y_1 + C_2 y_2$ wirklich alle Lösungen der
-homogenen ODE liefert, müssen $y_1$ und $y_2$ eine besondere Eigenschaft
-besitzen: lineare Unabhängigkeit. Abschnitt 10.2 klärt, was das bedeutet,
-und stellt ein konkretes Testverfahren vor, das auf einem Determinantenkriterium
-beruht und damit an Werkzeuge anknüpft, die wir bereits aus Kapitel 1 kennen.
+Eine lineare DGL 2. Ordnung mit konstanten Koeffizienten hat die Form
+$y'' + a\,y' + b\,y = g(x)$. Ihre linke Seite ist linear, deshalb ist jede
+Linearkombination $C_1\,y_1 + C_2\,y_2$ zweier Lösungen der homogenen DGL
+wieder eine Lösung, und die allgemeine Lösung der inhomogenen DGL ist als
+$y_h + y_p$ aufgebaut. Für $y'' + 3y' + 2y = 4$ ist sie
+$C_1\,e^{-x} + C_2\,e^{-2x} + 2$. Zwei Anfangswerte führen auf ein lineares
+Gleichungssystem für $C_1$ und $C_2$, das wir erst nach dem Addieren von $y_p$
+lösen. Mit $y(0) = 0$ und $y'(0) = 0$ ergibt sich $2 - 4e^{-x} + 2e^{-2x}$. In
+Kapitel 11.2 untersuchen wir die Determinante dieses Gleichungssystems genauer.
+Sie entscheidet, ob zwei Lösungen alle Lösungen erzeugen. Danach lösen wir
+das Rätsel, woher die Grundlösungen $e^{-x}$ und $e^{-2x}$ kommen.

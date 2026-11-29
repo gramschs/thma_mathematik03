@@ -63,14 +63,16 @@ den Anteil $0$, die Konstante $2$ den Anteil $4$. Dasselbe gilt für jede
 lineare DGL $y' + f(x)\,y = g(x)$. Ist $y_h$ eine Lösung der zugehörigen
 homogenen DGL und $y_p$ eine Lösung der inhomogenen DGL, dann ist
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 (y_h + y_p)' + f(x)\,(y_h + y_p)
 = \underbrace{y_h' + f(x)\,y_h}_{=\,0} +
 \underbrace{y_p' + f(x)\,y_p}_{=\,g(x)}
 = g(x).
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Das ist das Superpositionsprinzip, das wir in Kapitel 4.2 für lineare
 Abbildungen kennengelernt haben: Wir setzen die Lösung aus einfacheren
@@ -104,7 +106,8 @@ $\vec{y}$ das Gleichungssystem $\mathbf{M}\vec{x} = \vec{r}$, dann liegt ihre
 Differenz im Kern von $\mathbf{M}$. Die folgende Tabelle stellt beide
 Situationen nebeneinander.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 | | lineares Gleichungssystem | lineare DGL 1. Ordnung |
 | --- | --- | --- |
 | inhomogen | $\mathbf{M}\vec{x} = \vec{r}$ | $y' + f(x)\,y = g(x)$ |
@@ -112,7 +115,8 @@ Situationen nebeneinander.
 | alle Lösungen der homogenen Gleichung | $\text{Kern}(\mathbf{M})$ | $y_h$ |
 | eine Lösung der inhomogenen Gleichung | $\vec{x}_p$ | $y_p$ |
 | alle Lösungen der inhomogenen Gleichung | $\vec{x}_p + \text{Kern}(\mathbf{M})$ | $y_h + y_p$ |
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ```{admonition} Wie ist die Lösung einer inhomogenen linearen DGL aufgebaut?
 :class: note

@@ -1,0 +1,64 @@
+\documentclass[11pt]{standalone}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\usepackage{libertinus}
+\usepackage{pgf,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\definecolor{my_darkgray}{HTML}{484949}
+\definecolor{my_lightgray}{HTML}{F3F4F4}
+\definecolor{my_darkblue}{HTML}{005A94}
+\definecolor{my_lightblue}{HTML}{CCDEE9}
+\definecolor{my_yellow}{HTML}{FFEC7F}
+\definecolor{my_red}{HTML}{E60000}
+\definecolor{my_orange}{HTML}{E87846}
+
+\begin{document}
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style={fill=my_lightgray, rounded corners=8pt},
+    inner frame sep=0.8cm
+]
+% ---------------------------------------------------------------
+%  Spezielle Loesungen von y'' + 3y' + 2y = g(x):
+%  homogen (g = 0) mit y(0) = 1, y'(0) = 0:  y = 2e^{-x} - e^{-2x},
+%  inhomogen (g = 4) mit y(0) = 0, y'(0) = 0: y = 2 - 4e^{-x} + 2e^{-2x},
+%  dazu die partikulaere Loesung y_p = 2.
+%  axis equal weggelassen: Bei gleicher Skalierung waere das Bild
+%  bei x-Werten bis 5 und y-Werten bis 2.4 sehr flach.
+% ---------------------------------------------------------------
+\begin{axis}[
+    axis lines = center,
+    xlabel = {$x$},
+    ylabel = {$y$},
+    grid = both,
+    axis line style={thick},
+    width=11cm, height=8cm,
+    xmin=-0.4, xmax=5.4,
+    ymin=-0.3, ymax=3.5,
+    xtick={1, 2, 3, 4, 5},
+    ytick={1, 2},
+    legend pos=north east,
+    legend style={font=\small},
+    legend cell align=left,
+]
+\addplot[draw=my_darkblue, samples=300, ultra thick, domain=0:5]
+    {2*exp(-x) - exp(-2*x)};
+\addlegendentry{$y = 2e^{-x} - e^{-2x}$}
+\addplot[draw=my_red, samples=300, ultra thick, domain=0:5]
+    {2 - 4*exp(-x) + 2*exp(-2*x)};
+\addlegendentry{$y = 2 - 4e^{-x} + 2e^{-2x}$}
+\addplot[draw=my_orange, ultra thick, dashed, domain=0:5] {2};
+\addlegendentry{$y_p = 2$}
+\addplot[only marks, mark=*, mark size=3pt, my_darkblue, forget plot]
+    coordinates {(0, 1)};
+\addplot[only marks, mark=*, mark size=3pt, my_red, forget plot]
+    coordinates {(0, 0)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

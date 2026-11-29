@@ -62,7 +62,8 @@ rechnen müssen. Die folgende Tabelle ordnet die Beispiele dieses Kapitels ein.
 Wie in Kapitel 9.2 notieren wir auch, ob die DGL homogen ist. Alle Beispiele
 haben die Ordnung $1$.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 | DGL | umgeformt | linear? | homogen? | Koeffizienten |
 | --- | --- | --- | --- | --- |
 | $y' = x\,y^2$ | $y' - x\,y^2 = 0$ | nein | ja | – |
@@ -71,7 +72,8 @@ haben die Ordnung $1$.
 | $2x\,y\,y' + y^2 = x^2$ | $y' = \frac{x^2 - y^2}{2xy}$ | nein | nein | – |
 | $y' = x^2 + y^2$ | $y' - y^2 = x^2$ | nein | nein | – |
 | $y' + 2y = 4$ | $y' = 4 - 2y$ | ja, auch trennbar | nein | konstant |
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Welches Verfahren passt zu einer nichtlinearen DGL?
 

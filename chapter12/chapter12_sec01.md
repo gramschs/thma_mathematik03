@@ -3,7 +3,7 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 12.1 Die partikuläre Lösung: Ansatz vom Typ der rechten Seite
+# 12.1 Komplexe Eigenwerte und das Modell der gedämpften Schwingung
 
 ```{admonition} Dieses Kapitel wird gerade überarbeitet
 :class: warning
@@ -12,271 +12,248 @@ rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin könn
 sich Aufbau und Inhalt noch ändern.
 ```
 
-In Kapitel 10 haben wir gelernt, wie man die allgemeine Lösung der homogenen
-ODE 2. Ordnung vollständig bestimmt. Was noch fehlt, ist die partikuläre Lösung
-$y_p$ der inhomogenen Gleichung $y'' + ay' + by = g(x)$: Erst sie macht die
-Gesamtlösung vollständig. Wir betrachten dazu ein Feder-Masse-Dämpfer-System,
-das in der Strukturdynamik und im Maschinenbau zu den wichtigsten Modellen
-überhaupt gehört, und fragen: *Wie reagiert ein gedämpftes Maschinenelement
-auf eine äußere Kraft, die nach einem Stoß exponentiell abklingt?*
+In Abschnitt 10.3 haben wir gesehen, dass die charakteristische Gleichung für
+$D > 0$ oder $D = 0$ reelle Eigenwerte liefert und die zugehörigen Lösungen
+monoton gegen null abklingen. Die Schwebebahn schwingt in diesen Fällen nicht,
+sondern kriecht zurück in die Ruhelage. *Aber genau das hat die Bahn in der
+Realität nicht getan*: Sie pendelt mehrmals hin und her. Das ist der Fall $D <
+0$, bei dem die charakteristische Gleichung keine reellen Lösungen besitzt. Der
+Exponentialansatz liefert dann komplexe Eigenwerte, und es braucht einen
+weiteren Schritt, um daraus reelle Fundamentallösungen zu gewinnen. Dieser
+Schritt ist die eulersche Formel, die komplexe Exponentialfunktionen mit Kosinus
+und Sinus verbindet.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie verstehen, warum ein **Ansatz vom Typ der rechten Seite** funktioniert:
-  Ableitungen von Polynomen, Exponentialfunktionen und trigonometrischen
-  Funktionen bleiben strukturgleich.
-* [ ] Sie kennen die **Ansatztabelle** für die drei Standardfälle (Polynom,
-  Exponential, sin/cos) und können den passenden Ansatz zur gegebenen
-  Störfunktion $g(t)$ ablesen.
-* [ ] Sie können die unbekannten Koeffizienten eines Ansatzes durch
-  **Einsetzen und Koeffizientenvergleich** bestimmen und das Ergebnis
-  durch Einsetzen in die ODE verifizieren.
-* [ ] Sie können die **allgemeine Lösung**
-  $$y_{\text{allgemein}} = y_h + y_p$$
-  einer inhomogenen linearen ODE 2. Ordnung vollständig zusammensetzen.
+* [ ] Sie können für $D < 0$ die beiden konjugiert komplexen Eigenwerte
+  \begin{equation*}\lambda_{1,2} = -\alpha \pm i\,\omega_d\end{equation*}
+  bestimmen und Real- und Imaginärteil benennen.
+* [ ] Sie wissen, wie die **eulersche Formel** $e^{i\varphi} = \cos\varphi +
+  i\sin\varphi$ genutzt wird, um komplexe Exponentialfunktionen in reelle
+  Lösungen umzuschreiben.
+* [ ] Sie können das **reelle Fundamentalsystem**
+  $\{e^{-\alpha x}\cos(\omega_d x),\; e^{-\alpha x}\sin(\omega_d x)\}$ angeben
+  und die allgemeine Lösung
+  \begin{equation*}
+  y_h(x) = e^{-\alpha x}\bigl(C_1\cos(\omega_d x) + C_2\sin(\omega_d x)\bigr)
+  \end{equation*}
+  aufschreiben.
+* [ ] Sie können die Parameter $\alpha$ (Abklingrate) und $\omega_d$ (gedämpfte
+  Kreisfrequenz) physikalisch als **gedämpfte Schwingung** interpretieren und
+  von der ungedämpften Eigenkreisfrequenz $\omega_0$ aus Abschnitt 10.1
+  unterscheiden.
 ```
 
-## Warum „vom Typ der rechten Seite"?
+## Wie entstehen komplexe Eigenwerte?
 
-Ein Maschinenelement der Masse $m = 2~\text{kg}$ ist über eine Feder mit
-Steifigkeit $k = 4~\text{N/m}$ und einen Dämpfer mit Dämpfungskonstante
-$d = 6~\text{N\,s/m}$ am Maschinengestell befestigt.
-
-```{figure} pics/chap11_masse_feder_daempfungssytem.svg
----
-name: chap11_masse_feder_daempfungssytem
----
-Feder-Masse-Dämpfer-System
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
-
-Nach einem kurzen Stoß, etwa durch ein auftreffendes Werkzeug, wirkt auf das
-Element eine Kraft, die exponentiell abklingt: $F(t) = 10\,e^{-3t}~\text{N}$.
-
-```{figure} pics/chap11_sec01_fig02.svg
----
-name: chap11_sec01_fig02
----
-Exponentiell wirkende Kraft, z.B. durch Stoß
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
-
-Das ist ein typisches Szenario in der Strukturdynamik: Der Impuls ist kurz und
-intensiv, klingt aber rasch ab, während das System noch lange weiterschwingt.
-
-Aus dem zweiten Newtonschen Gesetz $ma = F_{\text{ges}}$ folgt mit den drei
-wirkenden Kräften (Federkraft $-ky$, Dämpferkraft $-d\dot{y}$, äußere
-Stoßkraft $F(t)$):
+Für $D < 0$ ist der Ausdruck unter der Wurzel in der Lösungsformel
+$\lambda_{1,2} = -a/2 \pm \sqrt{D}$ negativ. Wir schreiben $D = -|D|$ und
+erhalten:
 
 \begin{equation*}
-m\,y'' + d\,y' + k\,y = F(t).
+\lambda_{1,2} = -\frac{a}{2} \pm \sqrt{-|D|}
+              = -\frac{a}{2} \pm i\sqrt{|D|}.
 \end{equation*}
 
-Division durch $m = 2$ liefert die Standardform:
+Wir führen zwei Abkürzungen ein:
 
 \begin{equation*}
-y'' + 3\,y' + 2\,y = 5\,e^{-3t}.
+\alpha = \frac{a}{2} \geq 0
+\qquad \text{und} \qquad
+\omega_d = \sqrt{|D|} = \sqrt{b - \frac{a^2}{4}} > 0.
 \end{equation*}
 
-Aus Abschnitt 10.3 kennen wir bereits die homogene Lösung dieser Gleichung.
-Die charakteristische Gleichung $\lambda^2 + 3\lambda + 2 = 0$ hat die
-Eigenwerte $\lambda_1 = -1$ und $\lambda_2 = -2$, also
+Die Eigenwerte sind dann das konjugiert komplexe Paar
+$\lambda_{1,2} = -\alpha \pm i\,\omega_d$. Die Größe $\alpha$ heißt
+**Abklingrate** und $\omega_d$ heißt **gedämpfte Kreisfrequenz**. Im Unterschied
+zur ungedämpften Eigenkreisfrequenz $\omega_0 = \sqrt{b}$ aus Abschnitt 10.1
+gilt stets $\omega_d < \omega_0$: Dämpfung verlangsamt die Schwingung.
+
+Der Exponentialansatz liefert zunächst die komplexwertigen Lösungen
 
 \begin{equation*}
-y_h(t) = C_1\,e^{-t} + C_2\,e^{-2t}
+y_1(x) = e^{(-\alpha + i\omega_d)x}
+\quad \text{und} \quad
+y_2(x) = e^{(-\alpha - i\omega_d)x}.
 \end{equation*}
 
-mit $C_1, C_2\in\mathbb{R}$. Was noch fehlt, ist $y_p$. *Welche Funktion können
-wir ansetzen, sodass nach dem Einsetzen auf der linken Seite genau $5\,e^{-3t}$
-herauskommt?* Die entscheidende Beobachtung ist diese: Leiten wir $e^{-3t}$ ab,
-erhalten wir $-3\,e^{-3t}$. Leiten wir nochmals ab, erhalten wir $9\,e^{-3t}$.
-In jedem Fall bleibt die Funktionsstruktur $e^{-3t}$ erhalten, nur der Vorfaktor
-ändert sich. Wenn wir also $y_p = A\,e^{-3t}$ ansetzen und in die ODE einsetzen,
-entstehen auf der linken Seite ausschließlich Terme vom Typ $e^{-3t}$. Wir
-können den Koeffizienten $A$ dann so wählen, dass die rechte Seite genau
-getroffen wird.
+Für die Praxis brauchen wir reelle Lösungen. Die eulersche Formel stellt die
+Verbindung her.
 
-Dasselbe Prinzip gilt für Polynome und für trigonometrische Funktionen.
-Die Ableitung eines Polynoms vom Grad $n$ ist wieder ein Polynom, und die
-Ableitungen von $\sin(\omega t)$ und $\cos(\omega t)$ wechseln zwar zwischen
-Sinus und Kosinus, verlassen aber nie diese Funktionsklasse. In allen drei
-Fällen bleibt die Struktur bei der Differentiation erhalten. Das ist der Grund,
-warum der Ansatz funktioniert.
+## Die eulersche Formel: von komplex nach reell
 
-```{figure} pics/chap11_sec01_fig03.svg
----
-name: chap11_sec01_fig03
----
-Darstellung eines Polynoms, einer Exponentialfunktion und einer Sinusfunktion (blau) sowie ihrer Ableitungen (rot); in allen drei Fällen bleibt die Funktionsklasse bei der Ableitung erhalten.
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
+Die **eulersche Formel**
 
-```{admonition} Was ist ... ein Ansatz vom Typ der rechten Seite?
+\begin{equation*}
+e^{i\varphi} = \cos\varphi + i\sin\varphi, \quad \varphi \in \mathbb{R},
+\end{equation*}
+
+verknüpft die komplexe Exponentialfunktion mit Kosinus und Sinus. Sie ist nicht
+mit dem Euler-Verfahren aus Abschnitt 6.3 zu verwechseln: Beide tragen den
+Namen desselben Mathematikers, beschreiben aber völlig verschiedene Dinge. Die
+eulersche Formel folgt formal aus den Potenzreihen von $e^z$, $\cos$ und $\sin$.
+
+Wir wenden sie auf die komplexen Fundamentallösungen an:
+
+\begin{align*}
+e^{(-\alpha + i\omega_d)x}
+&= e^{-\alpha x}\cdot e^{i\omega_d x}
+ = e^{-\alpha x}\bigl(\cos(\omega_d x) + i\sin(\omega_d x)\bigr), \\
+e^{(-\alpha - i\omega_d)x}
+&= e^{-\alpha x}\cdot e^{-i\omega_d x}
+ = e^{-\alpha x}\bigl(\cos(\omega_d x) - i\sin(\omega_d x)\bigr).
+\end{align*}
+
+Da die ODE reelle Koeffizienten hat, ist mit jeder komplexen Lösung auch ihr
+Realteil und ihr Imaginärteil eine reelle Lösung. Wir bilden die Summe und
+Differenz der beiden komplexen Lösungen:
+
+\begin{align*}
+\tilde{y}_1(x)
+&= \frac{1}{2}\bigl(e^{\lambda_1 x} + e^{\lambda_2 x}\bigr)
+ = e^{-\alpha x}\cos(\omega_d x), \\
+\tilde{y}_2(x)
+&= \frac{1}{2i}\bigl(e^{\lambda_1 x} - e^{\lambda_2 x}\bigr)
+ = e^{-\alpha x}\sin(\omega_d x).
+\end{align*}
+
+Beide Funktionen sind reell, und da sie aus Linearkombinationen zweier
+Lösungen entstehen, sind sie selbst Lösungen der homogenen ODE.
+
+## Das reelle Fundamentalsystem
+
+Wir berechnen die Wronski-Determinante von $\tilde{y}_1$ und $\tilde{y}_2$, um
+lineare Unabhängigkeit zu bestätigen. Mit $u = e^{-\alpha x}\cos(\omega_d x)$
+und $v = e^{-\alpha x}\sin(\omega_d x)$ lauten die Ableitungen:
+
+\begin{align*}
+u' &= e^{-\alpha x}\bigl(-\alpha\cos(\omega_d x) - \omega_d\sin(\omega_d x)\bigr), \\
+v' &= e^{-\alpha x}\bigl(-\alpha\sin(\omega_d x) + \omega_d\cos(\omega_d x)\bigr).
+\end{align*}
+
+Die Wronski-Determinante ergibt:
+
+\begin{align*}
+W(u, v)
+&= u\,v' - v\,u' \\
+&= e^{-2\alpha x}\Bigl[
+   \cos(\omega_d x)\bigl(-\alpha\sin + \omega_d\cos\bigr) -
+   \sin(\omega_d x)\bigl(-\alpha\cos - \omega_d\sin\bigr)
+   \Bigr] \\
+&= e^{-2\alpha x}\bigl[-\alpha\cos\sin + \omega_d\cos^2 + \alpha\sin\cos + \omega_d\sin^2
+   \bigr] \\
+&= \omega_d\,e^{-2\alpha x}
+   \underbrace{\bigl(\cos^2(\omega_d x) + \sin^2(\omega_d x)\bigr)}_{=\,1}
+ = \omega_d\,e^{-2\alpha x} \neq 0,
+\end{align*}
+
+denn $\omega_d > 0$ und $e^{-2\alpha x} > 0$ für alle $x$.
+
+```{admonition} Fundamentalsystem für $D < 0$
 :class: note
-Gegeben sei die inhomogene lineare ODE $y'' + ay' + by = g(x)$ mit
-konstanten Koeffizienten $a, b \in \mathbb{R}$. Ein **Ansatz vom Typ der
-rechten Seite** ist eine Funktion $y_p$, die dieselbe Funktionsstruktur wie
-die Störfunktion $g(x)$ besitzt, jedoch mit zunächst unbekannten
-Koeffizienten. Die Koeffizienten werden durch Einsetzen in die ODE und
-anschließenden Koeffizientenvergleich bestimmt.
-```
-
-Für unser Feder-Masse-Dämpfer-System mit $g(t) = 5\,e^{-3t}$ lautet der
-Ansatz demnach:
+Haben die Eigenwerte der charakteristischen Gleichung den konjugiert komplexen
+Wert $\lambda_{1,2} = -\alpha \pm i\,\omega_d$ mit $\alpha = a/2$ und
+$\omega_d = \sqrt{b - a^2/4}$, so ist
+$\{e^{-\alpha x}\cos(\omega_d x),\; e^{-\alpha x}\sin(\omega_d x)\}$
+ein Fundamentalsystem und die allgemeine Lösung lautet
 
 \begin{equation*}
-y_p(t) = A\,e^{-3t}, \quad A \in \mathbb{R} \text{ zunächst unbekannt.}
+y_h(x) = e^{-\alpha x}\bigl(C_1\cos(\omega_d x) + C_2\sin(\omega_d x)\bigr),
+\quad C_1, C_2 \in \mathbb{R}.
+\end{equation*}
+```
+
+## Die Schwebebahn im schwach gedämpften Fall
+
+Wir wählen $a = 1.0~\text{s}^{-1}$ und $b = \omega_0^2 \approx 3.27~\text{s}^{-2}$.
+Die Diskriminante ist
+
+\begin{equation*}
+D = \frac{(1.0)^2}{4} - 3.27 = 0.25 - 3.27 = -3.02~\text{s}^{-2} < 0.
 \end{equation*}
 
-Wie wir $A$ konkret berechnen, zeigt der übernächste Abschnitt.
-
-## Welchen Ansatz wähle ich für welche Störfunktion?
-
-In der Praxis treten drei Grundtypen von Störfunktionen auf, die zusammen fast
-alle technisch relevanten Fälle abdecken. Die folgende Tabelle gibt für jeden
-Typ den passenden Ansatz und ein Beispiel aus dem Maschinenbau.
-
-```{figure} pics/chap11_sec01_fig04.svg
----
-name: chap11_sec01_fig04
----
-Darstellung der drei Standardtypen von Störfunktionen im Ansatzverfahren: Polynom (links), exponentiell abklingende Funktion (Mitte) und sinusförmige Schwingung (rechts). 
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
-
-| Störfunktion $g(t)$ | Ansatz $y_p$ | Beispiel im Maschinenbau |
-| --- | --- | --- |
-| Polynom $p_n(t)$ vom Grad $n$ | Polynom vom Grad $n$ mit unbekannten Koeffizienten | linear ansteigende Drucklast auf ein Strukturbauteil |
-| $e^{\alpha t}$ | $A\,e^{\alpha t}$ | exponentiell abklingende Stoßkraft |
-| $\sin(\omega t)$ oder $\cos(\omega t)$ | $A\sin(\omega t) + B\cos(\omega t)$ | periodische Unwuchtkraft in einer rotierenden Welle |
-
-Beim Polynomansatz ist zu beachten, dass der Ansatz stets alle Terme bis zum
-Grad $n$ enthalten muss, auch wenn einzelne Terme in $g(t)$ fehlen. Warum das
-nötig ist, zeigt sich beim Einsetzen: Die Ableitungen eines Polynoms vom Grad
-$n$ erzeugen Terme aller niedrigeren Grade, und ohne diese Flexibilität kann
-der Koeffizientenvergleich nicht aufgehen.
-
-*Was passiert, wenn der gewählte Ansatz $y_p$ zufällig schon eine Lösung der
-homogenen ODE ist?* Dann verschwindet er beim Einsetzen auf der linken Seite
-vollständig, und wir erhalten $0 = g(t)$. Das ist widersprüchlich und bedeutet,
-dass der Standardansatz scheitert. Dieser Fall tritt genau dann auf, wenn der
-Parameter $\alpha$ der Störfunktion $e^{\alpha t}$ mit einem der Eigenwerte
-der charakteristischen Gleichung übereinstimmt. Er heißt **Resonanzfall** und
-erfordert eine Modifikation des Ansatzes, die Abschnitt 11.2 genau untersucht.
-
-Für unser laufendes Beispiel gilt: Die Eigenwerte sind $\lambda_1 = -1$ und
-$\lambda_2 = -2$. Der Exponent der Störfunktion ist $\alpha = -3$. Da
-$-3 \neq -1$ und $-3 \neq -2$, liegt kein Resonanzfall vor. Wir dürfen also
-direkt mit dem Standardansatz $y_p = A\,e^{-3t}$ rechnen.
-
-## Wie bestimme ich die unbekannten Koeffizienten?
-
-Wir setzen den Ansatz $y_p(t) = A\,e^{-3t}$ in die ODE
-$y'' + 3y' + 2y = 5\,e^{-3t}$ ein. Dazu berechnen wir zunächst die
-Ableitungen:
-
-\begin{align*}
-y_p(t)   &= A\,e^{-3t}, \\
-y_p'(t)  &= -3A\,e^{-3t}, \\
-y_p''(t) &= 9A\,e^{-3t}.
-\end{align*}
-
-Einsetzen in die linke Seite der ODE liefert:
-
-\begin{align*}
-y_p'' + 3\,y_p' + 2\,y_p
-&= 9A\,e^{-3t} + 3\cdot(-3A)\,e^{-3t} + 2A\,e^{-3t} \\
-&= (9A - 9A + 2A)\,e^{-3t} \\
-&= 2A\,e^{-3t}.
-\end{align*}
-
-Damit die ODE erfüllt ist, muss dieser Ausdruck gleich der rechten Seite
-$5\,e^{-3t}$ sein. Der **Koeffizientenvergleich** ergibt:
+Abklingrate und gedämpfte Kreisfrequenz lauten:
 
 \begin{equation*}
-2A\,e^{-3t} \stackrel{!}{=} 5\,e^{-3t}
+\alpha = 0.5~\text{s}^{-1},
+\qquad
+\omega_d = \sqrt{3.02} \approx 1.74~\text{rad\,s}^{-1}.
+\end{equation*}
+
+Verglichen mit $\omega_0 \approx 1.81~\text{rad\,s}^{-1}$ ist $\omega_d$ etwas
+kleiner: Die gedämpfte Schwingungsperiode beträgt $T_d = 2\pi/\omega_d \approx
+3.61~\text{s}$ statt $T_0 \approx 3.47~\text{s}$. Die allgemeine Lösung lautet:
+
+\begin{equation*}
+\varphi_h(t) = e^{-0.5\,t}\bigl(C_1\cos(1.74\,t) + C_2\sin(1.74\,t)\bigr).
+\end{equation*}
+
+Die Anfangsbedingungen $\varphi(0) = 0.231$ und $\varphi'(0) = 0$ liefern
+zunächst $C_1 = 0.231$. Die Ableitung bei $t = 0$ ergibt:
+
+\begin{equation*}
+\varphi'(0) = -\alpha C_1 + \omega_d C_2
+= -0.5\cdot 0.231 + 1.74\cdot C_2 \stackrel{!}{=} 0
 \qquad \Rightarrow \qquad
-2A = 5
-\qquad \Rightarrow \qquad
-A = \frac{5}{2}.
+C_2 = \frac{0.116}{1.74} \approx 0.067.
 \end{equation*}
 
-Die partikuläre Lösung lautet damit:
+Die partikuläre Lösung des Anfangswertproblems lautet:
 
 \begin{equation*}
-y_p(t) = \frac{5}{2}\,e^{-3t}.
+\varphi(t) = e^{-0.5\,t}\bigl(0.231\cos(1.74\,t) + 0.067\sin(1.74\,t)\bigr).
 \end{equation*}
 
-Wir verifizieren das Ergebnis durch direktes Einsetzen in die ODE:
+Der Faktor $e^{-0.5\,t}$ bestimmt, wie schnell die Schwingungsamplitude
+abklingt. Nach einer gedämpften Periode $T_d \approx 3.61~\text{s}$ ist die
+Hüllkurve auf $e^{-0.5\cdot 3.61} \approx 0.16$ des Ausgangswertes gesunken,
+nach zwei Perioden auf etwa $0.03$. Der Fahrwagen schwingt also sichtbar, kehrt
+aber innerhalb weniger Perioden in die Ruhelage zurück. *Ist das für die
+Fahrgäste akzeptabel?* Das hängt vom Abstand zur nächsten Haltestelle ab: eine
+ingenieurmäßige Auslegungsfrage, die über die Mathematik hinausgeht.
 
-\begin{equation*}
-y_p'' + 3\,y_p' + 2\,y_p
-= \frac{5}{2}\bigl(9 - 9 + 2\bigr)\,e^{-3t}
-= \frac{5}{2} \cdot 2\,e^{-3t}
-= 5\,e^{-3t}. \quad \checkmark
-\end{equation*}
+## Der vollständige Überblick: alle drei Fälle
 
-Die allgemeine Lösung der inhomogenen ODE ist nun vollständig:
+Mit den Abschnitten 10.3 und 10.4 ist die Lösungstheorie für die homogene
+lineare ODE 2. Ordnung mit konstanten Koeffizienten abgeschlossen. Die folgende
+Tabelle fasst zusammen, welches Fundamentalsystem die charakteristische Gleichung
+für jeden der drei Fälle liefert:
 
-<!-- markdownlint-disable -->
-\begin{equation*}
-y_{\text{allgemein}}(t)
-= \underbrace{C_1\,e^{-t} + C_2\,e^{-2t}}_{y_h} +
-  \underbrace{\frac{5}{2}\,e^{-3t}}_{y_p}.
-\end{equation*}
-<!-- markdownlint-enable -->
+| Fall | Bedingung | Eigenwerte | Fundamentalsystem |
+| ---- | --------- | ---------- | ----------------- |
+| Kriechfall | $D > 0$ | $\lambda_1 \neq \lambda_2$ reell | $\{e^{\lambda_1 x},\, e^{\lambda_2 x}\}$ |
+| Aperiod. Grenzfall | $D = 0$ | $\lambda$ doppelt reell | $\{e^{\lambda x},\, x\,e^{\lambda x}\}$ |
+| Schwingungsfall | $D < 0$ | $-\alpha \pm i\omega_d$ komplex | $\{e^{-\alpha x}\cos(\omega_d x),\, e^{-\alpha x}\sin(\omega_d x)\}$ |
 
-```{figure} pics/chap11_sec01_fig05.svg
----
-name: chap11_sec01_fig05
----
-Überlagerung des homogenen (transienten) Anteils $y_h(t)$, des partikulären
-(erzwungenen) Anteils $y_p(t)$ und der Gesamtlösung $y(t) = y_h(t) + y_p(t)$
-für das Feder-Masse-Dämpfer-System. (Quelle: eigene Abbildung; Lizenz [CC BY-SA
-4.0](https://creativecommons.org/licenses/by-sa/4.0))
+Für die Schwebebahn durchlaufen wir mit wachsender Dämpfungskonstante $a$ alle
+drei Fälle: Bei kleinem $a$ schwingt der Wagen, beim kritischen Wert $a =
+2\omega_0$ liegt der aperiodische Grenzfall vor, und bei starker Dämpfung
+kriecht der Wagen ohne Überschwingen zurück.
+
+```{dropdown} Video "Homogene DGL 2. Ordnung (Teil 3)" von lernflix
+<iframe width="1129" height="635" src="https://www.youtube.com/embed/HbHhHP9domY"
+title="Wie löse ich eine homogene Differentialgleichung 2. Ordnung? | komplexe homogene Lösung | DGL" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
 
-Der homogene Anteil $y_h$ beschreibt das freie Abklingverhalten des Systems
-aus beliebigen Anfangszuständen heraus. In der Strukturdynamik nennt man ihn
-den **transienten Anteil** der Lösung. Der partikuläre Anteil $y_p$ beschreibt
-den vom Stoß erzwungenen Beitrag: Er klingt ebenfalls exponentiell ab, und zwar
-mit dem Abfall $e^{-3t}$, der von der äußeren Kraft vorgegeben ist. Dieser
-Teil heißt **erzwungener Anteil**, weil er unabhängig von den
-Anfangsbedingungen ist und allein durch die Störfunktion bestimmt wird. Die
-freien Konstanten $C_1$ und $C_2$ hängen von der Anfangsauslenkung und der
-Anfangsgeschwindigkeit des Maschinenelements ab und werden in Abschnitt 11.2
-aus konkreten Anfangsbedingungen berechnet.
-
-```{admonition} Lernkontrolle
-:class: tip
-[![Logo](../logos/quiz_play_badge.svg)](https://gramschs.github.io/thma_mathematik03_assets/interactive/chapter11/chap11_sec01_quiz.html)
-```
-
-```{dropdown} Video "Spezielle Lösung inhom. lin. DGL 2. Ordnung" von Prof. Hielscher
-<iframe width="966" height="613"
-src="https://www.youtube.com/embed/Vnv4itD5euc?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
-title="Spezielle Lösung der inhomogenen linearen DGL 2. Ordnung mit konstanten Koeffizienten"
-frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;gyroscope;
-picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
-allowfullscreen></iframe>
+```{dropdown} Video "Hom. DGL 2. Ordnung" von Mathe ohne Magie
+<iframe width="1129" height="635" src="https://www.youtube.com/embed/LN1WHesVpyc" title="Homogene lineare Differenzialgleichungen zweiter Ordnung mit konstanten Koeffizienten" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
 
 ## Zusammenfassung und Ausblick
 
-Der Ansatz vom Typ der rechten Seite liefert $y_p$ für die drei Standardfälle
-(Polynom, Exponential, sin/cos) auf systematische Weise: Man setzt eine
-Funktion derselben Struktur wie $g(t)$ an, bestimmt die unbekannten
-Koeffizienten durch Einsetzen und Koeffizientenvergleich und verifiziert das
-Ergebnis. Zusammen mit der homogenen Lösung aus Kapitel 10 ist die allgemeine
-Lösung der inhomogenen ODE damit vollständig.
+Die eulersche Formel überbrückt die Lücke zwischen komplexen Eigenwerten und
+reellen Lösungen. Aus $e^{(-\alpha \pm i\omega_d)x}$ werden durch Real- und
+Imaginärteiltrennung die Fundamentallösungen $e^{-\alpha x}\cos(\omega_d x)$
+und $e^{-\alpha x}\sin(\omega_d x)$. Die allgemeine Lösung beschreibt eine
+gedämpfte Schwingung, deren Amplitude exponentiell mit der Rate $\alpha$
+abklingt und deren Frequenz $\omega_d$ kleiner als die ungedämpfte
+Eigenkreisfrequenz $\omega_0$ ist.
 
-Zwei Fragen bleiben noch offen. Erstens: Was tun, wenn der Exponent $\alpha$
-der Störfunktion mit einem Eigenwert der homogenen ODE übereinstimmt und der
-Standardansatz scheitert? Zweitens: Wie legen wir aus der allgemeinen Lösung
-durch konkrete Anfangsbedingungen die Konstanten $C_1$ und $C_2$ fest? Beide
-Fragen beantwortet Abschnitt 11.2. In der Technischen Mechanik ist genau das
-die Standardaufgabe bei jedem Schwingungsproblem mit äußerer Anregung: Die
-Bewegung eines Bauteils wird aus vorgegebener Anfangslage und
-Anfangsgeschwindigkeit vollständig vorhergesagt.
+Damit ist Kapitel 10 vollständig: Für jede homogene lineare ODE 2. Ordnung mit
+konstanten Koeffizienten lässt sich das Fundamentalsystem systematisch aus den
+Nullstellen der charakteristischen Gleichung bestimmen. In Kapitel 11 wird die
+Störfunktion $g(x)$ hinzugefügt. Die partikuläre Lösung $y_p$ beschreibt den
+erzwungenen Anteil der Schwingung, und ihr Zusammenspiel mit der homogenen
+Lösung $y_h$ führt auf das zentrale Phänomen der Schwingungslehre: die Resonanz.

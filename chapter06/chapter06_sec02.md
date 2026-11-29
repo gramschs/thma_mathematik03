@@ -283,5 +283,5 @@ Polynomdivision ab, und bei Dreiecksmatrizen stehen die Eigenwerte direkt auf
 der Diagonalen. Eine Drehung hat keine reellen Eigenwerte. In Kapitel 6.3
 berechnen wir zu jedem Eigenwert die zugehörigen Eigenvektoren. Eine
 charakteristische Gleichung begegnet uns außerdem in Kapitel 11 wieder, wenn
-wir Schwingungen mit Differentialgleichungen beschreiben, und dort werden
-ausgerechnet die komplexen Nullstellen wichtig.
+wir lineare Differentialgleichungen 2. Ordnung lösen, und in Kapitel 12
+werden bei den Schwingungen ausgerechnet die komplexen Nullstellen wichtig.

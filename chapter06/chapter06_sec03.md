@@ -187,7 +187,8 @@ allen Eigenvektoren zu $\lambda$ und dem Nullvektor.
 Für unsere beiden Matrizen erhalten wir aus dem ersten Abschnitt die
 Eigenräume
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 \text{Eig}_{\mathbf{A}}(5) = \left\langle \begin{pmatrix} 1 \\ 1 \end{pmatrix} \right\rangle,
 \qquad
@@ -195,7 +196,8 @@ Eigenräume
 \qquad
 \text{Eig}_{\mathbf{B}}(3) = \left\langle \begin{pmatrix} \frac{1}{2} \\ 1 \\ 1 \end{pmatrix} \right\rangle.
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Die ersten beiden sind Geraden durch den Ursprung in der Ebene, der dritte
 ist eine Gerade durch den Ursprung im Raum. Wir prüfen die Summenregel an

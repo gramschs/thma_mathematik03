@@ -78,12 +78,14 @@ die Untermatrix auch **Streichmatrix** genannt.
 
 Mit diesem Begriff schreiben wir die Rechnung von oben kompakt:
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 \det(\mathbf{A}) = 2\cdot\det(\mathbf{A}_{11}) - 1\cdot\det(\mathbf{A}_{12}) +
 3\cdot\det(\mathbf{A}_{13}) = 2\cdot(-6) - 1\cdot(-20) + 3\cdot 5 = 23.
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Jeder Eintrag der ersten Zeile wird mit seiner Unterdeterminante multipliziert.
 Dabei ist $\mathbf{A}_{12}$ die $2\times 2$-Matrix mit der Determinante $-20$,
@@ -98,7 +100,8 @@ die Summe $i + j$ aus Zeilen- und Spaltennummer gerade, ist es $+$, sonst $-$.
 Kurz geschrieben ist das der Faktor $(-1)^{i+j}$. Für eine $4\times 4$-Matrix
 ergibt sich ein Vorzeichenschema, das wie ein Schachbrett aussieht:
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 \begin{pmatrix}
 + & - & + & - \\
@@ -107,7 +110,8 @@ ergibt sich ein Vorzeichenschema, das wie ein Schachbrett aussieht:
 - & + & - & +
 \end{pmatrix}.
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Die erste Zeile beginnt mit $+$, deshalb haben wir bei $\mathbf{A}$ die
 Vorzeichen $+$, $-$ und $+$ gefunden.
@@ -182,19 +186,22 @@ eine Null, die dritte Spalte dagegen zwei ($b_{13} = 0$ und $b_{33} = 0$). Wir
 entwickeln daher nach der dritten Spalte mit den Vorzeichen $+$, $-$, $+$ und
 $-$:
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 \det(\mathbf{B})
 = 0 - 1\cdot\det(\mathbf{B}_{23}) + 0 - 2\cdot\det(\mathbf{B}_{43}).
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Für $\mathbf{B}_{23}$ streichen wir die zweite Zeile und die dritte Spalte, für
 $\mathbf{B}_{43}$ die vierte Zeile und die dritte Spalte. Beide
 $3\times 3$-Determinanten berechnen wir mit Sarrus, die Produkte der blauen
 Pfeile stehen jeweils in der Klammer:
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{align*}
 \det(\mathbf{B}_{23})
 &= \det\begin{pmatrix} 1 & 2 & 3 \\ 3 & 1 & 2 \\ 1 & 3 & 1 \end{pmatrix}
@@ -203,7 +210,8 @@ Pfeile stehen jeweils in der Klammer:
 &= \det\begin{pmatrix} 1 & 2 & 3 \\ 2 & 1 & 4 \\ 3 & 1 & 2 \end{pmatrix}
 = 2 + 24 + 6 - (9 + 4 + 8) = 11.
 \end{align*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Damit ist $\det(\mathbf{B}) = -17 - 2\cdot 11 = -39$. Hätten wir nach der
 ersten Zeile entwickelt, wären drei $3\times 3$-Determinanten nötig gewesen.

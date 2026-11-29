@@ -174,12 +174,14 @@ $\mathbf{M}\,[\vec{x}]_{\mathbf{M}} = \vec{x}$.
 
 Für unser Beispiel lesen wir die beiden Koordinatenvektoren direkt ab:
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 [\vec{v}]_{\mathbf{E}} = \begin{pmatrix} 1 \\ 5 \end{pmatrix} = \vec{v}, \quad
 [\vec{v}]_{\mathbf{A}} = \begin{pmatrix} 2 \\ 3 \end{pmatrix}.
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Bezüglich der kanonischen Basis ist der Koordinatenvektor also der Vektor
 selbst, und seine Einträge nennen wir deshalb auch Standardkoordinaten. Manche

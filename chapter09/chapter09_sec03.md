@@ -148,7 +148,8 @@ $A\,e^{-5}$ dieselbe Schar. Die Formel spart Schreibarbeit, aber sie ist nichts
 anderes als die zusammengefasste Trennung der Variablen. Wer die Herleitung
 kennt, kann die Formel deshalb jederzeit selbst wieder aufstellen.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Allgemeine Lösung der homogenen linearen DGL 1. Ordnung" von Prof. Hielscher
 <iframe width="927" height="588"
 src="https://www.youtube.com/embed/GS8b6hQt4PU?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
@@ -157,7 +158,8 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
 picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
 allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Was liefert die Formel bei variablen Koeffizienten?
 

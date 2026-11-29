@@ -3,303 +3,328 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 11.3 Die charakteristische Gleichung: der Fall reeller Eigenwerte
+# 11.3 Die charakteristische Gleichung
 
-```{admonition} Dieses Kapitel wird gerade überarbeitet
-:class: warning
-Das Skript wird gerade an den neuen Zeitplan angepasst. Dieses Kapitel ist
-rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin können
-sich Aufbau und Inhalt noch ändern.
-```
-
-In Abschnitt 10.2 haben wir gesehen, dass die allgemeine Lösung der homogenen
-ODE 2. Ordnung die Form $y_h = C_1 y_1 + C_2 y_2$ hat, sobald $y_1$ und $y_2$
-ein Fundamentalsystem bilden. Was noch fehlt, ist ein systematisches Verfahren,
-um solche Fundamentallösungen zu finden, ohne raten zu müssen. Die Idee stammt
-aus Abschnitt 8.2: Weil die Lösung einer homogenen linearen ODE mit konstanten
-Koeffizienten stets eine Exponentialfunktion ist oder aus ihr hervorgeht, liegt
-der Exponentialansatz nahe. Bei der ODE 2. Ordnung führt er auf eine quadratische
-Gleichung, deren Lösungen direkt die Fundamentallösungen liefern.
+In Kapitel 11.2 haben wir gesehen, dass zwei linear unabhängige Lösungen alle
+Lösungen einer homogenen linearen DGL 2. Ordnung erzeugen. Die beiden Lösungen
+$e^{-x}$ und $e^{-2x}$ von $y'' + 3y' + 2y = 0$ waren uns dabei aber vorgegeben.
+In diesem Kapitel finden wir sie selbst, und zwar mit demselben Ansatz, der in
+Kapitel 9.3 die DGL 1. Ordnung gelöst hat. Er führt auf eine quadratische
+Gleichung, deren Nullstellen das Fundamentalsystem festlegen. Im Maschinenbau
+entscheiden diese Nullstellen darüber, ob ein System nach einer Störung
+schwingt, langsam in seine Ruhelage zurückkriecht oder sich immer weiter von
+ihr entfernt.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie können den **Exponentialansatz** $y(x) = e^{\lambda x}$ in die homogene
-  lineare ODE 2. Ordnung einsetzen und daraus die **charakteristische Gleichung**
-  $\lambda^2 + a\lambda + b = 0$ herleiten.
-* [ ] Sie können die Diskriminante $D = \tfrac{a^2}{4} - b$ berechnen und die
-  Fälle $D > 0$ und $D = 0$ identifizieren.
-* [ ] Sie können für $D > 0$ die zwei reellen Eigenwerte $\lambda_1 \neq \lambda_2$
-  bestimmen und das Fundamentalsystem $\{e^{\lambda_1 x},\, e^{\lambda_2 x}\}$
+* [ ] Sie können mit dem **Exponentialansatz** $y = e^{\lambda x}$ die
+  **charakteristische Gleichung** $\lambda^2 + a\,\lambda + b = 0$ einer
+  homogenen linearen DGL 2. Ordnung aufstellen.
+* [ ] Sie können die Nullstellen der charakteristischen Gleichung berechnen
+  und anhand der Diskriminante $D = \frac{a^2}{4} - b$ die Fälle unterscheiden.
+* [ ] Sie können für zwei verschiedene reelle Nullstellen $\lambda_1$,
+  $\lambda_2$ das Fundamentalsystem $e^{\lambda_1 x}$, $e^{\lambda_2 x}$
   angeben.
-* [ ] Sie können für $D = 0$ den doppelten Eigenwert $\lambda$ bestimmen und das
-  Fundamentalsystem $\{e^{\lambda x},\, x\,e^{\lambda x}\}$ angeben.
-* [ ] Sie können für beide Fälle die allgemeine Lösung
-  $y_h(x) = C_1 y_1(x) + C_2 y_2(x)$ aufschreiben und an Anfangsbedingungen
-  anpassen.
+* [ ] Sie können für eine doppelte Nullstelle $\lambda$ das Fundamentalsystem
+  $e^{\lambda x}$, $x\,e^{\lambda x}$ angeben.
+* [ ] Sie können in beiden Fällen ein Anfangswertproblem lösen.
 ```
 
 ## Wie führt der Exponentialansatz auf eine quadratische Gleichung?
 
-Wir betrachten die homogene lineare ODE 2. Ordnung mit konstanten Koeffizienten:
+Die homogene DGL $y' + a\,y = 0$ hat die Lösung $e^{-ax}$. Der Grund ist,
+dass die Ableitung einer Exponentialfunktion ein Vielfaches der Funktion selbst
+ist. Das gilt auch für die zweite Ableitung,
+und deshalb setzen wir für $y'' + 3y' + 2y = 0$ eine Exponentialfunktion
+$y = e^{\lambda x}$ an, deren Exponent $\lambda$ noch offen ist. Mit
+$y' = \lambda\,e^{\lambda x}$ und $y'' = \lambda^2\,e^{\lambda x}$ wird die
+linke Seite der DGL zu
 
 \begin{equation*}
-y''(x) + a\,y'(x) + b\,y(x) = 0, \quad a, b \in \mathbb{R}.
+\lambda^2\,e^{\lambda x} + 3\lambda\,e^{\lambda x} + 2\,e^{\lambda x}
+= \big(\lambda^2 + 3\lambda + 2\big)\,e^{\lambda x}.
 \end{equation*}
 
-In Abschnitt 8.2 hat der Exponentialansatz für die ODE 1. Ordnung funktioniert,
-weil Ableiten einer Exponentialfunktion wieder eine Exponentialfunktion ergibt.
-Dasselbe gilt für die zweite Ableitung. Wir setzen $y(x) = e^{\lambda x}$ an
-und berechnen:
+Die Exponentialfunktion wird nie null. Das Produkt ist also genau dann für alle
+$x$ null, wenn die Klammer null ist:
 
 \begin{equation*}
-y = e^{\lambda x}, \qquad y' = \lambda\,e^{\lambda x}, \qquad
-y'' = \lambda^2\,e^{\lambda x}.
+\lambda^2 + 3\lambda + 2 = 0
+\quad\Rightarrow\quad
+(\lambda + 1)(\lambda + 2) = 0
+\quad\Rightarrow\quad
+\lambda_1 = -1, \quad \lambda_2 = -2.
 \end{equation*}
 
-Einsetzen in die ODE ergibt:
+Damit ist das Rätsel gelöst. Die beiden Lösungen $e^{-x}$ und
+$e^{-2x}$ sind genau die Exponentialfunktionen, deren Exponenten die
+quadratische Gleichung erfüllen. Aus der DGL ist eine Gleichung für eine Zahl
+geworden, die wir mit der Schulmathematik lösen können.
 
-\begin{equation*}
-\lambda^2\,e^{\lambda x} + a\,\lambda\,e^{\lambda x} + b\,e^{\lambda x} = 0.
-\end{equation*}
-
-Da $e^{\lambda x} > 0$ für alle $x$, dürfen wir durch $e^{\lambda x}$ dividieren
-und erhalten die charakteristische Gleichung:
-
-\begin{equation*}
-\lambda^2 + a\,\lambda + b = 0.
-\end{equation*}
-
-```{admonition} Was ist ... die charakteristische Gleichung einer ODE 2. Ordnung?
+```{admonition} Was ist ... die charakteristische Gleichung?
 :class: note
-Die quadratische Gleichung
+Setzen wir $y = e^{\lambda x}$ in die homogene DGL $y'' + a\,y' + b\,y = 0$ ein,
+erhalten wir $\big(\lambda^2 + a\,\lambda + b\big)\,e^{\lambda x} = 0$. Die
+Gleichung
 
 \begin{equation*}
 \lambda^2 + a\,\lambda + b = 0
 \end{equation*}
 
-heißt **charakteristische Gleichung** der homogenen linearen ODE 2. Ordnung
-$y'' + ay' + by = 0$. Ihre Lösungen $\lambda$ heißen **Eigenwerte** der ODE.
-Jeder Eigenwert $\lambda$ liefert eine Lösung $e^{\lambda x}$ der homogenen ODE.
+heißt **charakteristische Gleichung** der DGL, ihre linke Seite
+$p(\lambda) = \lambda^2 + a\,\lambda + b$ heißt **charakteristisches Polynom**.
+Die Funktion $e^{\lambda x}$ ist genau dann eine Lösung der DGL, wenn
+$p(\lambda) = 0$ ist.
 ```
 
-Diese Gleichung begegnet uns hier nicht zum ersten Mal: In Abschnitt 4.6 haben
-wir die Eigenwerte einer $2\times 2$-Matrix als Nullstellen des charakteristischen
-Polynoms $\det(\mathbf{A} - \lambda\mathbf{E}) = 0$ bestimmt, das für
-$2\times 2$-Matrizen ebenfalls auf eine quadratische Gleichung führt. Der
-Zusammenhang ist kein Zufall und wird in der linearen Algebra vertieft.
+Die charakteristische Gleichung lesen wir direkt an der DGL ab. Aus $y''$ wird
+$\lambda^2$, aus $y'$ wird $\lambda$, und aus $y$ wird die Zahl $1$. Den Term
+mit $y$ dürfen wir dabei nicht vergessen, denn er liefert die Konstante $b$.
+Bei einer inhomogenen DGL stellen wir die charakteristische Gleichung für die
+zugehörige homogene DGL auf. Für $y'' + 3y' + 2y = 4$ ist das wieder
+$\lambda^2 + 3\lambda + 2 = 0$, die Störfunktion kommt darin nicht vor.
 
-Die Lösungsformel für die charakteristische Gleichung lautet mit der
-Diskriminante $D = a^2/4 - b$:
+Der Name erinnert an Kapitel 6.2, und das ist kein Zufall. Fassen wir $y$ und
+$y'$ zu einem Vektor zusammen, so beschreibt die DGL, wie sich dieser Vektor
+ändert. Die Ableitung von $y$ ist $y'$, und die Ableitung von $y'$ ist nach der
+DGL $y'' = -2y - 3y'$. Beides zusammen ist das Produkt der Matrix
+
+\begin{equation*}
+\mathbf{A} = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}
+\end{equation*}
+
+mit dem Vektor $(y, y')^{\top}$. Ihr charakteristisches Polynom ist
+$\det(\mathbf{A} - \lambda\mathbf{E}) = (-\lambda)(-3 - \lambda) + 2 =
+\lambda^2 + 3\lambda + 2$, also genau das Polynom der DGL. Deshalb heißen die
+Nullstellen $\lambda_1$ und $\lambda_2$ auch Eigenwerte der DGL, genauer sind
+es die Eigenwerte der Matrix $\mathbf{A}$. Sogar die
+Eigenvektoren tauchen auf. Zum Eigenwert $-1$ gehört $(1, -1)^{\top}$, und das
+sind die Werte $y(0) = 1$ und $y'(0) = -1$ der Lösung $e^{-x}$. Mehr dazu sehen
+wir in Vorlesungen, die Systeme von DGL behandeln, etwa in der
+Regelungstechnik.
+
+Für beliebige Koeffizienten lösen wir die charakteristische Gleichung mit der
+$pq$-Formel. Mit der Diskriminante $D = \frac{a^2}{4} - b$ ergibt sich
 
 \begin{equation*}
 \lambda_{1,2} = -\frac{a}{2} \pm \sqrt{D}.
 \end{equation*}
 
-Je nach Vorzeichen von $D$ entstehen drei strukturell verschiedene Fälle. Dieser
-Abschnitt behandelt $D > 0$ und $D = 0$; der Fall $D < 0$ folgt in Abschnitt
-10.4.
+Für unser Beispiel ist $D = \frac{9}{4} - 2 = \frac{1}{4}$, also
+$\lambda_{1,2} = -\frac{3}{2} \pm \frac{1}{2}$, und das sind wieder $-1$ und
+$-2$. Je nach Vorzeichen von $D$ gibt es drei Fälle. Für $D > 0$ gibt es zwei
+verschiedene reelle Nullstellen, für $D = 0$ eine doppelte. Für $D < 0$ gibt es
+keine reelle Nullstelle, etwa bei $y'' + 9y = 0$ mit $\lambda^2 = -9$. Diesen
+Fall heben wir uns für die Schwingungen auf.
 
-## Der Fall $D > 0$: stark gedämpfte Schwebebahn
+## Was liefern zwei verschiedene reelle Nullstellen?
 
-Für $D > 0$ liefert die Lösungsformel zwei verschiedene reelle Eigenwerte
-$\lambda_1 \neq \lambda_2$. Jeder ergibt eine Lösung der homogenen ODE.
-Da $\lambda_1 \neq \lambda_2$, sind die beiden Exponentialfunktionen linear
-unabhängig. Wir rechnen das mit der Wronski-Determinante nach:
+Ist $D > 0$, erhalten wir zwei verschiedene reelle Nullstellen
+$\lambda_1 \neq \lambda_2$ und damit zwei Lösungen $e^{\lambda_1 x}$ und
+$e^{\lambda_2 x}$. *Bilden sie immer ein Fundamentalsystem?* Wir prüfen das mit
+der Wronski-Determinante:
 
-\begin{align*}
-W(e^{\lambda_1 x}, e^{\lambda_2 x})
-&= e^{\lambda_1 x}\cdot\lambda_2\,e^{\lambda_2 x} -
- e^{\lambda_2 x}\cdot\lambda_1\,e^{\lambda_1 x}
- = (\lambda_2 - \lambda_1)\,e^{(\lambda_1+\lambda_2)x} \neq 0,
-\end{align*}
+\begin{equation*}
+W\big(e^{\lambda_1 x}, e^{\lambda_2 x}\big)
+= e^{\lambda_1 x} \cdot \lambda_2\,e^{\lambda_2 x} -
+e^{\lambda_2 x} \cdot \lambda_1\,e^{\lambda_1 x}
+= (\lambda_2 - \lambda_1)\,e^{(\lambda_1 + \lambda_2)\,x}.
+\end{equation*}
 
-denn $\lambda_1 \neq \lambda_2$ und $e^{(\lambda_1+\lambda_2)x} > 0$ für alle $x$.
+Der erste Faktor ist ungleich null, weil die Nullstellen verschieden sind, und
+der zweite ist als Exponentialfunktion positiv. Die beiden Lösungen sind also
+immer linear unabhängig. Für unser Beispiel ergibt die Formel
+$W = (-2 + 1)\,e^{-3x} = -e^{-3x}$, wie wir es schon direkt ausgerechnet
+haben.
 
-```{admonition} Fundamentalsystem für $D > 0$
+```{admonition} Welches Fundamentalsystem gehört zu zwei reellen Nullstellen?
 :class: note
-Sind $\lambda_1 \neq \lambda_2$ zwei reelle Lösungen der charakteristischen
-Gleichung, so ist $\{e^{\lambda_1 x},\, e^{\lambda_2 x}\}$ ein Fundamentalsystem
-und die allgemeine Lösung lautet
+Hat die charakteristische Gleichung zwei verschiedene reelle Nullstellen
+$\lambda_1 \neq \lambda_2$, also $D > 0$, so bilden $e^{\lambda_1 x}$ und
+$e^{\lambda_2 x}$ ein Fundamentalsystem. Die allgemeine Lösung der homogenen
+DGL lautet
 
 \begin{equation*}
-y_h(x) = C_1\,e^{\lambda_1 x} + C_2\,e^{\lambda_2 x}, \quad C_1, C_2 \in \mathbb{R}.
+y_h = C_1\,e^{\lambda_1 x} + C_2\,e^{\lambda_2 x}, \qquad
+C_1, C_2 \in \mathbb{R}.
 \end{equation*}
 ```
 
-Wenn die Dämpfungskonstante der Schwebebahn so groß gewählt wird, dass $D > 0$
-gilt, kehrt der Fahrwagen nach einer Auslenkung ohne Schwingung in die Ruhelage
-zurück. Dieses Verhalten nennt man in der Schwingungslehre **Kriechfall** oder
-**aperiodisches Verhalten**.
-
-Wir wählen $a = 4.0~\text{s}^{-1}$ und $b = \omega_0^2 \approx 3.27~\text{s}^{-2}$.
-Die Diskriminante ist
+Als zweites Beispiel lösen wir das Anfangswertproblem
 
 \begin{equation*}
-D = \frac{(4.0)^2}{4} - 3.27 = 4.00 - 3.27 = 0.73~\text{s}^{-2} > 0.
+2y'' - 2y' - 4y = 0, \qquad y(0) = 3, \qquad y'(0) = 0.
 \end{equation*}
 
-Die Eigenwerte lauten:
+Vor $y''$ steht die Zahl $2$, die charakteristische Gleichung lautet also
+zunächst $2\lambda^2 - 2\lambda - 4 = 0$. Teilen durch $2$ ändert die
+Nullstellen nicht und ergibt $\lambda^2 - \lambda - 2 = 0$ mit $a = -1$ und
+$b = -2$. Die Diskriminante ist $D = \frac{1}{4} + 2 = \frac{9}{4} > 0$, und
+die Nullstellen sind $\lambda_{1,2} = \frac{1}{2} \pm \frac{3}{2}$, also
+$\lambda_1 = 2$ und $\lambda_2 = -1$. Die allgemeine Lösung lautet
 
 \begin{equation*}
-\lambda_{1,2} = -2.0 \pm \sqrt{0.73} = -2.0 \pm 0.854~\text{s}^{-1},
+y = C_1\,e^{2x} + C_2\,e^{-x}, \qquad C_1, C_2 \in \mathbb{R}.
 \end{equation*}
 
-also $\lambda_1 \approx -1.15~\text{s}^{-1}$ und $\lambda_2 \approx -2.85~\text{s}^{-1}$.
-Beide Eigenwerte sind negativ, sodass beide Exponentialterme für $t \to \infty$
-abklingen. Die allgemeine Lösung lautet:
+Mit $y' = 2C_1\,e^{2x} - C_2\,e^{-x}$ führen die Anfangswerte auf das
+Gleichungssystem $C_1 + C_2 = 3$ und $2C_1 - C_2 = 0$. Addieren ergibt
+$3C_1 = 3$, also $C_1 = 1$ und $C_2 = 2$. Die spezielle Lösung ist
 
 \begin{equation*}
-\varphi_h(t) = C_1\,e^{-1.15\,t} + C_2\,e^{-2.85\,t}.
+y = e^{2x} + 2e^{-x}.
 \end{equation*}
 
-Aus den Anfangsbedingungen $\varphi(0) = 0.231$ und $\varphi'(0) = 0$ folgt das
-Gleichungssystem
+Zur Probe ist $y(0) = 1 + 2 = 3$ und $y'(0) = 2 - 2 = 0$. Mit
+$y' = 2e^{2x} - 2e^{-x}$ und $y'' = 4e^{2x} + 2e^{-x}$ ist außerdem
+$2y'' - 2y' - 4y = (8 - 4 - 4)\,e^{2x} + (4 + 4 - 8)\,e^{-x} = 0$. Anders als in
+unserem durchgehenden Beispiel wächst diese Lösung über alle Grenzen, weil die
+Nullstelle $\lambda_1 = 2$ positiv ist. Sind dagegen beide Nullstellen negativ
+wie bei $y'' + 3y' + 2y = 0$, klingt jede Lösung ab, ohne zu schwingen. In der
+Schwingungslehre heißt dieser Fall **Kriechfall**.
 
-\begin{align*}
-C_1 + C_2 &= 0.231, \\
--1.15\,C_1 - 2.85\,C_2 &= 0.
-\end{align*}
+% <!-- markdownlint-disable MD013 -->
 
-Aus der zweiten Gleichung ergibt sich $C_1 = -2.48\,C_2$. Einsetzen in die erste:
+```{dropdown} Video "Allgemeine Lösung der homogenen linearen DGL 2. Ordnung" von Prof. Hielscher (TH Mannheim)
+<iframe width="927" height="588"
+src="https://www.youtube.com/embed/ofiDXMH428k?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
+title="Allgemeine Lösung der homogenen linearen DGL 2. Ordnung mit konstanten Koeffizienten"
+frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+```
+
+% <!-- markdownlint-enable MD013 -->
+
+## Was tun bei einer doppelten Nullstelle?
+
+Wir ändern unser Beispiel ein wenig und betrachten $y'' + 2y' + y = 0$. Die
+charakteristische Gleichung lautet
 
 \begin{equation*}
--2.48\,C_2 + C_2 = -1.48\,C_2 = 0.231
-\qquad \Rightarrow \qquad
-C_2 \approx -0.156, \quad C_1 \approx 0.387.
+\lambda^2 + 2\lambda + 1 = (\lambda + 1)^2 = 0,
 \end{equation*}
 
-Die partikuläre Lösung des Anfangswertproblems lautet:
+die Diskriminante ist $D = 1 - 1 = 0$, und es gibt nur die doppelte Nullstelle
+$\lambda = -1$. Der Exponentialansatz liefert damit nur die eine Lösung
+$e^{-x}$. Für ein Fundamentalsystem brauchen wir aber zwei linear unabhängige
+Lösungen. *Woher bekommen wir die zweite?* Eine ähnliche Lage kennen wir vom
+Resonanzfall bei den DGL 1. Ordnung. Bei $y' + 3y = e^{-3x}$ steckte die
+Störfunktion schon in der homogenen Lösung, und der Ansatz $C\,e^{-3x}$
+versagte. Geholfen hat ein zusätzlicher
+Faktor $x$. Wir probieren das auch hier und setzen $y = x\,e^{-x}$ an. Mit der
+Produktregel ist
 
 \begin{equation*}
-\varphi(t) = 0.387\,e^{-1.15\,t} - 0.156\,e^{-2.85\,t}.
+y' = (1 - x)\,e^{-x}, \qquad y'' = (x - 2)\,e^{-x},
 \end{equation*}
 
-*Was sagt das physikalisch?* Der Wagen kehrt ohne eine einzige Schwingung
-in die Ruhelage zurück. Der schnellere Term $e^{-2.85\,t}$ bestimmt das
-Anfangsverhalten, der langsamere Term $e^{-1.15\,t}$ das Langzeitverhalten.
-Ob das für den Fahrkomfort optimal ist, wird in Kapitel 11 untersucht, wenn
-erzwungene Schwingungen durch äußere Anregung hinzukommen.
-
-## Der Fall $D = 0$: aperiodischer Grenzfall
-
-Wenn $D$ genau null ist, hat die charakteristische Gleichung einen doppelten
-Eigenwert:
+und eingesetzt ergibt sich
 
 \begin{equation*}
-\lambda = -\frac{a}{2}.
+y'' + 2y' + y = \big((x - 2) + 2(1 - x) + x\big)\,e^{-x} = 0.
 \end{equation*}
 
-Das liefert zunächst nur eine Fundamentallösung $y_1 = e^{\lambda x}$. *Woher
-kommt die zweite?* Man kann zeigen, dass $y_2(x) = x\,e^{\lambda x}$ ebenfalls
-die homogene ODE erfüllt. Wir überprüfen das durch direktes Einsetzen. Die
-Ableitungen von $y_2$ lauten:
+Die Funktion $x\,e^{-x}$ ist also tatsächlich eine Lösung. *Klappt das bei jeder
+doppelten Nullstelle?* Eine doppelte Nullstelle gibt es nur für
+$D = 0$, und sie ist dann $\lambda = -\frac{a}{2}$, also $2\lambda + a = 0$.
+Für $y = x\,e^{\lambda x}$ ist $y' = (1 + \lambda x)\,e^{\lambda x}$ und
+$y'' = (2\lambda + \lambda^2 x)\,e^{\lambda x}$. Sortieren wir nach Termen mit
+und ohne $x$, wird die linke Seite der DGL zu
 
-\begin{align*}
-y_2' &= e^{\lambda x} + \lambda x\,e^{\lambda x} = (1 + \lambda x)\,e^{\lambda x}, \\
-y_2'' &= \lambda\,e^{\lambda x} + \lambda\,(1 + \lambda x)\,e^{\lambda x}
-        = (2\lambda + \lambda^2 x)\,e^{\lambda x}.
-\end{align*}
-
-Einsetzen in $y'' + ay' + by$:
-
-\begin{align*}
-y_2'' + a\,y_2' + b\,y_2
-&= e^{\lambda x}\Bigl[(2\lambda + a) +
-   \underbrace{(\lambda^2 + a\lambda + b)}_{=\,0}\cdot x\Bigr]
- = e^{\lambda x}\!\left[2\left(-\tfrac{a}{2}\right) + a\right]
- = 0. \quad \checkmark
-\end{align*}
-
-Die Wronski-Determinante bestätigt die lineare Unabhängigkeit von $y_1$ und $y_2$:
+% <!-- markdownlint-disable -->
 
 \begin{equation*}
-W(e^{\lambda x}, x\,e^{\lambda x})
-= e^{\lambda x}\cdot(1 + \lambda x)\,e^{\lambda x} -
-x\,e^{\lambda x}\cdot\lambda\,e^{\lambda x}
-= e^{2\lambda x}(1 + \lambda x - \lambda x)
-= e^{2\lambda x} \neq 0.
+y'' + a\,y' + b\,y
+= \Big(\underbrace{\big(\lambda^2 + a\,\lambda + b\big)}_{=\,0}\,x
++ \underbrace{(2\lambda + a)}_{=\,0}\Big)\,e^{\lambda x} = 0.
 \end{equation*}
 
-```{admonition} Fundamentalsystem für $D = 0$
+% <!-- markdownlint-enable -->
+
+Die erste Klammer ist null, weil $\lambda$ die charakteristische Gleichung
+löst, die zweite, weil $\lambda$ doppelte Nullstelle ist. Die
+Wronski-Determinante der beiden Lösungen ist
+
+\begin{equation*}
+W\big(e^{\lambda x}, x\,e^{\lambda x}\big)
+= e^{\lambda x} \cdot (1 + \lambda x)\,e^{\lambda x} -
+x\,e^{\lambda x} \cdot \lambda\,e^{\lambda x}
+= e^{2\lambda x} \neq 0,
+\end{equation*}
+
+sie sind also linear unabhängig.
+
+```{admonition} Welches Fundamentalsystem gehört zu einer doppelten Nullstelle?
 :class: note
-Hat die charakteristische Gleichung den doppelten Eigenwert $\lambda = -a/2$,
-so ist $\{e^{\lambda x},\, x\,e^{\lambda x}\}$ ein Fundamentalsystem und die
-allgemeine Lösung lautet
+Hat die charakteristische Gleichung die doppelte Nullstelle
+$\lambda = -\frac{a}{2}$, also $D = 0$, so bilden $e^{\lambda x}$ und
+$x\,e^{\lambda x}$ ein Fundamentalsystem. Die allgemeine Lösung der homogenen
+DGL lautet
 
 \begin{equation*}
-y_h(x) = (C_1 + C_2\,x)\,e^{\lambda x}, \quad C_1, C_2 \in \mathbb{R}.
+y_h = C_1\,e^{\lambda x} + C_2\,x\,e^{\lambda x}
+= (C_1 + C_2\,x)\,e^{\lambda x}, \qquad C_1, C_2 \in \mathbb{R}.
 \end{equation*}
 ```
 
-Den Fall $D = 0$ nennt man in der Schwingungslehre den **aperiodischen
-Grenzfall**: Es ist genau die Grenze zwischen schwingendem und kriechendem
-Verhalten. Die zugehörige Dämpfungskonstante heißt **kritische Dämpfung**.
-
-Für die Schwebebahn tritt kritische Dämpfung bei $a = 2\omega_0$ auf. Mit
-$\omega_0 \approx 1.81~\text{s}^{-1}$ ist $a = 3.62~\text{s}^{-1}$.
-Probe: $D = (3.62)^2/4 - 3.27 = 3.27 - 3.27 = 0$. Der doppelte Eigenwert
-ist $\lambda = -1.81~\text{s}^{-1}$, und die allgemeine Lösung lautet
+Für $y'' + 2y' + y = 0$ ist die allgemeine Lösung also
+$y = (C_1 + C_2\,x)\,e^{-x}$. Wir stellen dieselben Anfangswerte wie beim
+durchgehenden Beispiel, nämlich $y(0) = 1$ und $y'(0) = 0$. Die Ableitung ist
+$y' = (C_2 - C_1 - C_2\,x)\,e^{-x}$, und bei $x = 0$ erhalten wir $C_1 = 1$ und
+$C_2 - C_1 = 0$, also $C_2 = 1$. Die spezielle Lösung lautet
 
 \begin{equation*}
-\varphi_h(t) = (C_1 + C_2\,t)\,e^{-1.81\,t}.
+y = (1 + x)\,e^{-x}.
 \end{equation*}
 
-Die Anfangsbedingungen $\varphi(0) = 0.231$ und $\varphi'(0) = 0$ ergeben:
+Zur Probe ist $y(0) = 1$, und mit $y' = -x\,e^{-x}$ ist $y'(0) = 0$. Auch diese
+Lösung fällt vom Startwert $1$ auf null ab, ohne zu schwingen. Allgemein klingt
+bei $\lambda < 0$ jede Lösung $(C_1 + C_2\,x)\,e^{\lambda x}$ ab, weil die
+Exponentialfunktion schneller gegen null geht, als der Faktor $C_1 + C_2\,x$
+wächst, und sie wechselt höchstens einmal das Vorzeichen. Ist $\lambda < 0$,
+klingen also alle Lösungen ab, liegt der Fall $D = 0$ genau an der Grenze zu
+den Schwingungen und heißt in der Schwingungslehre **aperiodischer
+Grenzfall**. Die folgende Tabelle fasst die
+Fälle zusammen.
 
-\begin{align*}
-\varphi(0) &= C_1 \stackrel{!}{=} 0.231, \\
-\varphi'(0) &= C_2 - 1.81\cdot C_1 = C_2 - 0.418 \stackrel{!}{=} 0
-\quad \Rightarrow \quad C_2 = 0.418.
-\end{align*}
+% <!-- markdownlint-disable MD013 -->
 
-Die partikuläre Lösung lautet:
+| Diskriminante $D = \frac{a^2}{4} - b$ | Nullstellen | Fundamentalsystem | Beispiel |
+| --- | --- | --- | --- |
+| $D > 0$ | $\lambda_1 \neq \lambda_2$ reell | $e^{\lambda_1 x}$, $e^{\lambda_2 x}$ | $y'' + 3y' + 2y = 0$: $e^{-x}$, $e^{-2x}$ |
+| $D = 0$ | $\lambda = -\frac{a}{2}$ doppelt | $e^{\lambda x}$, $x\,e^{\lambda x}$ | $y'' + 2y' + y = 0$: $e^{-x}$, $x\,e^{-x}$ |
+| $D < 0$ | keine reellen | folgt bei den Schwingungen | $y'' + 9y = 0$ |
 
-\begin{equation*}
-\varphi(t) = (0.231 + 0.418\,t)\,e^{-1.81\,t}.
-\end{equation*}
+% <!-- markdownlint-enable MD013 -->
 
-Der Wagen kehrt ohne Schwingung und dabei schnellstmöglich in die Ruhelage
-zurück. In der Regelungstechnik und im Fahrzeugbau ist die kritische Dämpfung
-daher ein häufiges Auslegungsziel.
+% <!-- markdownlint-disable MD013 -->
 
-```{dropdown} Video "Allgemeine Lösung" von Prof. Hielscher (TH Mannheim)
-<iframe width="1106" height="702" src="https://www.youtube.com/embed/ofiDXMH428k?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07" title="Allgemeine Lösung der homogenen linearen DGL 2. Ordnung mit konstanten Koeffizienten" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+```{dropdown} Video "Homogene Differentialgleichung 2. Ordnung, doppelte Nullstelle" von lernflix
+<iframe width="927" height="521"
+src="https://www.youtube.com/embed/d8DJ4UkQMnQ?list=PLjVetqThgyWUzbQ8KdoaCGLwT7F2LUIVA"
+title="Wie löse ich eine homogene Differentialgleichung 2.Ordnung? | doppelte homogene Lösung | DGL"
+frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
 
-```{dropdown} Video "Allgemeine Lösung Teil 2" von Prof. Hielscher (TH Mannheim)
-<iframe width="1106" height="702" src="https://www.youtube.com/embed/kAshQrZljU4?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07" title="Allgemeine Lösungen der homogenen linearen DGL 2. Ordnung mit konstanten Koeffizienten - Teil 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-```
-
-```{dropdown} Video "Homogene Differentialgleichung 2. Ordnung (Teil 1)" von lernflix
-<iframe width="1129" height="635" src="https://www.youtube.com/embed/S-3obH19RDo" title="Wie löse
-ich eine homogene Differentialgleichung 2. Ordnung? | reelle  homogene Lösung" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;
-web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-```
-
-```{dropdown} Video "Homogene Differentialgleichung 2. Ordnung (Teil 2)" von lernflix
-<iframe width="1129" height="635" src="https://www.youtube.com/embed/d8DJ4UkQMnQ?list=PLjVetqThgyWUzbQ8KdoaCGLwT7F2LUIVA" title="Wie löse ich eine homogene Differentialgleichung 2.Ordnung? | doppelte homogene Lösung | DGL" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-```
-
-```{dropdown} Video "Lineare DGL 2. Ordnung" von Mathe mit Nina
-<iframe width="1129" height="635" src="https://www.youtube.com/embed/MZxec3G6AUI"
-title="Lineare DGL 2. Ordnung - homogene Lösung Fallunterscheidung - schnell und einfach erklärt" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-</iframe>
-```
+% <!-- markdownlint-enable MD013 -->
 
 ## Zusammenfassung und Ausblick
 
-Der Exponentialansatz $y = e^{\lambda x}$ reduziert die homogene ODE 2. Ordnung
-auf die charakteristische Gleichung $\lambda^2 + a\lambda + b = 0$. Für $D > 0$
-liefern zwei verschiedene reelle Eigenwerte direkt das Fundamentalsystem; für
-$D = 0$ ergänzt das Produkt $x\,e^{\lambda x}$ die einzige Exponentiallösung zu
-einem vollständigen Fundamentalsystem. In beiden Fällen klingen die Lösungen
-monoton ab, sofern die Eigenwerte negativ sind.
-
-Noch nicht behandelt ist der Fall $D < 0$: Die charakteristische Gleichung hat
-dann keine reellen Lösungen, und der Exponentialansatz liefert zunächst komplexe
-Ausdrücke. Abschnitt 10.4 zeigt, wie die Euler-Formel diese in reelle Kosinus-
-und Sinusfunktionen umschreibt, und erklärt damit, warum die ungedämpfte
-Schwebebahn aus Abschnitt 10.1 mit $\cos(\omega_0 t)$ und $\sin(\omega_0 t)$
-schwingt.
+Der Exponentialansatz $y = e^{\lambda x}$ verwandelt die homogene DGL
+$y'' + a\,y' + b\,y = 0$ in die charakteristische Gleichung
+$\lambda^2 + a\,\lambda + b = 0$, deren Polynom wir als charakteristisches
+Polynom einer Matrix wiedererkennen. Bei zwei verschiedenen
+reellen Nullstellen bilden $e^{\lambda_1 x}$ und $e^{\lambda_2 x}$ ein
+Fundamentalsystem, bei einer doppelten Nullstelle $e^{\lambda x}$ und
+$x\,e^{\lambda x}$. Für $y'' + 3y' + 2y = 0$ haben wir so die Lösungen
+$e^{-x}$ und $e^{-2x}$ hergeleitet, und für
+$y'' + 2y' + y = 0$ mit $y(0) = 1$, $y'(0) = 0$ ergibt sich $(1 + x)\,e^{-x}$.
+Offen ist der Fall $D < 0$, etwa bei $y'' + 2y' + 5y = 0$. In Kapitel 12.1
+rechnen wir dort mit komplexen Nullstellen $\lambda = -1 \pm 2i$ und erhalten
+reelle Lösungen, die schwingen. Damit lösen wir dann auch $y'' + 9y = 0$, ohne
+raten zu müssen.

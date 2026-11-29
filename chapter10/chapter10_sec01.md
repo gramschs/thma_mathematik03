@@ -138,7 +138,8 @@ Integrationskonstante übernimmt die Rolle von $A$ in der homogenen Lösung. Wei
 wir die Konstante der homogenen Lösung durch eine veränderliche Funktion
 ersetzen, heißt das Verfahren **Variation der Konstanten**.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Spezielle Lösung der inhomogenen linearen DGL 1. Ordnung" von Prof. Hielscher (TH Mannheim)
 <iframe width="927" height="588"
 src="https://www.youtube.com/embed/k3AZSl7wfy4?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
@@ -155,7 +156,8 @@ frameborder="0" allow="accelerometer; autoplay; clipboard-write;
 encrypted-media; gyroscope; picture-in-picture; web-share"
 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Warum fällt beim Einsetzen immer ein Term weg?
 
@@ -174,13 +176,15 @@ Beispiel war $y_1 = \frac{1}{x}$. Der Ansatz der Variation der Konstanten
 lautet $y_p = A(x) \cdot y_1$. Mit der Produktregel und anschließendem
 Ausklammern von $A(x)$ wird die linke Seite zu
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 y_p' + f(x)\,y_p
 = A'(x)\,y_1 + A(x)\,y_1' + f(x)\,A(x)\,y_1
 = A'(x)\,y_1 + A(x)\,\underbrace{\big(y_1' + f(x)\,y_1\big)}_{=\,0}.
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Die Klammer ist null, weil $y_1$ die homogene DGL löst. Der Term mit $A(x)$
 fällt also immer weg, und zwar aus demselben Grund, aus dem die homogene Lösung
@@ -243,7 +247,8 @@ $y_p' = x\,e^{\frac{x^2}{2}} + \frac{x^3}{2}\,e^{\frac{x^2}{2}}$. Ziehen wir
 $x\,y_p = \frac{x^3}{2}\,e^{\frac{x^2}{2}}$ ab, bleibt genau die rechte Seite
 $x\,e^{\frac{x^2}{2}}$ stehen.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Variation der Konstanten, 1. Ordnung, Beispiel" von MathemaTrick
 <iframe width="927" height="521" src="https://www.youtube.com/embed/AWdLkNZJZ70"
 title="Differentialgleichung inhomogen lösen, Variation der Konstanten"
@@ -251,7 +256,8 @@ frameborder="0" allow="accelerometer; autoplay; clipboard-write;
 encrypted-media; gyroscope; picture-in-picture; web-share"
 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Zusammenfassung und Ausblick
 

@@ -367,5 +367,5 @@ einer Konstanten, die DGL $y'' + 9y = 0$ die allgemeine Lösung
 $y = C_1\cos(3x) + C_2\sin(3x)$ mit zwei Konstanten. *Wie wählen wir aus einer
 solchen Schar eine einzige Lösung aus, und wie viele Bedingungen brauchen wir
 dafür?* Das klären wir in Kapitel 8.2 mit Anfangs- und Randbedingungen. In
-Kapitel 11 lernen wir dann ein Verfahren, mit dem wir Gleichungen wie
-$y'' + 9y = 0$ lösen, ohne raten zu müssen.
+den Kapiteln 11 und 12 lernen wir dann ein Verfahren, mit dem wir Gleichungen
+wie $y'' + 9y = 0$ lösen, ohne raten zu müssen.

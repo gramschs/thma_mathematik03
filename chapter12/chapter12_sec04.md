@@ -3,7 +3,7 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 12.4 Erzwungene Schwingungen und Resonanz
+# 12.4 Schwingungen und Bewegungsgleichungen: DGL 2. Ordnung in der Technik
 
 ```{admonition} Dieses Kapitel wird gerade überarbeitet
 :class: warning
@@ -12,258 +12,265 @@ rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin könn
 sich Aufbau und Inhalt noch ändern.
 ```
 
-In Abschnitt 11.3 schwang unser Maschinenelement ohne jede äußere Kraft mit
-konstanter Amplitude: ein idealisiertes, aber physikalisch klares Bild. Jetzt
-bringen wir eine periodische Kraft ins Spiel, wie sie in der Praxis durch eine
-Unwucht in einem rotierenden Bauteil entsteht. *Was passiert, wenn die
-Drehfrequenz des Rotors genau die Eigenfrequenz des Systems trifft?* Die
-Antwort auf diese Frage ist eines der wichtigsten Entwurfskriterien im
-Maschinenbau.
+In den Abschnitten 11.1 und 11.2 haben wir die ODE des Feder-Masse-Dämpfer-Systems
+stets als fertige Gleichung übernommen und ihre Lösung bestimmt. Jetzt gehen
+wir einen Schritt zurück und fragen: *Wie entsteht diese Gleichung überhaupt
+aus den physikalischen Gesetzen?* Außerdem betrachten wir den Sonderfall ohne
+Dämpfung und ohne äußere Kraft. Er führt auf die reinste Form der Schwingung
+und auf eine der wichtigsten Kenngrößen der Ingenieurpraxis: die Kreisfrequenz.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-
-* [ ] Sie können die inhomogene Schwingungsgleichung
-  $y'' + \omega_0^2\,y = (F_0/m)\,\sin(\Omega t)$ aufstellen und die
-  partikuläre Lösung für $\Omega \neq \omega_0$ durch den Ansatz
-  $y_p = A\,\sin(\Omega t)$ berechnen.
-* [ ] Sie kennen die **Resonanzamplitude**
-  $\hat{y}_p = \frac{F_0/m}{|\omega_0^2 - \Omega^2|}$ und verstehen,
-  warum sie für $\Omega \to \omega_0$ unbegrenzt wächst und nur für
-  $\Omega \neq \omega_0$ sinnvoll definiert ist.
-* [ ] Sie erkennen den Resonanzfall $\Omega = \omega_0$ und können erklären,
-  warum der modifizierte Ansatz eine mit $t$ linear wachsende Lösung liefert,
-  die zur **Resonanzkatastrophe** führt.
-* [ ] Sie können die **kritische Drehzahl** als diejenige Betriebsdrehzahl
-  beschreiben, bei der $\Omega = \omega_0$ gilt, und die Bedeutung dieser
-  Größe für den Maschinenbau erläutern.
+* [ ] Sie können ein Feder-Masse-System physikalisch beschreiben, die
+  wirkenden Kräfte benennen und aus dem Newtonschen Gesetz $ma = F$ die
+  **Bewegungsgleichung** als lineare ODE 2. Ordnung aufstellen.
+* [ ] Sie erkennen die **Schwingungsgleichung** $y'' + \omega_0^2\,y = 0$ als
+  Sonderfall ohne Dämpfung und ohne äußere Kraft und können sie einem
+  gegebenen physikalischen System zuordnen.
+* [ ] Sie können die allgemeine Lösung der Schwingungsgleichung mit den
+  Fundamentallösungen $\cos(\omega_0 t)$ und $\sin(\omega_0 t)$ angeben und
+  die **Kreisfrequenz** $\omega_0 = \sqrt{k/m}$ physikalisch interpretieren.
+* [ ] Sie können aus vorgegebenen Anfangsbedingungen die Konstanten $C_1$ und
+  $C_2$ bestimmen und die Lösung als **Amplitude** und **Schwingungsdauer**
+  physikalisch deuten.
 ```
 
-## Wie reagiert das System auf eine periodische Erregerkraft?
+## Wie entsteht die Bewegungsgleichung aus dem Newtonschen Gesetz?
 
-Eine rotierende Welle mit kleiner Unwucht erzeugt eine Kraft, die mit der
-Drehfrequenz $\Omega$ periodisch schwankt. Wir modellieren diese Kraft als
-$F(t) = F_0\,\sin(\Omega t)$ mit $F_0 = 4~\text{N}$. Um das Resonanzphänomen
-in seiner reinsten Form zu zeigen, betrachten wir das ungedämpfte System
-($d = 0$). Mit $m = 2~\text{kg}$, $\omega_0^2 = k/m = 2~\text{s}^{-2}$ und
-$F_0/m = 2~\text{m\,s}^{-2}$ lautet die inhomogene Schwingungsgleichung:
+Wir betrachten unser Feder-Masse-System aus Kapitel 11: Ein Maschinenelement
+der Masse $m = 2~\text{kg}$ ist horizontal verschiebbar und über eine Feder
+mit Steifigkeit $k = 4~\text{N/m}$ am Gestell befestigt. Ein Dämpfer mit
+Konstante $d \geq 0$ wirkt parallel zur Feder. Die Auslenkung aus der Ruhelage
+zur Zeit $t$ bezeichnen wir mit $y(t)$, gemessen in Metern und positiv in
+Bewegungsrichtung.
 
-\begin{equation*}
-y'' + 2\,y = 2\,\sin(\Omega\,t).
-\end{equation*}
+Drei Kräfte wirken auf das Element: die Federkraft $F_F = -k\,y$, die
+Dämpferkraft $F_D = -d\,y'$ sowie eine mögliche äußere Kraft $F(t)$.
 
-Für $\Omega \neq \omega_0 = \sqrt{2}$ setzen wir den Ansatz
-$y_p = A\,\sin(\Omega t) + B\,\cos(\Omega t)$ an. Da die ODE keinen $y'$-Term
-enthält und die rechte Seite nur Sinus enthält, koppeln Sinus- und
-Kosinusanteile im Koeffizientenvergleich nicht. Einsetzen liefert:
-
-\begin{align*}
-y_p'' + 2\,y_p
-&= (2 - \Omega^2)(A\,\sin(\Omega t) + B\,\cos(\Omega t))
-\stackrel{!}{=} 2\,\sin(\Omega t).
-\end{align*}
-
-Koeffizientenvergleich ergibt $B = 0$ und:
-
-\begin{equation*}
-(2 - \Omega^2)\,A = 2
-\qquad \Rightarrow \qquad
-A = \frac{2}{2 - \Omega^2}.
-\end{equation*}
-
-In allgemeiner Schreibweise mit $\omega_0^2 = k/m$ lautet die partikuläre
-Lösung:
-
-\begin{equation*}
-y_p(t) = \frac{F_0/m}{\omega_0^2 - \Omega^2}\,\sin(\Omega\,t).
-\end{equation*}
-
-```{admonition} Was ist ... die Resonanzamplitude?
-:class: note
-Bei der ungedämpften erzwungenen Schwingung
-$y'' + \omega_0^2\,y = (F_0/m)\,\sin(\Omega t)$ lautet die
-**Resonanzamplitude** der partikulären Lösung:
-
-\begin{equation*}
-\hat{y}_p = \frac{F_0/m}{|\omega_0^2 - \Omega^2|}.
-\end{equation*}
-
-Diese Formel ist nur für $\Omega \neq \omega_0$ definiert: Im exakten
-Resonanzfall $\Omega = \omega_0$ existiert keine sinusförmige stationäre
-Antwort mehr; die partikuläre Lösung enthält dann einen Faktor $t$ und
-wächst im Betrag mit der Zeit.
-
-Für sehr langsame Erregung $\Omega \to 0$ gilt $\hat{y}_p \to F_0/k$: das
-ist die statische Auslenkung unter der Kraft $F_0$. Für $\Omega \to \omega_0$
-wächst $\hat{y}_p$ ohne Schranke. Im schwingungstechnischen Sinn bezeichnet
-man genau diesen Fall der Frequenzgleichheit von Eigenfrequenz und
-Erregerfrequenz als **Resonanz**.
-```
-
-Wir berechnen die vollständige Lösung für $\Omega = 1~\text{rad\,s}^{-1}$,
-also für eine Drehzahl deutlich unterhalb der Eigenfrequenz
-$\omega_0 = \sqrt{2} \approx 1.41~\text{rad\,s}^{-1}$:
-
-\begin{equation*}
-A = \frac{2}{2 - 1^2} = 2
-\qquad \Rightarrow \qquad
-y_p(t) = 2\,\sin(t).
-\end{equation*}
-
-Wir verifizieren durch Einsetzen:
-$y_p'' + 2\,y_p = -2\sin(t) + 4\sin(t) = 2\sin(t)$. $\checkmark$
-
-Für die Anfangsbedingungen $y(0) = 0$ und $y'(0) = 0$ (System startet in
-Ruhe, die Unwuchtkraft setzt bei $t = 0$ ein) ergibt sich mit der allgemeinen
-Lösung $y = C_1\cos(\sqrt{2}\,t) + C_2\sin(\sqrt{2}\,t) + 2\sin(t)$:
-
-\begin{equation*}
-C_1 = 0, \qquad \sqrt{2}\,C_2 + 2 = 0 \;\Rightarrow\; C_2 = -\sqrt{2}.
-\end{equation*}
-
-Die vollständige Lösung lautet:
-
-\begin{equation*}
-y(t) = -\sqrt{2}\,\sin(\sqrt{2}\,t) + 2\,\sin(t)~\text{m}.
-\end{equation*}
-
-Die Bewegung ist eine Überlagerung zweier Sinusschwingungen: die freie
-Schwingung bei $\omega_0 = \sqrt{2}$ mit Amplitude $\sqrt{2} \approx 1.41~\text{m}$
-und die erzwungene Schwingung bei $\Omega = 1$ mit Amplitude $2~\text{m}$. Beide
-Amplituden sind endlich. Da die Frequenzen nahe beieinander liegen, zeigt der
-Verlauf eine typische **Schwebung**: Die schnelle Schwingung wird von einer
-langsam veränderlichen Hüllkurve mit der Differenzfrequenz $|\omega_0 - \Omega|$
-moduliert. In der Maschinendynamik nennt man diesen Betriebszustand
-den unterkritischen Betrieb: Die Drehfrequenz liegt unterhalb der kritischen
-Drehzahl, die Schwingungen bleiben beherrschbar.
-
-## Was passiert, wenn die Erregerfrequenz die Eigenfrequenz trifft?
-
-Wir erhöhen die Drehzahl auf genau $\Omega = \omega_0 = \sqrt{2}~\text{rad\,s}^{-1}$.
-Die ODE lautet jetzt:
-
-\begin{equation*}
-y'' + 2\,y = 2\,\sin(\sqrt{2}\,t).
-\end{equation*}
-
-Der Standardansatz $y_p = A\,\sin(\sqrt{2}\,t) + B\,\cos(\sqrt{2}\,t)$ schlägt
-fehl, weil $\sin(\sqrt{2}\,t)$ und $\cos(\sqrt{2}\,t)$ Lösungen der homogenen
-ODE sind. Einsetzen würde $0 = 2\sin(\sqrt{2}\,t)$ ergeben. Wie in Abschnitt
-11.2 gezeigt, rettet ein zusätzlicher Faktor $t$ den Ansatz:
-
-\begin{equation*}
-y_p(t) = A\,t\,\sin(\sqrt{2}\,t) + B\,t\,\cos(\sqrt{2}\,t).
-\end{equation*}
-
-Wir berechnen $y_p'' + 2\,y_p$. Nach zweimaligem Ableiten und Vereinfachen
-verbleiben nur die zeitlich konstanten Vorfaktoren:
-
-\begin{equation*}
-y_p'' + 2\,y_p = 2A\,\sqrt{2}\,\cos(\sqrt{2}\,t) - 2B\,\sqrt{2}\,\sin(\sqrt{2}\,t).
-\end{equation*}
-
-Der Koeffizientenvergleich mit $2\,\sin(\sqrt{2}\,t)$ liefert:
-
-\begin{equation*}
-2A\sqrt{2} = 0 \;\Rightarrow\; A = 0,
-\qquad
--2B\sqrt{2} = 2 \;\Rightarrow\; B = -\frac{\sqrt{2}}{2}.
-\end{equation*}
-
-Die partikuläre Lösung im Resonanzfall lautet:
-
-\begin{equation*}
-y_p(t) = -\frac{\sqrt{2}}{2}\,t\,\cos(\sqrt{2}\,t).
-\end{equation*}
-
-Wir verifizieren durch Einsetzen. Mit $y_p'' = 2\sin(\sqrt{2}\,t) + \sqrt{2}\,t\,\cos(\sqrt{2}\,t)$
-gilt:
-
-\begin{equation*}
-y_p'' + 2\,y_p
-= 2\sin(\sqrt{2}\,t) + \sqrt{2}\,t\,\cos(\sqrt{2}\,t) -
-  \sqrt{2}\,t\,\cos(\sqrt{2}\,t)
-= 2\sin(\sqrt{2}\,t). \quad \checkmark
-\end{equation*}
-
-Für die Anfangsbedingungen $y(0) = 0$, $y'(0) = 0$ ergibt sich die vollständige
-Lösung:
-
-\begin{equation*}
-y(t) = \tfrac{1}{2}\,\sin(\sqrt{2}\,t)
-       - \tfrac{\sqrt{2}}{2}\,t\,\cos(\sqrt{2}\,t)~\text{m}.
-\end{equation*}
-
-Der erste Term $\tfrac{1}{2}\sin(\sqrt{2}\,t)$ ist eine gewöhnliche Sinusschwingung
-mit beschränkter Amplitude. Der zweite Term $-\tfrac{\sqrt{2}}{2}\,t\,\cos(\sqrt{2}\,t)$
-ist das Kennzeichen der **Resonanzkatastrophe**: Seine Amplitude $\tfrac{\sqrt{2}}{2}\,t$
-wächst linear mit der Zeit ohne jede Schranke. Nach $t = 10~\text{s}$ beträgt
-die Amplitude bereits $\tfrac{\sqrt{2}}{2} \cdot 10 \approx 7.1~\text{m}$, nach
-$t = 100~\text{s}$ über $70~\text{m}$. Ein reales Bauteil würde bei einem
-Bruchteil dieser Werte versagen.
-
-```{figure} pics/chap11_sec04_fig01.svg
-:name: fig-chap11-sec04-resonanzkatastrophe
-
-Zeitverlauf der vollständigen Lösung im Resonanzfall $\Omega = \omega_0 = \sqrt{2}\,\text{rad\,s}^{-1}$ mit den Hüllkurven $\pm\tfrac{\sqrt{2}}{2}\,t$, die das unbegrenzte lineare Amplitudenwachstum zeigen.
+```{figure} pics/chap11_sec03_fig01.svg
+---
+name: chap11_sec03_fig01
+---
+Alle drei am Maschinenelement angreifenden Kräfte: Federkraft $F_F = -k\,y$
+(rot) und Dämpferkraft $F_D = -d\,y'$ (orange) wirken der Auslenkung entgegen,
+die äußere Kraft $F(t)$ (blau) treibt das System an.
 (Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
 ```
 
-```{admonition} Merkregel: Resonanz und kritische Drehzahl
-:class: note
-Die **kritische Drehzahl** $n_{\text{krit}}$ einer Welle oder eines Rotors ist
-die Drehzahl, bei der die Erregerfrequenz $\Omega = 2\pi\,n$ mit der
-Eigenfrequenz $\omega_0 = \sqrt{k/m}$ übereinstimmt:
+Das negative Vorzeichen bei $F_F$ und $F_D$ zeigt an, dass beide Kräfte der
+Auslenkung und der Bewegung entgegenwirken. Das zweite Newtonsche Gesetz $m\,a =
+F_{\text{ges}}$ liefert mit $a = y''$:
 
 \begin{equation*}
-n_{\text{krit}} = \frac{\omega_0}{2\pi} = \frac{1}{2\pi}\sqrt{\frac{k}{m}}.
+m\,y''(t) = -k\,y(t) - d\,y'(t) + F(t).
 \end{equation*}
 
-Im schwingungstechnischen Sinn spricht man genau in diesem Fall
-$\Omega = \omega_0$ von **Resonanz**. Im Maschinenbau wird die kritische
-Drehzahl entweder durch gezielte Dämpfung entschärft oder durch konstruktive
-Maßnahmen so gelegt, dass der Betriebsbereich sie weit verfehlt.
+Division durch $m$ und die Abkürzungen $a_D = d/m$ sowie $\omega_0^2 = k/m$
+ergeben die Standardform:
+
+\begin{equation*}
+y''(t) + a_D\,y'(t) + \omega_0^2\,y(t) = \frac{F(t)}{m}.
+\end{equation*}
+
+Für unsere Parameter mit $d = 6~\text{N\,s/m}$ ergibt sich $a_D = 3~\text{s}^{-1}$
+und $\omega_0^2 = 2~\text{s}^{-2}$. Das ist genau die Gleichung aus den
+Abschnitten 11.1 und 11.2. Wir sehen also: Die Koeffizienten $a_D$ und
+$\omega_0^2$ sind nicht willkürlich gewählt, sondern tragen konkrete
+physikalische Bedeutung.
+
+```{admonition} Was ist ... die Bewegungsgleichung eines Feder-Masse-Systems?
+:class: note
+Für ein Feder-Masse-Dämpfer-System mit Masse $m$, Federkonstante $k$,
+Dämpfungskonstante $d$ und äußerer Kraft $F(t)$ lautet die
+**Bewegungsgleichung**:
+
+\begin{equation*}
+y'' + \frac{d}{m}\,y' + \frac{k}{m}\,y = \frac{F(t)}{m}.
+\end{equation*}
+
+Die Größe $\omega_0 = \sqrt{k/m}$ heißt **Eigenkreisfrequenz** des Systems.
+Sie hängt ausschließlich von den Systemparametern $k$ und $m$ ab, nicht von
+den Anfangsbedingungen oder der äußeren Kraft.
 ```
 
-```{figure} pics/chap11_sec04_fig02.svg
-:name: fig-chap11-sec04-amplitudenfrequenzgang
+[![Schwingungsplot](../logos/app_start_badge.svg)](https://gramschs.github.io/thma_mathematik03_assets/interactive/chapter11/chap11_sec03_systemparameter.html)
 
-Amplitudenfrequenzgang der ungedämpften erzwungenen Schwingung: Die normierte Resonanzamplitude $\hat{y}_p\,k/F_0$ divergiert bei $\Omega = \omega_0$ und nähert sich für $\Omega \to 0$ dem statischen Wert $F_0/k$ an.
+Dieselbe Gleichungsstruktur tritt überall in der Technik auf, wo ein System
+aus einer Gleichgewichtslage ausgelenkt wird und eine rücktreibende Kraft
+wirkt. Beim Fadenpendel der Länge $L$ liefert das Newtonsche Gesetz
+(mit Kleinwinkelnäherung) $\varphi'' + (g/L)\,\varphi = 0$, also
+$\omega_0 = \sqrt{g/L}$. Bei einer Torsionswelle mit Massenträgheitsmoment
+$J$ und Torsionssteifigkeit $c$ gilt entsprechend $\theta'' + (c/J)\,\theta = 0$,
+also $\omega_0 = \sqrt{c/J}$. Alle drei Systeme führen auf dieselbe
+mathematische Form, und alle drei werden in der Technischen Mechanik und der
+Maschinendynamik mit denselben Methoden behandelt.
+
+## Was ist die Schwingungsgleichung und wie lautet ihre allgemeine Lösung?
+
+Wir betrachten jetzt den Sonderfall ohne Dämpfung ($d = 0$) und ohne äußere
+Kraft ($F = 0$). Mit unseren Parametern $m = 2~\text{kg}$ und $k = 4~\text{N/m}$
+lautet die ODE:
+
+\begin{equation*}
+y'' + 2\,y = 0.
+\end{equation*}
+
+*Was schwingt hier eigentlich, wenn keine äußere Kraft treibt und keine
+Dämpfung Energie entzieht?* Allein die Anfangsbedingungen setzen das System
+in Bewegung, zum Beispiel eine anfängliche Auslenkung oder ein Anstoß. Das
+System schwingt dann unbegrenzt weiter, weil keine Energie dissipiert wird.
+
+```{admonition} Was ist ... die Schwingungsgleichung?
+:class: note
+Die Gleichung
+
+\begin{equation*}
+y''(t) + \omega_0^2\,y(t) = 0, \quad \omega_0 > 0,
+\end{equation*}
+
+heißt **Schwingungsgleichung**. Sie ist der Sonderfall der linearen ODE
+2. Ordnung mit $a = 0$ (keine Dämpfung) und $g(t) = 0$ (keine äußere Kraft).
+Die Konstante $\omega_0$ heißt **Kreisfrequenz** und gibt an, wie schnell das
+System schwingt. Die Schwingungsdauer beträgt $T = 2\pi/\omega_0$.
+```
+
+Für die allgemeine Lösung nutzen wir das Ergebnis aus Abschnitt 10.4. Die
+charakteristische Gleichung $\lambda^2 + \omega_0^2 = 0$ hat keine reellen
+Lösungen, sondern die rein imaginären Eigenwerte $\lambda_{1,2} = \pm\,i\,\omega_0$.
+Das ist der Fall $D < 0$ aus Abschnitt 10.4 mit Abklingrate $\alpha = 0$, also
+ohne Dämpfung. Das reelle Fundamentalsystem lautet:
+
+\begin{equation*}
+y_1(t) = \cos(\omega_0\,t), \qquad y_2(t) = \sin(\omega_0\,t).
+\end{equation*}
+
+Die allgemeine Lösung der Schwingungsgleichung ist damit:
+
+\begin{equation*}
+y(t) = C_1\,\cos(\omega_0\,t) + C_2\,\sin(\omega_0\,t).
+\end{equation*}
+
+Wir prüfen das durch Einsetzen. Mit $y'' = -\omega_0^2\,C_1\cos(\omega_0 t) -
+\omega_0^2\,C_2\sin(\omega_0 t) = -\omega_0^2\,y$ folgt:
+
+\begin{equation*}
+y'' + \omega_0^2\,y = -\omega_0^2\,y + \omega_0^2\,y = 0. \quad \checkmark
+\end{equation*}
+
+Für unser System mit $\omega_0 = \sqrt{2} \approx 1.41~\text{rad\,s}^{-1}$
+lautet die allgemeine Lösung:
+
+\begin{equation*}
+y(t) = C_1\,\cos\!\left(\sqrt{2}\,t\right) + C_2\,\sin\!\left(\sqrt{2}\,t\right).
+\end{equation*}
+
+Die Schwingungsdauer beträgt $T = 2\pi/\sqrt{2} = \pi\sqrt{2} \approx 4.44~\text{s}$.
+Das System braucht also knapp viereinhalb Sekunden für eine vollständige
+Schwingung. Dieser Wert hängt ausschließlich von $k$ und $m$ ab, nicht von der
+Auslenkung oder der Anfangsgeschwindigkeit.
+
+## Was verrät die Lösung über Amplitude und Phase der Schwingung?
+
+Wir nehmen an, das Maschinenelement wird in einem Schwingungstest um
+$y_0 = 5~\text{mm} = 0.005~\text{m}$ aus der Ruhelage ausgelenkt und dann
+losgelassen. Die Anfangsbedingungen lauten:
+
+\begin{equation*}
+y(0) = 0.005~\text{m}, \qquad y'(0) = 0~\text{m\,s}^{-1}.
+\end{equation*}
+
+Aus $y(0) = 0.005$ folgt:
+
+\begin{equation*}
+C_1\,\cos(0) + C_2\,\sin(0) = C_1 \stackrel{!}{=} 0.005.
+\end{equation*}
+
+Aus $y'(0) = 0$ folgt mit $y'(t) = -\sqrt{2}\,C_1\sin(\sqrt{2}\,t) +
+\sqrt{2}\,C_2\cos(\sqrt{2}\,t)$:
+
+\begin{equation*}
+\sqrt{2}\,C_2 \stackrel{!}{=} 0
+\qquad \Rightarrow \qquad C_2 = 0.
+\end{equation*}
+
+Die Lösung des Anfangswertproblems lautet:
+
+\begin{equation*}
+y(t) = 0.005\,\cos\!\left(\sqrt{2}\,t\right)~\text{m}.
+\end{equation*}
+
+Das ist eine reine Kosinusschwingung. Das Element pendelt mit konstanter
+Amplitude $\hat{y} = 5~\text{mm}$ zwischen den Extremlagen $+5~\text{mm}$
+und $-5~\text{mm}$ hin und her, ohne dass die Schwingung jemals abklingt.
+In der Praxis ist das natürlich ein idealisiertes Modell: Jedes reale System
+hat eine gewisse Dämpfung, und die Schwingung klingt schließlich ab. Die
+ungedämpfte Lösung zeigt aber, wie groß die Auslenkung im Grenzfall
+verschwindender Dämpfung werden kann.
+
+Die allgemeine Lösung lässt sich stets in die **Amplituden-Phasen-Form**
+umschreiben:
+
+\begin{equation*}
+y(t) = \hat{y}\,\cos(\omega_0\,t - \varphi),
+\end{equation*}
+
+wobei die **Amplitude** $\hat{y} = \sqrt{C_1^2 + C_2^2}$ und die
+**Phasenverschiebung** $\varphi$ mit $\tan(\varphi) = C_2 / C_1$ aus den
+Anfangsbedingungen folgen.
+
+```{figure} pics/chap11_sec03_fig02.svg
+---
+name: chap11_sec03_fig02
+---
+Geometrische Deutung der Amplituden-Phasen-Form: Amplitude $\hat{y} = \sqrt{C_1^2 + C_2^2}$
+(blau) ist der Betrag des Konstantenvektors $(C_1, C_2)$, die Phasenverschiebung
+$\varphi$ mit $\tan\varphi = C_2/C_1$ sein Winkel zur $C_1$-Achse; die Komponenten
+$C_1$ (rot) und $C_2$ (orange) entsprechen den Anfangsbedingungen $y(0)$ und $y'(0)/\omega_0$.
 (Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
 ```
 
-In der Ingenieurpraxis ist reiner Resonanzbetrieb ohne Dämpfung nie dauerhaft
-möglich: Jedes reale System hat eine Restdämpfung, die das unbegrenzte Anwachsen
-verhindert und die Amplitude auf einen endlichen, wenn auch sehr großen Wert
-begrenzt. Trotzdem können beim Hochlaufen eines Motors auf Betriebsdrehzahl
-oder beim Abfahren die kritischen Drehzahlen durchfahren werden. Ingenieurinnen
-und Ingenieure müssen dann sicherstellen, dass die Anlage schnell genug durch
-den Resonanzbereich geführt wird, bevor die Schwingungsamplituden gefährliche
-Werte annehmen. In der Maschinenakustik, der Schwingungslehre und der
-Rotordynamik werden Sie diese Fragen systematisch vertiefen.
+In unserem Fall gilt $\hat{y} = 0.005~\text{m}$ und $\varphi = 0$, weil das
+Element aus der Ruhe losgelassen wurde. Ein Anfangsanstoß (zum Beispiel $y'(0)
+\neq 0$ bei $y(0) = 0$) würde $C_1 = 0$ und $C_2 \neq 0$ ergeben, also eine
+reine Sinusschwingung mit Phasenverschiebung $\varphi = \pi/2$.
 
-```{admonition} Lernkontrolle
-:class: tip
-[![Logo](../logos/quiz_play_badge.svg)](https://gramschs.github.io/thma_mathematik03_assets/interactive/chapter11/chap11_sec04_quiz.html)
+```{admonition} Merkregel: Amplitude und Schwingungsdauer
+:class: note
+Für die Schwingungsgleichung $y'' + \omega_0^2\,y = 0$ gilt:
+
+- Die **Kreisfrequenz** $\omega_0 = \sqrt{k/m}$ wird allein durch das System
+  bestimmt (Feder und Masse), nicht durch die Anfangsbedingungen.
+- Die **Amplitude** $\hat{y} = \sqrt{C_1^2 + C_2^2}$ wird allein durch die
+  Anfangsbedingungen bestimmt, nicht durch das System.
+- Die **Schwingungsdauer** $T = 2\pi / \omega_0$ ist ebenfalls eine
+  Systemeigenschaft und ändert sich nicht, wenn man das System stärker auslenkt.
 ```
 
-## Zusammenfassung: Kapitel 11
+[![Schwingungsplot](pics/chap11_sec03_schwingung_preview.png)](https://gramschs.github.io/thma_mathematik03_assets/interactive/chapter11/chap11_sec03_schwingung.html)
 
-Mit Abschnitt 11.4 schließt sich der Bogen von Kapitel 11. Aus dem Newtonschen
-Gesetz haben wir die Bewegungsgleichung des Feder-Masse-Systems hergeleitet,
-mit den Methoden aus Kapitel 10 die homogene Lösung $y_h$ bestimmt und in den
-Abschnitten 11.1 bis 11.4 die partikuläre Lösung $y_p$ für alle technisch
-wichtigen Störfunktionen berechnet: abklingende Stoßkräfte, den Resonanzfall
-mit wachsendem Ansatz, und periodische Erregerkräfte bis hin zur
-Resonanzkatastrophe.
+In der Maschinendynamik ist die Kreisfrequenz $\omega_0$ eine der wichtigsten
+Entwurfsgrößen: Liegt die Erregerfrequenz einer äußeren Kraft in der Nähe von
+$\omega_0$, so kann es zu Resonanz kommen. Was das konkret bedeutet und wie
+stark das System dann antwortet, untersucht Abschnitt 11.4.
 
-Die allgemeine Lösung $y_{\text{allgemein}} = y_h + y_p$ ist damit das
-vollständige Werkzeug zur Beschreibung linearer Schwingungssysteme. Die freien
-Konstanten legen Anfangslage und Anfangsgeschwindigkeit fest, die Eigenfrequenz
-$\omega_0$ ist eine reine Systemeigenschaft, und die Resonanz tritt genau dann
-auf, wenn Erreger und System im selben Takt schwingen. Dieses Grundprinzip
-bleibt in allen späteren Lehrveranstaltungen wie der Technischen Mechanik 3,
-der Maschinendynamik und der Schwingungsmesstechnik erhalten, auch wenn die
-Systeme dort komplexer und die Methoden verfeinert sind.
+[![Logo](../logos/quiz_play_badge.svg)](https://gramschs.github.io/thma_mathematik03_assets/interactive/chapter11/chap11_sec03_quiz.html)
+
+## Zusammenfassung und Ausblick
+
+Aus dem Newtonschen Gesetz folgt die Bewegungsgleichung des
+Feder-Masse-Systems direkt und systematisch. Der Sonderfall ohne Dämpfung und
+ohne äußere Kraft führt auf die Schwingungsgleichung, deren Lösung eine
+harmonische Schwingung mit der Kreisfrequenz $\omega_0 = \sqrt{k/m}$ ist.
+Amplitude und Phase hängen von den Anfangsbedingungen ab, die Schwingungsdauer
+dagegen ausschließlich von den Systemparametern.
+
+Bisher haben wir die äußere Kraft stets als exponentiell abklingende Stoßkraft
+modelliert. In Abschnitt 11.4 kommt ein technisch besonders wichtiger Fall
+hinzu: eine periodische Kraft $F(t) = F_0\,\sin(\Omega\,t)$, wie sie etwa
+durch eine Unwucht in einem rotierenden Bauteil entsteht. Wenn die
+Erregerfrequenz $\Omega$ nahe an $\omega_0$ liegt, tritt das Phänomen der
+Resonanz auf, das in der Ingenieursgeschichte spektakuläre Schadensfälle
+verursacht hat und das wir in der Maschinenakustik und Schwingungslehre
+sorgfältig vermeiden müssen.

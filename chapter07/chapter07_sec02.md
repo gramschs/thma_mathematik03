@@ -275,7 +275,8 @@ nehmen die symmetrische Matrix aus Kapitel 6.4,
 mit dem doppelten Eigenwert $6$ und dem einfachen Eigenwert $0$. In Kapitel
 6.4 haben wir ihre Eigenräume berechnet:
 
-<!-- markdownlint-disable -->
+% <!-- markdownlint-disable -->
+
 \begin{equation*}
 \text{Eig}_{\mathbf{C}}(6)
 = \left\langle \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix},
@@ -284,7 +285,8 @@ mit dem doppelten Eigenwert $6$ und dem einfachen Eigenwert $0$. In Kapitel
 \text{Eig}_{\mathbf{C}}(0)
 = \left\langle \begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix} \right\rangle.
 \end{equation*}
-<!-- markdownlint-enable -->
+
+% <!-- markdownlint-enable -->
 
 Wir nennen die drei Vektoren der Reihe nach $\vec{c}_1$, $\vec{c}_2$ und
 $\vec{c}_3$. Wie es die Symmetrie verlangt, steht $\vec{c}_3$ auf den beiden

@@ -176,15 +176,16 @@ $y' - y = x$ mit $a = -1$ und $y'' + 9y = 0$ mit $a_1 = 0$ und $a_0 = 9$. Die
 DGL $y' - xy = 0$ und $y' + \frac{1}{x}\,y = x$ haben variable Koeffizienten.
 Die Unterscheidung ist wichtig, weil sich DGL mit konstanten Koeffizienten
 leichter lösen lassen. Die homogene DGL $y' + a\,y = 0$ führt immer auf eine
-Exponentialfunktion, wie wir in Kapitel 9.3 sehen, und in Kapitel 11 lösen wir
-damit sogar alle homogenen linearen DGL 2. Ordnung mit konstanten
+Exponentialfunktion, wie wir in Kapitel 9.3 sehen, und in den Kapiteln 11 und
+12 lösen wir damit sogar alle homogenen linearen DGL 2. Ordnung mit konstanten
 Koeffizienten. Bei variablen Koeffizienten brauchen wir dagegen Integrale, die
 nicht immer einfach sind.
 
 Die folgende Tabelle ordnet alle Beispiele nach den drei Merkmalen ein. Bei
 nichtlinearen DGL gibt es keine Koeffizienten im Sinne der Definition.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 | DGL | umgeformt | linear? | homogen? | Koeffizienten |
 | --- | --- | --- | --- | --- |
 | $y' + 2y = 4$ | | ja | nein | konstant |
@@ -195,14 +196,16 @@ nichtlinearen DGL gibt es keine Koeffizienten im Sinne der Definition.
 | $x\,y' + y = x^2$ | $y' + \frac{1}{x}\,y = x$ | ja | nein | variabel |
 | $y' = y^2$ | $y' - y^2 = 0$ | nein | ja | – |
 | $y\,y' = \cos(x)$ | | nein | nein | – |
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 Jede Zeile der Tabelle beantwortet nacheinander drei Fragen. Lässt sich die
 DGL in die Form der Definition bringen? Ist die rechte Seite null? Sind die
 Koeffizienten Zahlen? In dieser Reihenfolge gehen wir vor, wenn wir eine neue
 DGL einordnen.
 
-<!-- markdownlint-disable MD013 -->
+% <!-- markdownlint-disable MD013 -->
+
 ```{dropdown} Video "Lineare DGL 1. Ordnung - Definition und Vorbetrachtung" von Prof. Hielscher (TH Mannheim)
 <iframe width="927" height="588"
 src="https://www.youtube.com/embed/RM1VXVxF9SM?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
@@ -211,7 +214,8 @@ allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;
 picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
 allowfullscreen></iframe>
 ```
-<!-- markdownlint-enable MD013 -->
+
+% <!-- markdownlint-enable MD013 -->
 
 ## Zusammenfassung und Ausblick
 
