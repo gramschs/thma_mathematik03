@@ -37,6 +37,10 @@ __pycache__/
 # MyST-Build
 _build/
 
+# LaTeX/PDF-Fassung, erzeugt von ~/lectures/tools/myst_to_latex
+# (die Anpassungen für dieses Skript stehen versioniert in latex_local.tex)
+_latex/
+
 # Projektspezifisch
 # Interne Planung, nicht veröffentlichen
 plan_semester.md
