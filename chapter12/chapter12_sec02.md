@@ -3,282 +3,301 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 12.2 Die partikuläre Lösung: Ansatz vom Typ der rechten Seite
+# 12.2 Ansatz vom Typ der rechten Seite
 
-```{admonition} Dieses Kapitel wird gerade überarbeitet
-:class: warning
-Das Skript wird gerade an den neuen Zeitplan angepasst. Dieses Kapitel ist
-rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin können
-sich Aufbau und Inhalt noch ändern.
-```
-
-In Kapitel 10 haben wir gelernt, wie man die allgemeine Lösung der homogenen
-ODE 2. Ordnung vollständig bestimmt. Was noch fehlt, ist die partikuläre Lösung
-$y_p$ der inhomogenen Gleichung $y'' + ay' + by = g(x)$: Erst sie macht die
-Gesamtlösung vollständig. Wir betrachten dazu ein Feder-Masse-Dämpfer-System,
-das in der Strukturdynamik und im Maschinenbau zu den wichtigsten Modellen
-überhaupt gehört, und fragen: *Wie reagiert ein gedämpftes Maschinenelement
-auf eine äußere Kraft, die nach einem Stoß exponentiell abklingt?*
+Mit Kapitel 12.1 können wir die homogene Lösung jeder linearen DGL 2. Ordnung
+mit konstanten Koeffizienten bestimmen. Für die allgemeine Lösung
+$y = y_h + y_p$ fehlt uns noch eine partikuläre Lösung der inhomogenen DGL.
+Bisher haben wir sie nur für eine konstante Störfunktion durch Probieren
+gefunden. In diesem Kapitel übertragen wir den Ansatz vom Typ der rechten
+Seite aus Kapitel 10.3 auf die DGL 2. Ordnung. Im Maschinenbau beschreibt die
+Störfunktion meist eine äußere Kraft, die auf ein schwingungsfähiges System
+wirkt, etwa die Unwucht eines Rotors.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie verstehen, warum ein **Ansatz vom Typ der rechten Seite** funktioniert:
-  Ableitungen von Polynomen, Exponentialfunktionen und trigonometrischen
-  Funktionen bleiben strukturgleich.
-* [ ] Sie kennen die **Ansatztabelle** für die drei Standardfälle (Polynom,
-  Exponential, sin/cos) und können den passenden Ansatz zur gegebenen
-  Störfunktion $g(t)$ ablesen.
-* [ ] Sie können die unbekannten Koeffizienten eines Ansatzes durch
-  **Einsetzen und Koeffizientenvergleich** bestimmen und das Ergebnis
-  durch Einsetzen in die ODE verifizieren.
-* [ ] Sie können die **allgemeine Lösung**
-  $$y_{\text{allgemein}} = y_h + y_p$$
-  einer inhomogenen linearen ODE 2. Ordnung vollständig zusammensetzen.
+* [ ] Sie können mit dem **Ansatz vom Typ der rechten Seite** eine partikuläre
+  Lösung von $y'' + a\,y' + b\,y = g(x)$ bestimmen, wenn $g$ eine
+  Exponentialfunktion, ein Polynom oder eine Kombination aus Sinus und Kosinus
+  ist.
+* [ ] Sie können die unbekannten Zahlen im Ansatz durch einen
+  Koeffizientenvergleich als lineares Gleichungssystem bestimmen.
+* [ ] Sie können den Ansatz für Summen und Produkte solcher Störfunktionen
+  zusammensetzen.
+* [ ] Sie können ein Anfangswertproblem mit Störfunktion lösen, indem Sie
+  zuerst $y_h + y_p$ bilden und danach die Konstanten anpassen.
 ```
 
-## Warum „vom Typ der rechten Seite"?
+## Warum hat $y_p$ dieselbe Form wie die rechte Seite?
 
-Ein Maschinenelement der Masse $m = 2~\text{kg}$ ist über eine Feder mit
-Steifigkeit $k = 4~\text{N/m}$ und einen Dämpfer mit Dämpfungskonstante
-$d = 6~\text{N\,s/m}$ am Maschinengestell befestigt.
-
-```{figure} pics/chap11_masse_feder_daempfungssytem.svg
----
-name: chap11_masse_feder_daempfungssytem
----
-Feder-Masse-Dämpfer-System
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
-
-Nach einem kurzen Stoß, etwa durch ein auftreffendes Werkzeug, wirkt auf das
-Element eine Kraft, die exponentiell abklingt: $F(t) = 10\,e^{-3t}~\text{N}$.
-
-```{figure} pics/chap11_sec01_fig02.svg
----
-name: chap11_sec01_fig02
----
-Exponentiell wirkende Kraft, z.B. durch Stoß
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
-
-Das ist ein typisches Szenario in der Strukturdynamik: Der Impuls ist kurz und
-intensiv, klingt aber rasch ab, während das System noch lange weiterschwingt.
-
-Aus dem zweiten Newtonschen Gesetz $ma = F_{\text{ges}}$ folgt mit den drei
-wirkenden Kräften (Federkraft $-ky$, Dämpferkraft $-d\dot{y}$, äußere
-Stoßkraft $F(t)$):
+Für die DGL $y'' + 3y' + 2y = 4$ haben wir die partikuläre Lösung $y_p = 2$
+gefunden, indem wir eine Konstante ausprobiert haben. Die Idee dahinter war
+einfach: Die Ableitungen einer Konstanten sind null, und auf der linken Seite
+bleibt wieder eine Konstante übrig. Als durchgehendes Beispiel behalten wir in
+diesem Kapitel die linke Seite und ihre homogene Lösung
+$y_h = C_1\,e^{-x} + C_2\,e^{-2x}$, ändern aber die Störfunktion. Wir beginnen
+mit
 
 \begin{equation*}
-m\,y'' + d\,y' + k\,y = F(t).
+y'' + 3y' + 2y = 6\,e^{x}.
 \end{equation*}
 
-Division durch $m = 2$ liefert die Standardform:
+*Welche Funktion ergibt nach zweimaligem Ableiten und Addieren gerade
+$6\,e^{x}$?* Die Ableitung von $e^{x}$ ist wieder $e^{x}$, deshalb liegt es
+nahe, ein Vielfaches $y_p = A\,e^{x}$ anzusetzen. Die unbekannte Zahl im Ansatz
+nennen wir $A$ und nicht $C$, damit wir sie nicht mit den Konstanten $C_1$ und
+$C_2$ der homogenen Lösung verwechseln. Mit $y_p' = y_p'' = A\,e^{x}$ wird die
+linke Seite zu
 
 \begin{equation*}
-y'' + 3\,y' + 2\,y = 5\,e^{-3t}.
+A\,e^{x} + 3A\,e^{x} + 2A\,e^{x} = 6A\,e^{x} \stackrel{!}{=} 6\,e^{x}.
 \end{equation*}
 
-Aus Abschnitt 10.3 kennen wir bereits die homogene Lösung dieser Gleichung.
-Die charakteristische Gleichung $\lambda^2 + 3\lambda + 2 = 0$ hat die
-Eigenwerte $\lambda_1 = -1$ und $\lambda_2 = -2$, also
+Also ist $A = 1$ und $y_p = e^{x}$. Der Faktor $6 = 1 + 3 + 2$ ist kein Zufall,
+denn er entsteht, wenn wir $c = 1$ in das charakteristische Polynom
+$p(\lambda) = \lambda^2 + 3\lambda + 2$ einsetzen. Allgemein ergibt der
+Exponentialansatz $e^{cx}$ auf der linken Seite $(c^2 + a\,c + b)\,e^{cx}$, also
+$p(c)\,e^{cx}$. Das haben wir bei der homogenen DGL schon genutzt, dort mussten
+wir $c$ so wählen, dass $p(c) = 0$ ist. Bei der inhomogenen DGL ist es umgekehrt:
+Ist $p(c) \neq 0$, dürfen wir durch $p(c)$ teilen.
 
-\begin{equation*}
-y_h(t) = C_1\,e^{-t} + C_2\,e^{-2t}
-\end{equation*}
-
-mit $C_1, C_2\in\mathbb{R}$. Was noch fehlt, ist $y_p$. *Welche Funktion können
-wir ansetzen, sodass nach dem Einsetzen auf der linken Seite genau $5\,e^{-3t}$
-herauskommt?* Die entscheidende Beobachtung ist diese: Leiten wir $e^{-3t}$ ab,
-erhalten wir $-3\,e^{-3t}$. Leiten wir nochmals ab, erhalten wir $9\,e^{-3t}$.
-In jedem Fall bleibt die Funktionsstruktur $e^{-3t}$ erhalten, nur der Vorfaktor
-ändert sich. Wenn wir also $y_p = A\,e^{-3t}$ ansetzen und in die ODE einsetzen,
-entstehen auf der linken Seite ausschließlich Terme vom Typ $e^{-3t}$. Wir
-können den Koeffizienten $A$ dann so wählen, dass die rechte Seite genau
-getroffen wird.
-
-Dasselbe Prinzip gilt für Polynome und für trigonometrische Funktionen.
-Die Ableitung eines Polynoms vom Grad $n$ ist wieder ein Polynom, und die
-Ableitungen von $\sin(\omega t)$ und $\cos(\omega t)$ wechseln zwar zwischen
-Sinus und Kosinus, verlassen aber nie diese Funktionsklasse. In allen drei
-Fällen bleibt die Struktur bei der Differentiation erhalten. Das ist der Grund,
-warum der Ansatz funktioniert.
-
-```{figure} pics/chap11_sec01_fig03.svg
----
-name: chap11_sec01_fig03
----
-Darstellung eines Polynoms, einer Exponentialfunktion und einer Sinusfunktion (blau) sowie ihrer Ableitungen (rot); in allen drei Fällen bleibt die Funktionsklasse bei der Ableitung erhalten.
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-```
-
-```{admonition} Was ist ... ein Ansatz vom Typ der rechten Seite?
+```{admonition} Welche partikuläre Lösung gehört zu einer Exponentialfunktion?
 :class: note
-Gegeben sei die inhomogene lineare ODE $y'' + ay' + by = g(x)$ mit
-konstanten Koeffizienten $a, b \in \mathbb{R}$. Ein **Ansatz vom Typ der
-rechten Seite** ist eine Funktion $y_p$, die dieselbe Funktionsstruktur wie
-die Störfunktion $g(x)$ besitzt, jedoch mit zunächst unbekannten
-Koeffizienten. Die Koeffizienten werden durch Einsetzen in die ODE und
-anschließenden Koeffizientenvergleich bestimmt.
-```
-
-Für unser Feder-Masse-Dämpfer-System mit $g(t) = 5\,e^{-3t}$ lautet der
-Ansatz demnach:
+Ist $p(\lambda) = \lambda^2 + a\,\lambda + b$ das charakteristische Polynom der
+DGL $y'' + a\,y' + b\,y = k\,e^{cx}$ mit Zahlen $k$ und $c$ und ist
+$p(c) \neq 0$, so ist
 
 \begin{equation*}
-y_p(t) = A\,e^{-3t}, \quad A \in \mathbb{R} \text{ zunächst unbekannt.}
+y_p = \frac{k}{p(c)}\,e^{cx}
 \end{equation*}
 
-Wie wir $A$ konkret berechnen, zeigt der übernächste Abschnitt.
-
-## Welchen Ansatz wähle ich für welche Störfunktion?
-
-In der Praxis treten drei Grundtypen von Störfunktionen auf, die zusammen fast
-alle technisch relevanten Fälle abdecken. Die folgende Tabelle gibt für jeden
-Typ den passenden Ansatz und ein Beispiel aus dem Maschinenbau.
-
-```{figure} pics/chap11_sec01_fig04.svg
----
-name: chap11_sec01_fig04
----
-Darstellung der drei Standardtypen von Störfunktionen im Ansatzverfahren: Polynom (links), exponentiell abklingende Funktion (Mitte) und sinusförmige Schwingung (rechts). 
-(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
+eine partikuläre Lösung.
 ```
 
-| Störfunktion $g(t)$ | Ansatz $y_p$ | Beispiel im Maschinenbau |
+Für unser Beispiel ist $k = 6$, $c = 1$ und $p(1) = 6$, also $y_p = e^{x}$ wie
+oben. Bei einer Sinusfunktion als Störfunktion müssen wir etwas mehr
+nachdenken. Wir betrachten
+
+\begin{equation*}
+y'' + 3y' + 2y = 10\sin(x).
+\end{equation*}
+
+Die Ableitung von $\sin(x)$ ist $\cos(x)$, und die Ableitung von $\cos(x)$ ist
+$-\sin(x)$. Weil die DGL auch $y'$ enthält, taucht auf der linken Seite also
+ein Kosinus auf, selbst wenn wir nur einen Sinus ansetzen. Wie bei den DGL
+erster Ordnung nehmen wir deshalb beide Funktionen in den Ansatz
+$y_p = A\sin(x) + B\cos(x)$. Mit $y_p' = A\cos(x) - B\sin(x)$ und
+$y_p'' = -A\sin(x) - B\cos(x)$ ergibt die linke Seite
+
+\begin{equation*}
+y_p'' + 3y_p' + 2y_p = (A - 3B)\sin(x) + (3A + B)\cos(x).
+\end{equation*}
+
+Das soll für alle $x$ gleich $10\sin(x) + 0\cdot\cos(x)$ sein. Der
+Koeffizientenvergleich vor $\sin(x)$ und vor $\cos(x)$ liefert das lineare
+Gleichungssystem
+
+\begin{equation*}
+\begin{pmatrix} 1 & -3 \\ 3 & 1 \end{pmatrix}
+\begin{pmatrix} A \\ B \end{pmatrix} =
+\begin{pmatrix} 10 \\ 0 \end{pmatrix}.
+\end{equation*}
+
+Die Determinante ist $1 + 9 = 10 \neq 0$, das System hat also genau eine
+Lösung. Aus der zweiten Zeile folgt $B = -3A$, eingesetzt in die erste
+$10A = 10$. Damit ist $A = 1$, $B = -3$ und $y_p = \sin(x) - 3\cos(x)$. Zur
+Probe ist $y_p' = \cos(x) + 3\sin(x)$ und $y_p'' = -\sin(x) + 3\cos(x)$. Vor
+$\sin(x)$ ergibt sich $-1 + 9 + 2 = 10$, vor $\cos(x)$ ergibt sich
+$3 + 3 - 6 = 0$.
+
+## Welcher Ansatz passt zu welcher Störfunktion?
+
+Als dritten Typ betrachten wir ein Polynom als Störfunktion:
+
+\begin{equation*}
+y'' + 3y' + 2y = 4x^2.
+\end{equation*}
+
+Die Ableitungen eines Polynoms sind wieder Polynome, allerdings von kleinerem
+Grad. Deshalb setzen wir ein Polynom vom selben Grad mit allen Potenzen an,
+also $y_p = A_2\,x^2 + A_1\,x + A_0$, auch wenn in der Störfunktion nur $x^2$
+vorkommt. Mit $y_p' = 2A_2\,x + A_1$ und $y_p'' = 2A_2$ ergibt die linke Seite,
+nach Potenzen von $x$ sortiert,
+
+\begin{equation*}
+2A_2\,x^2 + (6A_2 + 2A_1)\,x + (2A_2 + 3A_1 + 2A_0) \stackrel{!}{=} 4x^2.
+\end{equation*}
+
+Der Koeffizientenvergleich vor $x^2$, vor $x$ und bei den Konstanten liefert
+drei Gleichungen. Das Gleichungssystem hat Stufenform, und wir lösen es von
+oben nach unten. Aus $2A_2 = 4$ folgt $A_2 = 2$, aus $12 + 2A_1 = 0$ folgt
+$A_1 = -6$, und aus $4 - 18 + 2A_0 = 0$ folgt $A_0 = 7$. Die partikuläre Lösung
+ist also $y_p = 2x^2 - 6x + 7$. Zur Probe ist $y_p' = 4x - 6$ und $y_p'' = 4$,
+und es ergibt sich $4 + 12x - 18 + 4x^2 - 12x + 14 = 4x^2$. Auch die
+Störfunktion $4$ vom Anfang ist ein Polynom, nämlich vom Grad $0$. Der Ansatz
+ist dann eine Konstante $A_0$, und wir erhalten wie zuvor $y_p = 2$. Die
+folgende Tabelle fasst die drei Typen zusammen.
+
+% <!-- markdownlint-disable MD013 -->
+
+```{admonition} Welcher Ansatz passt zu welcher Störfunktion?
+:class: note
+Für die DGL $y'' + a\,y' + b\,y = g(x)$ mit dem charakteristischen Polynom
+$p(\lambda) = \lambda^2 + a\,\lambda + b$ finden wir eine partikuläre Lösung
+mit dem folgenden Ansatz, sofern die Voraussetzung erfüllt ist. Die Zahlen
+$A, B, A_0, A_1, \ldots$ bestimmen wir durch Einsetzen und
+Koeffizientenvergleich.
+
+| Störfunktion $g(x)$ | Ansatz für $y_p$ | Voraussetzung |
 | --- | --- | --- |
-| Polynom $p_n(t)$ vom Grad $n$ | Polynom vom Grad $n$ mit unbekannten Koeffizienten | linear ansteigende Drucklast auf ein Strukturbauteil |
-| $e^{\alpha t}$ | $A\,e^{\alpha t}$ | exponentiell abklingende Stoßkraft |
-| $\sin(\omega t)$ oder $\cos(\omega t)$ | $A\sin(\omega t) + B\cos(\omega t)$ | periodische Unwuchtkraft in einer rotierenden Welle |
+| Polynom vom Grad $n$ | $A_n\,x^n + \ldots + A_1\,x + A_0$ | $b \neq 0$ |
+| $k\,e^{cx}$ | $A\,e^{cx}$ | $p(c) \neq 0$ |
+| $k_1\sin(\omega_g x) + k_2\cos(\omega_g x)$ | $A\sin(\omega_g x) + B\cos(\omega_g x)$ | $p(i\,\omega_g) \neq 0$ |
 
-Beim Polynomansatz ist zu beachten, dass der Ansatz stets alle Terme bis zum
-Grad $n$ enthalten muss, auch wenn einzelne Terme in $g(t)$ fehlen. Warum das
-nötig ist, zeigt sich beim Einsetzen: Die Ableitungen eines Polynoms vom Grad
-$n$ erzeugen Terme aller niedrigeren Grade, und ohne diese Flexibilität kann
-der Koeffizientenvergleich nicht aufgehen.
-
-*Was passiert, wenn der gewählte Ansatz $y_p$ zufällig schon eine Lösung der
-homogenen ODE ist?* Dann verschwindet er beim Einsetzen auf der linken Seite
-vollständig, und wir erhalten $0 = g(t)$. Das ist widersprüchlich und bedeutet,
-dass der Standardansatz scheitert. Dieser Fall tritt genau dann auf, wenn der
-Parameter $\alpha$ der Störfunktion $e^{\alpha t}$ mit einem der Eigenwerte
-der charakteristischen Gleichung übereinstimmt. Er heißt **Resonanzfall** und
-erfordert eine Modifikation des Ansatzes, die Abschnitt 11.2 genau untersucht.
-
-Für unser laufendes Beispiel gilt: Die Eigenwerte sind $\lambda_1 = -1$ und
-$\lambda_2 = -2$. Der Exponent der Störfunktion ist $\alpha = -3$. Da
-$-3 \neq -1$ und $-3 \neq -2$, liegt kein Resonanzfall vor. Wir dürfen also
-direkt mit dem Standardansatz $y_p = A\,e^{-3t}$ rechnen.
-
-## Wie bestimme ich die unbekannten Koeffizienten?
-
-Wir setzen den Ansatz $y_p(t) = A\,e^{-3t}$ in die ODE
-$y'' + 3y' + 2y = 5\,e^{-3t}$ ein. Dazu berechnen wir zunächst die
-Ableitungen:
-
-\begin{align*}
-y_p(t)   &= A\,e^{-3t}, \\
-y_p'(t)  &= -3A\,e^{-3t}, \\
-y_p''(t) &= 9A\,e^{-3t}.
-\end{align*}
-
-Einsetzen in die linke Seite der ODE liefert:
-
-\begin{align*}
-y_p'' + 3\,y_p' + 2\,y_p
-&= 9A\,e^{-3t} + 3\cdot(-3A)\,e^{-3t} + 2A\,e^{-3t} \\
-&= (9A - 9A + 2A)\,e^{-3t} \\
-&= 2A\,e^{-3t}.
-\end{align*}
-
-Damit die ODE erfüllt ist, muss dieser Ausdruck gleich der rechten Seite
-$5\,e^{-3t}$ sein. Der **Koeffizientenvergleich** ergibt:
-
-\begin{equation*}
-2A\,e^{-3t} \stackrel{!}{=} 5\,e^{-3t}
-\qquad \Rightarrow \qquad
-2A = 5
-\qquad \Rightarrow \qquad
-A = \frac{5}{2}.
-\end{equation*}
-
-Die partikuläre Lösung lautet damit:
-
-\begin{equation*}
-y_p(t) = \frac{5}{2}\,e^{-3t}.
-\end{equation*}
-
-Wir verifizieren das Ergebnis durch direktes Einsetzen in die ODE:
-
-\begin{equation*}
-y_p'' + 3\,y_p' + 2\,y_p
-= \frac{5}{2}\bigl(9 - 9 + 2\bigr)\,e^{-3t}
-= \frac{5}{2} \cdot 2\,e^{-3t}
-= 5\,e^{-3t}. \quad \checkmark
-\end{equation*}
-
-Die allgemeine Lösung der inhomogenen ODE ist nun vollständig:
-
-% <!-- markdownlint-disable -->
-
-\begin{equation*}
-y_{\text{allgemein}}(t)
-= \underbrace{C_1\,e^{-t} + C_2\,e^{-2t}}_{y_h} +
-  \underbrace{\frac{5}{2}\,e^{-3t}}_{y_p}.
-\end{equation*}
-
-% <!-- markdownlint-enable -->
-
-```{figure} pics/chap11_sec01_fig05.svg
----
-name: chap11_sec01_fig05
----
-Überlagerung des homogenen (transienten) Anteils $y_h(t)$, des partikulären
-(erzwungenen) Anteils $y_p(t)$ und der Gesamtlösung $y(t) = y_h(t) + y_p(t)$
-für das Feder-Masse-Dämpfer-System. (Quelle: eigene Abbildung; Lizenz [CC BY-SA
-4.0](https://creativecommons.org/licenses/by-sa/4.0))
+Der Ansatz für Sinus und Kosinus enthält immer beide Funktionen, auch wenn
+$k_1$ oder $k_2$ null ist. Ist $g$ eine Summe solcher Funktionen, ist der
+Ansatz die Summe der Ansätze. Ist $g$ ein Produkt mit dem Faktor $e^{cx}$,
+multiplizieren wir den Ansatz für den anderen Faktor mit $e^{cx}$, etwa
+$(A_1\,x + A_0)\,e^{cx}$ für $x\,e^{cx}$. Ist $g$ ein Polynom mal Sinus oder
+Kosinus, bekommen Sinus und Kosinus je ein eigenes Polynom, etwa
+$(A_1\,x + A_0)\sin(\omega_g x) + (B_1\,x + B_0)\cos(\omega_g x)$ für
+$x\sin(\omega_g x)$. Bei $e^{cx}$ mal Sinus oder Kosinus lautet die
+Voraussetzung $p(c + i\,\omega_g) \neq 0$.
 ```
 
-Der homogene Anteil $y_h$ beschreibt das freie Abklingverhalten des Systems
-aus beliebigen Anfangszuständen heraus. In der Strukturdynamik nennt man ihn
-den **transienten Anteil** der Lösung. Der partikuläre Anteil $y_p$ beschreibt
-den vom Stoß erzwungenen Beitrag: Er klingt ebenfalls exponentiell ab, und zwar
-mit dem Abfall $e^{-3t}$, der von der äußeren Kraft vorgegeben ist. Dieser
-Teil heißt **erzwungener Anteil**, weil er unabhängig von den
-Anfangsbedingungen ist und allein durch die Störfunktion bestimmt wird. Die
-freien Konstanten $C_1$ und $C_2$ hängen von der Anfangsauslenkung und der
-Anfangsgeschwindigkeit des Maschinenelements ab und werden in Abschnitt 11.2
-aus konkreten Anfangsbedingungen berechnet.
+% <!-- markdownlint-enable MD013 -->
 
-```{admonition} Lernkontrolle
-:class: tip
-[![Logo](../logos/quiz_play_badge.svg)](https://gramschs.github.io/thma_mathematik03_assets/interactive/chapter11/chap11_sec01_quiz.html)
-```
+Die Voraussetzungen sorgen dafür, dass kein Teil des Ansatzes schon eine Lösung
+der homogenen DGL ist. Bei der Exponentialfunktion haben wir das an $p(c)$
+gesehen. Beim Polynom ist für $b = 0$ jede Konstante eine homogene Lösung. Beim
+Sinus ist $p(i\,\omega_g) = b - \omega_g^2 + i\,a\,\omega_g$, und für
+$\omega_g > 0$ ist das genau dann null, wenn $a = 0$ und $b = \omega_g^2$ ist.
+Für $y'' + 3y' + 2y$ sind alle drei Voraussetzungen erfüllt, denn $b = 2$, die
+Nullstellen von $p$ sind $-1$ und $-2$, und $a = 3$ ist nicht null. Die anderen
+Fälle heben wir uns für die Resonanz auf.
 
-```{dropdown} Video "Spezielle Lösung inhom. lin. DGL 2. Ordnung" von Prof. Hielscher
-<iframe width="966" height="613"
+*Warum dürfen wir Summen einzeln behandeln?* Die linke Seite ist linear, und nach
+dem Superpositionsprinzip aus Kapitel 4.2 ist das Bild einer Summe die Summe der
+Bilder. Für $y'' + 3y' + 2y = 4 + 10\sin(x)$ müssen wir deshalb nichts neu
+rechnen. Wir addieren die Lösungen der beiden Teilprobleme und erhalten
+$y_p = 2 + \sin(x) - 3\cos(x)$. Bei einem Produkt wie $g(x) = 4x\,e^{-3x}$ setzen
+wir dagegen $y_p = (A_1\,x + A_0)\,e^{-3x}$ an. Mit der Produktregel ist
+
+\begin{equation*}
+y_p' = (-3A_1\,x + A_1 - 3A_0)\,e^{-3x}, \qquad
+y_p'' = (9A_1\,x - 6A_1 + 9A_0)\,e^{-3x}.
+\end{equation*}
+
+Eingesetzt ergibt sich vor $x\,e^{-3x}$ der Faktor $(9 - 9 + 2)\,A_1 = 2A_1$ und
+vor $e^{-3x}$ der Faktor $-6A_1 + 9A_0 + 3A_1 - 9A_0 + 2A_0 = 2A_0 - 3A_1$. Der
+Koeffizientenvergleich mit $4x\,e^{-3x}$ verlangt $2A_1 = 4$ und
+$2A_0 - 3A_1 = 0$, also $A_1 = 2$ und $A_0 = 3$. Die partikuläre Lösung lautet
+$y_p = (2x + 3)\,e^{-3x}$.
+
+% <!-- markdownlint-disable MD013 -->
+
+```{dropdown} Video "Spezielle Lösung der inhomogenen linearen DGL 2. Ordnung" von Prof. Hielscher (TH Mannheim)
+<iframe width="927" height="588"
 src="https://www.youtube.com/embed/Vnv4itD5euc?list=PLlvMVb7Fec1LGxUqOpbsCwdgUZHp1It07"
 title="Spezielle Lösung der inhomogenen linearen DGL 2. Ordnung mit konstanten Koeffizienten"
-frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;gyroscope;
-picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
-allowfullscreen></iframe>
+frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+encrypted-media; gyroscope; picture-in-picture; web-share"
+referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ```
+
+% <!-- markdownlint-enable MD013 -->
+
+## Wie lösen wir ein Anfangswertproblem mit Störfunktion?
+
+Wir lösen jetzt das Anfangswertproblem
+
+\begin{equation*}
+y'' + 3y' + 2y = 10\sin(x), \qquad y(0) = 0, \qquad y'(0) = 0.
+\end{equation*}
+
+Wie bei der konstanten Störfunktion kommt es auf die Reihenfolge an. Zuerst
+setzen wir die allgemeine Lösung aus homogener und partikulärer Lösung
+zusammen, und erst danach passen wir die Konstanten an die Anfangswerte an.
+Die allgemeine Lösung ist
+
+\begin{equation*}
+y = C_1\,e^{-x} + C_2\,e^{-2x} + \sin(x) - 3\cos(x), \qquad
+C_1, C_2 \in \mathbb{R},
+\end{equation*}
+
+und ihre Ableitung ist $y' = -C_1\,e^{-x} - 2C_2\,e^{-2x} + \cos(x) +
+3\sin(x)$. Einsetzen von $x = 0$ ergibt das lineare Gleichungssystem
+
+\begin{align*}
+C_1 + C_2 - 3 &= 0, \\
+-C_1 - 2C_2 + 1 &= 0.
+\end{align*}
+
+Die Koeffizientenmatrix ist dieselbe wie beim Anfangswertproblem für
+$y'' + 3y' + 2y = 4$, denn sie hängt nur vom Fundamentalsystem ab. Die
+partikuläre Lösung verändert nur die rechte Seite. Addieren wir beide
+Gleichungen, folgt $-C_2 - 2 = 0$, also $C_2 = -2$ und $C_1 = 5$. Die spezielle
+Lösung lautet
+
+\begin{equation*}
+y = 5\,e^{-x} - 2\,e^{-2x} + \sin(x) - 3\cos(x).
+\end{equation*}
+
+Zur Probe ist $y(0) = 5 - 2 - 3 = 0$ und $y'(0) = -5 + 4 + 1 = 0$. Dass die
+DGL erfüllt ist, wissen wir schon, denn $y_h$ und $y_p$ haben wir einzeln
+geprüft. *Wie verhält sich die Lösung für große $x$?* Die Exponentialfunktionen
+$e^{-x}$ und $e^{-2x}$ werden beliebig klein, und übrig bleibt die partikuläre
+Lösung $\sin(x) - 3\cos(x)$. Die Lösung schwingt also nach kurzer Zeit im Takt
+der Störfunktion, ganz gleich, mit welchen Anfangswerten sie gestartet ist. Die
+Abbildung zeigt, wie sich die spezielle Lösung an die partikuläre Lösung
+anschmiegt.
+
+```{figure} pics/forced_ivp.svg
+---
+name: forced_ivp
+---
+Darstellung der speziellen Lösung von $y'' + 3y' + 2y = 10\sin(x)$ mit
+$y(0) = 0$, $y'(0) = 0$ und der partikulären Lösung $y_p = \sin(x) - 3\cos(x)$.
+(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
+```
+
+Das Vorgehen funktioniert genauso, wenn die homogene DGL schwingt. Als zweites
+Beispiel lösen wir
+
+\begin{equation*}
+y'' + 2y' + 5y = 8\,e^{x}, \qquad y(0) = 0, \qquad y'(0) = 0.
+\end{equation*}
+
+Die homogene Lösung kennen wir schon, sie ist
+$y_h = e^{-x}\,\big(C_1\cos(2x) + C_2\sin(2x)\big)$. Für die partikuläre Lösung
+ist $p(1) = 1 + 2 + 5 = 8 \neq 0$, also $y_p = \frac{8}{8}\,e^{x} = e^{x}$. Bei
+$x = 0$ hat $y_h$ den Wert $C_1$ und die Ableitung $2C_2 - C_1$, und $y_p$ hat
+den Wert $1$ und die Ableitung $1$. Die Anfangswerte liefern also $C_1 + 1 = 0$
+und $2C_2 - C_1 + 1 = 0$. Damit ist $C_1 = -1$ und $C_2 = -1$, und die
+spezielle Lösung lautet
+
+\begin{equation*}
+y = e^{x} - e^{-x}\,\big(\cos(2x) + \sin(2x)\big).
+\end{equation*}
+
+Zur Probe ist $y(0) = 1 - 1 = 0$. Die Ableitung von
+$e^{-x}\,\big(\cos(2x) + \sin(2x)\big)$ ist
+$e^{-x}\,\big(\cos(2x) - 3\sin(2x)\big)$ mit dem Wert $1$ bei $x = 0$, also ist
+$y'(0) = 1 - 1 = 0$. Hier wächst die Lösung für große $x$ über alle Grenzen,
+weil die Störfunktion $8\,e^{x}$ selbst wächst.
 
 ## Zusammenfassung und Ausblick
 
-Der Ansatz vom Typ der rechten Seite liefert $y_p$ für die drei Standardfälle
-(Polynom, Exponential, sin/cos) auf systematische Weise: Man setzt eine
-Funktion derselben Struktur wie $g(t)$ an, bestimmt die unbekannten
-Koeffizienten durch Einsetzen und Koeffizientenvergleich und verifiziert das
-Ergebnis. Zusammen mit der homogenen Lösung aus Kapitel 10 ist die allgemeine
-Lösung der inhomogenen ODE damit vollständig.
-
-Zwei Fragen bleiben noch offen. Erstens: Was tun, wenn der Exponent $\alpha$
-der Störfunktion mit einem Eigenwert der homogenen ODE übereinstimmt und der
-Standardansatz scheitert? Zweitens: Wie legen wir aus der allgemeinen Lösung
-durch konkrete Anfangsbedingungen die Konstanten $C_1$ und $C_2$ fest? Beide
-Fragen beantwortet Abschnitt 11.2. In der Technischen Mechanik ist genau das
-die Standardaufgabe bei jedem Schwingungsproblem mit äußerer Anregung: Die
-Bewegung eines Bauteils wird aus vorgegebener Anfangslage und
-Anfangsgeschwindigkeit vollständig vorhergesagt.
+Ist die Störfunktion eine Exponentialfunktion, ein Polynom, eine Kombination
+aus Sinus und Kosinus oder eine Summe oder ein Produkt davon, setzen wir $y_p$
+mit derselben Bauart und unbekannten Zahlen an. Der Koeffizientenvergleich
+führt auf ein lineares Gleichungssystem. Für $y'' + 3y' + 2y = 10\sin(x)$
+ergibt sich so $y_p = \sin(x) - 3\cos(x)$, und mit $y(0) = 0$, $y'(0) = 0$ die
+spezielle Lösung $5\,e^{-x} - 2\,e^{-2x} + \sin(x) - 3\cos(x)$. Die Konstanten
+passen wir dabei immer erst nach dem Addieren von $y_p$ an. Offen ist, was
+passiert, wenn die Voraussetzungen der Tabelle verletzt sind. In Kapitel 12.3
+sehen wir, dass der Ansatz dann wie bei den DGL 1. Ordnung einen zusätzlichen
+Faktor $x$ braucht und dass bei einer Sinusfunktion die Ausschläge immer größer
+werden können.
