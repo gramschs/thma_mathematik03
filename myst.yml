@@ -89,8 +89,6 @@ project:
        - file: chapter12/chapter12_sec01.md
        - file: chapter12/chapter12_sec02.md
        - file: chapter12/chapter12_sec03.md
-       - file: chapter12/chapter12_sec04.md
-       - file: chapter12/chapter12_sec05.md
     - title: 13. Fourierreihen I
       children:
        - file: chapter13/chapter13_sec01.md
