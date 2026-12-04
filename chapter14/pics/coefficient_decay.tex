@@ -1,0 +1,56 @@
+\documentclass[11pt]{standalone}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\usepackage{libertinus}
+\usepackage{pgf,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\definecolor{my_darkgray}{HTML}{484949}
+\definecolor{my_lightgray}{HTML}{F3F4F4}
+\definecolor{my_darkblue}{HTML}{005A94}
+\definecolor{my_lightblue}{HTML}{CCDEE9}
+\definecolor{my_yellow}{HTML}{FFEC7F}
+\definecolor{my_red}{HTML}{E60000}
+\definecolor{my_orange}{HTML}{E87846}
+
+\begin{document}
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style={fill=my_lightgray, rounded corners=8pt},
+    inner frame sep=0.8cm
+]
+% ---------------------------------------------------------------
+%  Betraege der Fourierkoeffizienten fuer ungerades k:
+%  Rechteckfunktion q (+-1):  b_k = 4/(pi k)    (wie 1/k)
+%  Dreieck d = |t|:           |a_k| = 4/(pi k^2) (wie 1/k^2)
+%  Fuer gerades k sind alle Koeffizienten null.
+%  axis equal weggelassen: Balkendiagramm.
+% ---------------------------------------------------------------
+\begin{axis}[
+    axis lines = left,
+    xlabel = {$k$},
+    ylabel = {Betrag des Koeffizienten},
+    ymajorgrids = true,
+    axis line style={thick},
+    width=12cm, height=6.5cm,
+    ybar, bar width=10pt,
+    xmin=0, xmax=10,
+    ymin=0, ymax=1.45,
+    xtick={1,2,...,9},
+    ytick={0.25, 0.5, 0.75, 1, 1.25},
+    legend pos=north east,
+    legend style={font=\small},
+    legend cell align=left,
+]
+\addplot[draw=my_darkblue, fill=my_darkblue] coordinates {(1,1.2732) (3,0.4244) (5,0.2546) (7,0.1819) (9,0.1415)};
+\addlegendentry{$|b_k|$ der Rechteckfunktion $q$}
+\addplot[draw=my_red, fill=my_red] coordinates {(1,1.2732) (3,0.1415) (5,0.0509) (7,0.0260) (9,0.0157)};
+\addlegendentry{$|a_k|$ des Dreiecks $d$}
+\end{axis}
+\end{tikzpicture}
+\end{document}

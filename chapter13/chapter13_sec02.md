@@ -3,205 +3,238 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 13.2 Grundschwingung und Oberschwingungen
+# 13.2 Trigonometrische Polynome
 
-```{admonition} Dieses Kapitel wird gerade überarbeitet
-:class: warning
-Das Skript wird gerade an den neuen Zeitplan angepasst. Dieses Kapitel ist
-rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin können
-sich Aufbau und Inhalt noch ändern.
-```
-
-In Abschnitt 12.1 haben wir den Kolbenhub der Kurbelwelle mit der einfachen
-Funktion $f(t) = 3\,\sin(\omega_0 t)$ modelliert. Das ist eine nützliche
-Vereinfachung, aber wer schon einmal einen laufenden Motor gehört hat, ahnt,
-dass das echte Signal komplizierter ist: Der Klang ändert sich mit der
-Drehzahl, und bei manchen Drehzahlen entstehen störende Geräusche, die auf
-bestimmte Schwingungsanteile zurückgehen. *Wie lässt sich das mathematisch
-erfassen?* Die Antwort führt uns auf die Begriffe Grundschwingung,
-Harmonische und Oberschwingung.
+In Kapitel 13.1 haben wir die Rechteckfunktion kennengelernt, die mit der Periode
+$2\pi$ zwischen $0$ und $1$ springt. Sinus und Kosinus sind dagegen glatt und
+haben keine Sprünge. Trotzdem wollen wir die Rechteckfunktion aus ihnen
+zusammensetzen. In diesem Kapitel untersuchen wir, welche Schwingungen dafür
+in Frage kommen, und berechnen Integrale, die wir dafür brauchen. Im
+Maschinenbau zerlegt die Schwingungsanalyse gemessene Schwingungen auf diese
+Weise in Grund- und Oberschwingungen, etwa um Schäden an Lagern früh zu erkennen.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie kennen die Begriffe **Grundschwingung** und **Grundfrequenz** und
-  können die Grundfrequenz $f_0 = 1/T$ aus der Periode $T$ berechnen.
-* [ ] Sie kennen die Begriffe **Harmonische** und **Oberschwingung** und
-  können die Frequenzen der ersten Harmonischen zu einer gegebenen
-  Grundfrequenz bestimmen.
-* [ ] Sie können erklären, warum Oberschwingungen ganzzahlige Vielfache der
-  Grundfrequenz sind, und diese Eigenschaft mit der Periodizität begründen.
-* [ ] Sie können eine einfache Überlagerung von Grundschwingung und
-  Oberschwingungen grafisch und rechnerisch auswerten.
+* [ ] Sie wissen, welche Sinus- und Kosinusfunktionen zu einer Periode $T$
+  passen, und kennen die Begriffe **Grundschwingung** und **Oberschwingung**.
+* [ ] Sie erkennen ein **trigonometrisches Polynom** und können es von einer
+  **trigonometrischen Reihe** unterscheiden.
+* [ ] Sie können den **Mittelwert** einer periodischen Funktion berechnen und
+  grafisch deuten.
+* [ ] Sie können Integrale über Produkte von Sinus- und Kosinusfunktionen mit
+  der **Orthogonalität** bestimmen.
 ```
 
-## Was ist die Grundschwingung?
+## Welche Schwingungen passen zur Periode $2\pi$?
 
-Wir kehren zu unserer Kurbelwelle mit der Periode $T = 0.04~\text{s}$ zurück.
-Das einfachste periodische Signal mit genau dieser Periode ist eine
-Sinusfunktion, die pro Zeitintervall der Länge $T$ genau einen vollständigen
-Schwingungszyklus ausführt. Diese elementare Schwingung nennen wir die
-**Grundschwingung** des Systems.
-
-Neben der Kreisfrequenz $\omega_0 = 2\pi/T$ aus Abschnitt 12.1 ist es in der
-Akustik und der Messtechnik üblich, die Schwingungsgeschwindigkeit durch die
-**Grundfrequenz** $f_0$ anzugeben. Sie gibt an, wie viele vollständige
-Schwingungszyklen pro Sekunde stattfinden.
-
-```{admonition} Was ist ... die Grundschwingung?
-:class: note
-Zu einer periodischen Funktion mit Periode $T$ ist die **Grundschwingung** die
-Sinusfunktion mit derselben Periode $T$. Ihre **Grundfrequenz** ist
+Eine Summe von Schwingungen soll sich wie die Rechteckfunktion nach $2\pi$
+wiederholen. Für $\sin(t)$ und $\cos(t)$ ist das klar. Auch $\sin(2t)$ und
+$\cos(2t)$ passen, denn ihre Periode $\pi$ passt genau zweimal in $2\pi$.
+Allgemein hat $\sin(kt)$ für eine natürliche Zahl $k$ die Periode
+$\frac{2\pi}{k}$, und es gilt
 
 \begin{equation*}
-f_0 = \frac{1}{T},
+\sin\big(k(t + 2\pi)\big) = \sin(kt + 2k\pi) = \sin(kt).
 \end{equation*}
 
-gemessen in Hertz ($\text{Hz} = \text{s}^{-1}$). Die zugehörige
-**Kreisfrequenz** ist $\omega_0 = 2\pi\,f_0 = 2\pi/T$.
-```
+Für $\cos(kt)$ gilt dasselbe. *Was ist mit $\sin(\frac{t}{2})$?* Hier ist
+$\sin\big(\frac{t + 2\pi}{2}\big) = \sin\big(\frac{t}{2} + \pi\big) =
+-\sin\big(\frac{t}{2}\big)$, und das passt nicht. Für die Periode $2\pi$ kommen
+also eine Konstante sowie $\cos(kt)$ und $\sin(kt)$ mit $k = 1, 2, 3, \ldots$
+in Frage.
 
-Für die Kurbelwelle mit $T = 0.04~\text{s}$ ergibt sich
+Wir probieren das an der Rechteckfunktion aus. Die Funktion
 
 \begin{equation*}
-f_0 = \frac{1}{T} = \frac{1}{0.04~\text{s}} = 25~\text{Hz}.
+p_1(t) = \frac{1}{2} + \frac{2}{\pi}\sin(t)
 \end{equation*}
 
-Die Kurbelwelle führt also $25$ Umdrehungen pro Sekunde aus. Das entspricht
-der Drehzahl $1500~\text{min}^{-1}$, die wir in Abschnitt 12.1 als
-Ausgangspunkt gewählt haben. Die Kreisfrequenz der Grundschwingung ist
+schwingt um die Höhe $\frac{1}{2}$ und ist wie die Rechteckfunktion auf
+$(0, \pi)$ groß und auf $(-\pi, 0)$ klein. Nehmen wir noch
+$\frac{2}{3\pi}\sin(3t)$ dazu, so erhalten wir
 
 \begin{equation*}
-\omega_0 = 2\pi\,f_0 = 2\pi \cdot 25~\text{Hz} = 50\pi~\text{rad\,s}^{-1}
-\approx 157.1~\text{rad\,s}^{-1}.
+p_3(t) = \frac{1}{2} + \frac{2}{\pi}\sin(t) + \frac{2}{3\pi}\sin(3t).
 \end{equation*}
 
-## Was sind Harmonische und Oberschwingungen?
+Die Abbildung zeigt, dass $p_3$ an den Sprungstellen steiler ist als $p_1$ und
+dazwischen flacher. An der Stelle $t = \frac{\pi}{2}$ ist $f = 1$, und es gilt
+$p_1\big(\frac{\pi}{2}\big) \approx 1.137$ sowie
+$p_3\big(\frac{\pi}{2}\big) = \frac{1}{2} + \frac{2}{\pi} - \frac{2}{3\pi}
+\approx 0.924$. Woher die Zahlen $\frac{1}{2}$, $\frac{2}{\pi}$ und
+$\frac{2}{3\pi}$ kommen, klären wir in Kapitel 13.3.
 
-Ein reales Motorsignal enthält neben der Grundschwingung weitere schnellere
-Schwingungsanteile. Beim Vierzylindermotor zündet jeder Zylinder bei jeder
-zweiten Kurbelwellenumdrehung, die Zündfrequenz beträgt also das Doppelte der
-Grundfrequenz. Dazu kommen mechanische Ungleichförmigkeiten, die noch höhere
-Frequenzanteile erzeugen. *Warum sind diese Zusatzfrequenzen ausgerechnet
-ganzzahlige Vielfache der Grundfrequenz?*
-
-Der Grund ist die Periodizität. Das Gesamtsignal soll nach der Zeit $T$
-wieder denselben Wert annehmen. Eine Sinusfunktion mit der Frequenz $n \cdot
-f_0$ führt in der Zeit $T$ genau $n$ vollständige Zyklen aus und erfüllt
-damit $f(t + T) = f(t)$ automatisch. Eine Frequenz, die kein ganzzahliges
-Vielfaches von $f_0$ ist, würde hingegen nach der Zeit $T$ an einer anderen
-Stelle im Zyklus stehen und die Periodizität des Gesamtsignals zerstören.
-
-```{admonition} Was sind ... Harmonische und Oberschwingungen?
-:class: note
-Zu einer Grundfrequenz $f_0$ ist die **$n$-te Harmonische**
-($n = 1, 2, 3, \ldots$) die Sinusfunktion mit der Frequenz
-
-\begin{equation*}
-f_n = n \cdot f_0
-\end{equation*}
-
-und der Kreisfrequenz
-
-\begin{equation*}
-\omega_n = n \cdot \omega_0 = \frac{2\pi\,n}{T}.
-\end{equation*}
-
-Die erste Harmonische ($n = 1$) ist die Grundschwingung selbst. Alle
-Harmonischen oberhalb der Grundschwingung ($n \geq 2$) heißen
-zusammenfassend **Oberschwingungen**. Die Zahl $n$ heißt auch die
-**Ordnung** der Harmonischen.
-```
-
-In der Akustik- und Musikliteratur werden Obertöne versetzt gezählt: Der
-erste Oberton ist dort die zweite Harmonische, also die Schwingung mit der
-Frequenz $2\,f_0$. Um Missverständnisse zu vermeiden, nummerieren wir in
-diesem Skript ausschließlich Harmonische, bei denen die Ordnung $n$ direkt
-das Frequenzvielfache angibt. Das Wort Oberschwingungen verwenden wir nur
-als Sammelbegriff ohne Nummerierung.
-
-Für die Kurbelwelle mit $f_0 = 25~\text{Hz}$ berechnen wir die ersten vier
-Harmonischen:
-
-| Ordnung $n$ | Bezeichnung | Frequenz $f_n$ | Kreisfrequenz $\omega_n$ | Technische Bedeutung |
-| --- | --- | --- | --- | --- |
-| $1$ | Grundschwingung (1. Harmonische) | $25~\text{Hz}$ | $50\pi~\text{rad\,s}^{-1}$ | Kurbelwellenumdrehung |
-| $2$ | 2. Harmonische | $50~\text{Hz}$ | $100\pi~\text{rad\,s}^{-1}$ | Zündfrequenz (4-Zylinder) |
-| $3$ | 3. Harmonische | $75~\text{Hz}$ | $150\pi~\text{rad\,s}^{-1}$ | Drehmomentwelligkeit |
-| $4$ | 4. Harmonische | $100~\text{Hz}$ | $200\pi~\text{rad\,s}^{-1}$ | Strukturresonanz möglich |
-
-In der Maschinenakustik und der Schwingungsdiagnose ist diese Tabelle ein
-Standardwerkzeug: Tritt in einer Frequenzanalyse ein auffälliger Peak bei
-$50~\text{Hz}$ auf, deutet das auf ein Problem im Zündrhythmus hin; ein Peak
-bei $100~\text{Hz}$ kann auf eine Strukturresonanz der vierten Ordnung
-hinweisen. In der Diagnose rotierender Maschinen trägt die
-**Ordnungsanalyse** die gemessenen Amplituden direkt über den Ordnungen der
-Drehfrequenz auf und nutzt damit genau diese Zählweise.
-
-## Wie überlagern sich Grundschwingung und Oberschwingungen?
-
-Jede Harmonische trägt mit einer bestimmten Stärke zum Gesamtsignal bei.
-Diese Stärke wird durch ihre **Amplitude** beschrieben. Wenn wir
-Grundschwingung und zweite Harmonische mit den Amplituden $A_1$ und $A_2$
-überlagern, erhalten wir eine neue Funktion:
-
-\begin{equation*}
-s(t) = A_1\,\sin(\omega_0\,t) + A_2\,\sin(2\omega_0\,t).
-\end{equation*}
-
-Diese Funktion ist ebenfalls periodisch mit der Periode $T$, hat aber eine
-kompliziertere Form als eine einzelne Sinusfunktion. Als konkretes Beispiel
-wählen wir $A_1 = 3~\text{cm}$ und $A_2 = 0.8~\text{cm}$:
-
-\begin{equation*}
-s(t) = 3\,\sin(50\pi\,t) + 0.8\,\sin(100\pi\,t).
-\end{equation*}
-
-Wir prüfen, dass $s$ tatsächlich die Periode $T = 0.04~\text{s}$ hat:
-
-\begin{align*}
-s(t + T)
-&= 3\,\sin\!\bigl(50\pi\,(t + 0.04)\bigr) + 0.8\,\sin\!\bigl(100\pi\,(t + 0.04)\bigr) \\
-&= 3\,\sin(50\pi\,t + 2\pi) + 0.8\,\sin(100\pi\,t + 4\pi) \\
-&= 3\,\sin(50\pi\,t) + 0.8\,\sin(100\pi\,t) = s(t). \quad \checkmark
-\end{align*}
-
-Die Grundschwingung durchläuft einen Zyklus ($+2\pi$), die zweite
-Harmonische genau zwei Zyklen ($+4\pi$). Beide landen wieder am
-Ausgangspunkt.
-
-```{figure} pics/chap12_sec02_fig01.svg
+```{figure} pics/rectangle_trig_polynomials.svg
 ---
-name: chap12_sec02_fig01
+name: rectangle_trig_polynomials
 width: 100%
 ---
-Überlagerung von Grundschwingung $3\,\sin(50\pi\,t)$ (blau) und zweiter
-Harmonischer $0.8\,\sin(100\pi\,t)$ (rot) zum Summensignal $s(t)$ (grau,
-gestrichelt) über eine Periode $T = 0.04~\text{s}$.
+Darstellung der Rechteckfunktion $f$ und der trigonometrischen Polynome $p_1$
+und $p_3$.
 (Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
 ```
 
-Das Summensignal sieht nicht mehr wie eine glatte Sinuswelle aus. Je mehr
-Oberschwingungen wir hinzunehmen, desto stärker kann das Gesamtsignal von
-einer reinen Sinusfunktion abweichen. Rechteck-, Sägezahn- und
-Dreiecksschwingungen entstehen auf genau diese Weise aus unendlich vielen
-überlagerten Harmonischen. *Aber wie findet man die richtigen Amplituden,
-wenn man ein gemessenes Signal in seine Harmonischen zerlegen will?* Diese
-Frage beantwortet das Werkzeug der Fourierreihe, das wir in Abschnitt 12.3
-kennenlernen.
+Bei einer anderen Periode $T$ ersetzen wir $t$ durch $\omega t$ mit der
+Kreisfrequenz $\omega = \frac{2\pi}{T}$. Die passenden Schwingungen sind dann
+$\cos(k\omega t)$ und $\sin(k\omega t)$, und ihre Kreisfrequenzen sind die
+Vielfachen $\omega, 2\omega, 3\omega, \ldots$ von $\omega$.
+
+```{admonition} Was ist ... ein trigonometrisches Polynom?
+:class: note
+Eine Funktion der Form
+
+\begin{equation*}
+p_n(t) = \frac{a_0}{2} + \sum_{k=1}^{n}
+\big(a_k\cos(k\omega t) + b_k\sin(k\omega t)\big)
+\end{equation*}
+
+mit reellen Zahlen $a_0, a_1, \ldots, a_n, b_1, \ldots, b_n$, bei denen $a_n$
+oder $b_n$ nicht null ist, heißt **trigonometrisches Polynom** vom Grad $n$. Es
+wiederholt sich nach $T = \frac{2\pi}{\omega}$. Der Summand für $k = 1$ heißt
+**Grundschwingung**, die Summanden für $k \geq 2$ heißen
+**Oberschwingungen**. Dabei ist der Summand für $k = 2$ die 1. Oberschwingung,
+der für $k = 3$ die 2. Oberschwingung und so weiter. Mit unendlich vielen
+Summanden heißt die Summe **trigonometrische Reihe**.
+```
+
+Warum wir $\frac{a_0}{2}$ statt einfach $a_0$ schreiben, sehen wir bei der
+Berechnung der Koeffizienten. Für unser $p_3$ ist $T = 2\pi$ und
+$\omega = 1$. Die Koeffizienten lauten
+$a_0 = 1$, $b_1 = \frac{2}{\pi}$ und $b_3 = \frac{2}{3\pi}$, alle anderen sind
+null. Der Grad ist $3$, weil $b_3$ nicht null ist. Die Grundschwingung ist
+$\frac{2}{\pi}\sin(t)$, die 1. Oberschwingung fehlt, und die 2. Oberschwingung
+ist $\frac{2}{3\pi}\sin(3t)$. Jeder Summand wiederholt sich nach $2\pi$, also
+gilt wie gewünscht $p_3(t + 2\pi) = p_3(t)$.
+
+## Was ist der Mittelwert einer periodischen Funktion?
+
+In der Abbildung schwingen $p_1$ und $p_3$ um die Höhe $\frac{1}{2}$. Auch die
+Rechteckfunktion liegt im Mittel auf dieser Höhe, denn sie ist die Hälfte der
+Zeit $0$ und die andere Hälfte $1$. Genauer verteilen wir die Fläche unter dem
+Graphen auf einer Periode gleichmäßig auf die Periodenlänge. In Kapitel 13.1
+haben wir $\int_{-\pi}^{\pi} f(t)\,dt = \pi$ berechnet. Teilen wir durch die
+Periode $2\pi$, so erhalten wir $\frac{\pi}{2\pi} = \frac{1}{2}$.
+
+```{admonition} Was ist ... der Mittelwert einer periodischen Funktion?
+:class: note
+Der **Mittelwert** einer periodischen Funktion $f$ mit Periode $T$ ist
+
+\begin{equation*}
+m = \frac{1}{T}\int_{-T/2}^{T/2} f(t)\,dt = \frac{1}{T}\int_{0}^{T} f(t)\,dt.
+\end{equation*}
+
+Das Rechteck mit der Höhe $m$ und der Breite $T$ hat dieselbe Fläche wie die
+Fläche unter dem Graphen von $f$ auf einer Periode, wobei Flächen unter der
+$t$-Achse negativ zählen.
+```
+
+Beide Integrale sind gleich, und das gilt für jedes Intervall der Länge $T$.
+Verschieben wir das Intervall, so fällt an einem Ende ein Stück weg, und wegen
+der Periodizität kommt am anderen Ende genau dasselbe Stück wieder dazu. Für
+die Rechteckfunktion ist auch $\frac{1}{2\pi}\int_0^{2\pi} f(t)\,dt =
+\frac{1}{2\pi}\int_0^{\pi} 1\,dt = \frac{1}{2}$.
+
+*Welchen Mittelwert hat $p_3$?* Die Schwingungen $\sin(kt)$ sind ungerade, also
+ist ihr Integral über $[-\pi, \pi]$ null. Für $\cos(kt)$ gilt das auch, denn
+$\int_{-\pi}^{\pi}\cos(kt)\,dt = \big[\frac{\sin(kt)}{k}\big]_{-\pi}^{\pi} = 0$.
+Damit bleibt nur die Konstante übrig:
+
+\begin{equation*}
+\frac{1}{2\pi}\int_{-\pi}^{\pi} p_3(t)\,dt
+= \frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{1}{2}\,dt + 0 + 0
+= \frac{1}{2\pi} \cdot \frac{1}{2} \cdot 2\pi = \frac{1}{2}.
+\end{equation*}
+
+Das ist genau der Mittelwert der Rechteckfunktion. Allgemein haben alle
+Schwingungen den Mittelwert null, und der Mittelwert jedes trigonometrischen
+Polynoms ist sein konstanter Summand $\frac{a_0}{2}$.
+
+## Welche Integrale über Produkte verschwinden?
+
+Um die Koeffizienten aus der Funktion zu berechnen, werden wir gleich
+mit einer Schwingung multiplizieren und über eine Periode integrieren. Dafür
+brauchen wir Integrale über Produkte. Das erste Beispiel erledigt die Symmetrie.
+Weil $\sin(2t)$ ungerade und $\cos(t)$ gerade ist, ist das
+Produkt ungerade, und es gilt
+
+\begin{equation*}
+\int_{-\pi}^{\pi} \sin(2t)\cos(t)\,dt = 0.
+\end{equation*}
+
+Das Produkt $\cos(t)\cos(2t)$ ist dagegen gerade, und wir müssen rechnen. Aus
+Mathematik 1 kennen wir die Formel
+$\cos(\alpha)\cos(\beta) = \frac{1}{2}\big(\cos(\alpha - \beta) +
+\cos(\alpha + \beta)\big)$. Sie macht aus dem Produkt eine Summe, deren
+Summanden über eine Periode das Integral null haben:
+
+\begin{equation*}
+\int_{-\pi}^{\pi}\cos(t)\cos(2t)\,dt
+= \frac{1}{2}\int_{-\pi}^{\pi}\big(\cos(t) + \cos(3t)\big)\,dt = 0.
+\end{equation*}
+
+Dabei haben wir $\cos(-t) = \cos(t)$ verwendet. Ganz anders ist es, wenn wir
+eine Schwingung mit sich selbst multiplizieren. Mit $\alpha = \beta = t$ wird
+aus der Formel $\cos^2(t) = \frac{1}{2}\big(1 + \cos(2t)\big)$, und es folgt
+
+\begin{equation*}
+\int_{-\pi}^{\pi}\cos^2(t)\,dt
+= \frac{1}{2}\int_{-\pi}^{\pi}\big(1 + \cos(2t)\big)\,dt
+= \frac{1}{2} \cdot 2\pi + 0 = \pi.
+\end{equation*}
+
+Dasselbe Muster gilt allgemein. Für natürliche Zahlen $k \neq m$ ist
+$\cos(kt)\cos(mt) = \frac{1}{2}\big(\cos((k - m)t) + \cos((k + m)t)\big)$, und
+beide Summanden haben über $[-\pi, \pi]$ das Integral null, weil $k - m$ und
+$k + m$ ganze Zahlen ungleich null sind. Für $k = m$ wird der erste Summand
+$\frac{1}{2}\cos(0) = \frac{1}{2}$, und das Integral ist $\pi$. Mit
+$\sin(\alpha)\sin(\beta) = \frac{1}{2}\big(\cos(\alpha - \beta) -
+\cos(\alpha + \beta)\big)$ ergibt sich dasselbe für zwei Sinusfunktionen.
+Sinus mal Kosinus ist immer ungerade und hat das Integral null.
+
+```{admonition} Was bedeutet ... Orthogonalität von Sinus und Kosinus?
+:class: note
+Sei $\omega = \frac{2\pi}{T}$. Für natürliche Zahlen $k, m \geq 1$ gilt
+
+\begin{align*}
+\int_{-T/2}^{T/2}\cos(k\omega t)\cos(m\omega t)\,dt
+&= \int_{-T/2}^{T/2}\sin(k\omega t)\sin(m\omega t)\,dt
+= \begin{cases} 0, & k \neq m, \\ \frac{T}{2}, & k = m, \end{cases} \\
+\int_{-T/2}^{T/2}\sin(k\omega t)\cos(m\omega t)\,dt &= 0, \\
+\int_{-T/2}^{T/2}\cos(k\omega t)\,dt &= \int_{-T/2}^{T/2}\sin(k\omega t)\,dt = 0.
+\end{align*}
+
+Diese Eigenschaft heißt **Orthogonalität** der Funktionen $\cos(k\omega t)$ und
+$\sin(k\omega t)$. Statt über $[-\frac{T}{2}, \frac{T}{2}]$ dürfen wir über
+jedes Intervall der Länge $T$ integrieren, etwa über $[0, T]$.
+```
+
+Der Name kommt aus der Vektorrechnung. Zwei Vektoren sind orthogonal, wenn ihr
+Skalarprodukt null ist, und das Integral über das Produkt zweier Funktionen
+spielt hier die Rolle des Skalarprodukts. Für $T = 2\pi$ und $\omega = 1$ ist
+$\frac{T}{2} = \pi$, wie in unseren Beispielen. Wenden wir die Orthogonalität
+auf $p_3$ an und multiplizieren mit $\sin(t)$, so verschwindet beim
+Integrieren jeder Summand außer der Grundschwingung:
+
+\begin{equation*}
+\int_{-\pi}^{\pi} p_3(t)\sin(t)\,dt
+= \frac{1}{2} \cdot 0 + \frac{2}{\pi} \cdot \pi + \frac{2}{3\pi} \cdot 0 = 2.
+\end{equation*}
+
+Teilen wir durch $\pi$, so erhalten wir genau den Koeffizienten
+$b_1 = \frac{2}{\pi}$ zurück. *Funktioniert dieser Trick auch, wenn wir nur die
+Rechteckfunktion kennen und die Koeffizienten noch suchen?*
 
 ## Zusammenfassung und Ausblick
 
-Jedes periodische Signal lässt sich als Überlagerung von Harmonischen mit
-den Frequenzen $n \cdot f_0$ beschreiben: der Grundschwingung mit der
-Grundfrequenz $f_0 = 1/T$ und den Oberschwingungen mit $n \geq 2$. Die
-Oberschwingungen sind zwingend ganzzahlige Vielfache der Grundfrequenz, weil
-nur so die Periodizität des Gesamtsignals erhalten bleibt. In der
-Maschinenakustik und der Regelungstechnik ist die Kenntnis der dominanten
-Harmonischen ein zentrales Diagnosewerkzeug.
-
-In Abschnitt 12.3 lernen wir die **Fourierreihe** kennen: ein systematisches
-Verfahren, mit dem sich jede periodische Funktion eindeutig in ihre
-Harmonischen zerlegen lässt und die zugehörigen Amplituden berechnet werden
-können.
+Zur Periode $T$ passen eine Konstante sowie die Schwingungen $\cos(k\omega t)$
+und $\sin(k\omega t)$ mit $\omega = \frac{2\pi}{T}$. Eine endliche Summe davon
+ist ein trigonometrisches Polynom, eine unendliche eine trigonometrische Reihe.
+Der Mittelwert einer periodischen Funktion ist die Fläche auf einer Periode
+geteilt durch $T$, bei der Rechteckfunktion ist er $\frac{1}{2}$, und bei einem
+trigonometrischen Polynom ist er $\frac{a_0}{2}$. Das Integral über das Produkt
+zweier verschiedener Schwingungen ist null, das über das Quadrat einer
+Schwingung ist $\frac{T}{2}$. Im nächsten Kapitel nutzen wir diese
+Orthogonalität, um die Koeffizienten direkt aus einer Funktion zu berechnen,
+und erfahren, woher die Zahlen in $p_3$ kommen.

@@ -1,0 +1,80 @@
+\documentclass[11pt]{standalone}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\usepackage{libertinus}
+\usepackage{pgf,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\definecolor{my_darkgray}{HTML}{484949}
+\definecolor{my_lightgray}{HTML}{F3F4F4}
+\definecolor{my_darkblue}{HTML}{005A94}
+\definecolor{my_lightblue}{HTML}{CCDEE9}
+\definecolor{my_yellow}{HTML}{FFEC7F}
+\definecolor{my_red}{HTML}{E60000}
+\definecolor{my_orange}{HTML}{E87846}
+
+\begin{document}
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style={fill=my_lightgray, rounded corners=8pt},
+    inner frame sep=0.8cm
+]
+% ---------------------------------------------------------------
+%  Rampe g (0 auf [-pi, 0), t auf [0, pi), 2pi-periodisch) und die
+%  Partialsummen ihrer Fourierreihe
+%  p_n(t) = pi/4 + Summe_{k=1}^{n} (a_k cos(kt) + b_k sin(kt))
+%  mit a_k = -2/(pi k^2) fuer ungerade k, sonst 0, b_k = (-1)^(k+1)/k,
+%  fuer n = 3 und n = 15.
+%  axis equal weggelassen: Bei gleicher Skalierung waere das Bild
+%  bei t-Werten von -2pi bis 2pi und g-Werten von 0 bis pi recht flach.
+% ---------------------------------------------------------------
+\begin{axis}[
+    axis lines = center,
+    xlabel = {$t$},
+    ylabel = {$y$},
+    grid = both,
+    axis line style={thick},
+    width=14cm, height=8cm,
+    xmin=-7.0, xmax=7.2,
+    ymin=-0.7, ymax=4.6,
+    xtick={-6.2832, -3.1416, 3.1416, 6.2832},
+    xticklabels={$-2\pi$, $-\pi$, $\pi$, $2\pi$},
+    ytick={0.7854, 1.5708, 3.1416},
+    yticklabels={$\frac{\pi}{4}$, $\frac{\pi}{2}$, $\pi$},
+    legend style={at={(0.02,0.98)}, anchor=north west},
+    legend style={font=\small},
+    legend cell align=left,
+    legend columns=3,
+]
+\addlegendimage{draw=my_darkblue, ultra thick}
+\addlegendentry{$g(t)$}
+\addplot[draw=my_red, samples=500, very thick, domain=-6.2832:6.2832]
+    {pi/4 - 2/(pi*1)*cos(deg(1*x)) + sin(deg(1*x))/1 - sin(deg(2*x))/2
+     - 2/(pi*9)*cos(deg(3*x)) + sin(deg(3*x))/3};
+\addlegendentry{$p_3(t)$}
+\addplot[draw=my_orange, samples=800, very thick, domain=-6.2832:6.2832]
+    {pi/4 - 2/(pi*1)*cos(deg(1*x)) + sin(deg(1*x))/1 - sin(deg(2*x))/2
+     - 2/(pi*9)*cos(deg(3*x)) + sin(deg(3*x))/3 - sin(deg(4*x))/4
+     - 2/(pi*25)*cos(deg(5*x)) + sin(deg(5*x))/5 - sin(deg(6*x))/6
+     - 2/(pi*49)*cos(deg(7*x)) + sin(deg(7*x))/7 - sin(deg(8*x))/8
+     - 2/(pi*81)*cos(deg(9*x)) + sin(deg(9*x))/9 - sin(deg(10*x))/10
+     - 2/(pi*121)*cos(deg(11*x)) + sin(deg(11*x))/11 - sin(deg(12*x))/12
+     - 2/(pi*169)*cos(deg(13*x)) + sin(deg(13*x))/13 - sin(deg(14*x))/14
+     - 2/(pi*225)*cos(deg(15*x)) + sin(deg(15*x))/15};
+\addlegendentry{$p_{15}(t)$}
+% Funktion zuletzt, damit sie ueber den Naeherungen liegt
+% Rampe, ein Ast pro Stueck
+\addplot[draw=my_darkblue, ultra thick, forget plot]
+    coordinates {(-6.2832,0) (-3.1416,3.1416)};
+\addplot[draw=my_darkblue, ultra thick, forget plot]
+    coordinates {(-3.1416,0) (0,0) (3.1416,3.1416)};
+\addplot[draw=my_darkblue, ultra thick, forget plot]
+    coordinates {(3.1416,0) (6.2832,0)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

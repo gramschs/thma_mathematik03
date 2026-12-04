@@ -3,205 +3,199 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 14.4 Erzwungene Schwingung mit periodischer Erregung
+# 14.4 Periodische Erregung (Vertiefung)
 
-```{admonition} Dieses Kapitel wird gerade überarbeitet
-:class: warning
-Das Skript wird gerade an den neuen Zeitplan angepasst. Dieses Kapitel ist
-rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin können
-sich Aufbau und Inhalt noch ändern.
+```{admonition} Vertiefung
+:class: advanced
+Dieses Kapitel ist eine Vertiefung. Es ist optional und kein Prüfungsstoff der
+CA-Tests.
 ```
 
-In Abschnitt 13.3 haben wir das Amplitudenspektrum der Lagerkraft unserer
-Kurbelwelle berechnet: Neben der Grundschwingung bei $25~\text{Hz}$ enthält
-es Spektrallinien bei $75~\text{Hz}$, $125~\text{Hz}$ und allen weiteren
-ungeraden Vielfachen der Grundfrequenz, deren Amplituden wie $1/n$ abklingen.
-Die Linie bei $75~\text{Hz}$ trägt noch ein Drittel der
-Grundschwingungsamplitude. Jetzt stellen wir die entscheidende
-Ingenieursfrage: *Welche dieser Oberschwingungen kann das Lager in Resonanz
-treiben, und wie geht man damit rechnerisch um?* Die Antwort verbindet die
-Fourieranalyse aus den Kapiteln 12 und 13 mit der Theorie der erzwungenen
-Schwingungen aus Kapitel 11.
+Am Ende von Kapitel 12.3 haben wir angekündigt, dass wir mit den Fourierreihen
+auch Störfunktionen behandeln können, die periodisch, aber keine reinen
+Sinusfunktionen sind. Das lösen wir jetzt ein. Als Störfunktion nehmen wir die
+Rechteckfunktion, die regelmäßig ein- und ausschaltet, und zerlegen sie in ihre
+Schwingungen. Im Maschinenbau regen etwa Kolbenmaschinen und Pumpen die Bauteile
+in ihrer Umgebung periodisch, aber nicht sinusförmig an. Man spricht dann von
+einer periodischen Erregung.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie verstehen, wie das **Superpositionsprinzip** bei linearen ODEs
-  erlaubt, eine periodisch erregte Schwingung komponentenweise zu lösen.
-* [ ] Sie können die Grundidee der Lösung skizzieren: Fourierreihe der
-  Erregung aufstellen, jede Komponente separat durch die ODE schicken,
-  Ergebnisse überlagern.
-* [ ] Sie können mithilfe des Amplitudenspektrums die **resonanzgefährdende
-  Harmonische** eines Erregersignals identifizieren und kritische
-  Drehzahlen berechnen.
-* [ ] Sie kennen den konzeptionellen Schritt von der Fourierreihe zur
-  **Fouriertransformation** für nicht-periodische Signale.
+* [ ] Sie können eine lineare DGL 2. Ordnung mit periodischer Störfunktion
+  lösen, indem Sie die Störfunktion in ihre Fourierreihe zerlegen und das
+  **Superpositionsprinzip** nutzen.
+* [ ] Sie können erkennen, welche Schwingung einer periodischen Störfunktion
+  eine **Resonanz** auslöst.
+* [ ] Sie wissen, dass bei abklingenden homogenen Lösungen für große $t$ nur eine
+  periodische Lösung übrig bleibt, der **eingeschwungene Zustand**.
 ```
 
-## Die Grundidee: Superposition und Fourierzerlegung
+## Wie antwortet eine DGL auf eine Fourierreihe?
 
-In Kapitel 11 haben wir die erzwungene Schwingung für eine einzelne
-Sinuskraft $F(t) = F_0\,\sin(\Omega t)$ gelöst. Die Lagerkraft unserer
-Kurbelwelle ist aber keine reine Sinusschwingung, sondern enthält viele
-Oberschwingungen. Das Feder-Masse-System mit Eigenfrequenz $\omega_{\text{sys}}$
-und Masse $m$ wird durch diese komplizierte Kraft erregt:
+Weil die Störfunktion von der Zeit abhängt, schreiben wir die DGL jetzt mit der
+Variablen $t$, und $y'$ ist die Ableitung nach $t$. Wir betrachten
 
 \begin{equation*}
-m\,y''(t) + k\,y(t) = F(t),
-\quad \omega_{\text{sys}} = \sqrt{\frac{k}{m}}.
+y'' + 3y' + 2y = f(t)
 \end{equation*}
 
-*Wie löst man eine solche ODE, wenn $F(t)$ keine einfache Sinusfunktion ist?*
-Die Antwort liegt im Superpositionsprinzip, das wir aus Kapitel 8 kennen: Bei
-einer linearen ODE darf man Lösungen addieren. Wenn $y_1$ die Antwort auf
-$F_1$ ist und $y_2$ die Antwort auf $F_2$, dann ist $y_1 + y_2$ die Antwort
-auf $F_1 + F_2$.
+mit der Rechteckfunktion $f$, die auf $[-\pi, 0)$ den Wert $0$ und auf
+$[0, \pi)$ den Wert $1$ hat. Die linke Seite kennen wir seit Kapitel 11, die
+homogene Lösung ist $y_h = C_1e^{-t} + C_2e^{-2t}$. Für $f$ gibt es aber keinen
+Ansatz in unserer Tabelle. Stattdessen setzen wir die Fourierreihe
 
-```{admonition} Wie lautet die Lösungsstrategie für periodische Erregung?
+\begin{equation*}
+S_f(t) = \frac{1}{2} + \frac{2}{\pi}\left(\sin(t) + \frac{\sin(3t)}{3} +
+\frac{\sin(5t)}{5} + \ldots\right)
+\end{equation*}
+
+ein, die bis auf die Sprungstellen mit $f$ übereinstimmt. Nach dem
+Superpositionsprinzip dürfen wir für jeden Summanden der rechten
+Seite eine eigene partikuläre Lösung suchen und diese mit denselben Faktoren
+addieren. Für die Konstante $\frac{1}{2}$ ist $y_p = \frac{1}{4}$, denn dann ist
+$2y_p = \frac{1}{2}$. Für $\sin(kt)$ setzen wir wie in Kapitel 12.2
+$y_p = A\sin(kt) + B\cos(kt)$ an. Mit $y_p'' = -k^2\,y_p$ und
+$y_p' = kA\cos(kt) - kB\sin(kt)$ ergibt sich
+
+\begin{equation*}
+y_p'' + 3y_p' + 2y_p = \big((2 - k^2)A - 3kB\big)\sin(kt) +
+\big(3kA + (2 - k^2)B\big)\cos(kt) \stackrel{!}{=} \sin(kt).
+\end{equation*}
+
+Der Koeffizientenvergleich liefert ein lineares Gleichungssystem für $A$ und $B$
+mit der Determinante $N_k = (2 - k^2)^2 + 9k^2$, die immer positiv ist. Seine
+Lösung ist $A = \frac{2 - k^2}{N_k}$ und $B = -\frac{3k}{N_k}$. Für $k = 1$ ist
+$N_1 = 10$, und wir erhalten $\frac{1}{10}\big(\sin(t) - 3\cos(t)\big)$, das
+Zehntel der Lösung, die wir für die Störfunktion $10\sin(t)$ schon kennen. Für
+$k = 3$ ist $N_3 = 49 + 81 = 130$. Insgesamt ergibt sich
+
+\begin{equation*}
+y_p(t) = \frac{1}{4} + \frac{2}{\pi}\left(\frac{\sin(t) - 3\cos(t)}{10} -
+\frac{7\sin(3t) + 9\cos(3t)}{3 \cdot 130} + \ldots\right).
+\end{equation*}
+
+Dass wir unendlich viele partikuläre Lösungen auf diese Weise addieren dürfen,
+zeigt man in der Analysis. Die Summanden werden hier sehr schnell klein, wie wir
+im dritten Abschnitt sehen.
+
+```{admonition} Wie lösen wir eine DGL mit periodischer Störfunktion?
 :class: note
-Sei $F(t)$ eine periodische Erregerkraft mit der Fourierreihe
-
-\begin{equation*}
-F(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}
-\bigl(a_n\cos(n\omega_0 t) + b_n\sin(n\omega_0 t)\bigr).
-\end{equation*}
-
-Die vollständige Lösung der linearen ODE $m\,y'' + k\,y = F(t)$ ergibt sich
-in drei Schritten:
-
-1. **Fourierzerlegung:** Fourierkoeffizienten $a_n$ und $b_n$ der Erregerkraft
-   berechnen.
-2. **Komponentenweise Lösung:** Für jeden Term $a_n\cos(n\omega_0 t)$ und
-   $b_n\sin(n\omega_0 t)$ die partikuläre Lösung $y_{p,n}$ separat bestimmen
-   (Ansatz aus Kapitel 11).
-3. **Überlagerung:** Die Gesamtlösung ist $y_p(t) = \sum_{n} y_{p,n}(t)$,
-   ergänzt um die homogene Lösung $y_h$.
+1. Die Fourierreihe der Störfunktion aufstellen.
+2. Für jeden Summanden der Fourierreihe eine partikuläre Lösung mit dem Ansatz
+   vom Typ der rechten Seite bestimmen und dabei auf den Resonanzfall achten.
+3. Die partikulären Lösungen mit den Fourierkoeffizienten als Faktoren addieren
+   und die homogene Lösung ergänzen.
 ```
 
-Das ist kein neues Lösungsverfahren, sondern eine Kombination zweier bekannter
-Werkzeuge: der Fourieranalyse und des Ansatzes vom Typ der rechten Seite aus
-Kapitel 11. Die entscheidende Frage bei Schritt 2 ist dieselbe wie in Kapitel
-11: Liegt die Erregerfrequenz $n\omega_0$ in der Nähe der Eigenfrequenz
-$\omega_{\text{sys}}$?
+## Welche Schwingung trifft die Resonanz?
 
-## Welche Harmonische ist gefährlich?
-
-Wir kehren zur Kurbelwelle zurück. Die Grundfrequenz der Lagerkraft beträgt
-bei der Betriebsdrehzahl $1500~\text{min}^{-1}$ genau $f_0 = 25~\text{Hz}$,
-die zugehörige Kreisfrequenz ist
-$\omega_0 = 2\pi \cdot 25~\text{Hz} = 50\pi~\text{rad\,s}^{-1}$. Die $n$-te
-Harmonische hat die Kreisfrequenz $n\omega_0 = 50\pi\,n~\text{rad\,s}^{-1}$.
-
-Angenommen, das Pleuellager und die zugehörige Wellenbaugruppe haben die
-Eigenfrequenz $\omega_{\text{sys}} = 150\pi~\text{rad\,s}^{-1} \approx
-471~\text{rad\,s}^{-1}$, was einer Eigenfrequenz von $75~\text{Hz}$
-entspricht. Wir suchen die Ordnung $n$ der Harmonischen, bei der Resonanz droht:
+Jetzt lassen wir die Dämpfung weg und betrachten wie in Kapitel 12.3 die DGL
+$y'' + 9y = f(t)$ mit der Eigenkreisfrequenz $\omega_0 = 3$. Für die Konstante
+ist $y_p = \frac{1}{18}$, und für $\sin(kt)$ mit $k \neq 3$ kennen wir die
+partikuläre Lösung $\frac{\sin(kt)}{9 - k^2}$. Für $k = 3$ liegt der
+Resonanzfall vor, und die partikuläre Lösung ist $-\frac{t}{6}\cos(3t)$.
+Zusammen ergibt sich
 
 \begin{equation*}
-n\,\omega_0 = \omega_{\text{sys}}
-\quad \Rightarrow \quad
-n = \frac{\omega_{\text{sys}}}{\omega_0}
-= \frac{150\pi}{50\pi} = 3.
+y_p(t) = \frac{1}{18} + \frac{2}{\pi}\left(\frac{\sin(t)}{8} -
+\frac{t}{18}\cos(3t) - \frac{\sin(5t)}{80} - \frac{\sin(7t)}{280} - \ldots
+\right).
 \end{equation*}
 
-Die dritte Harmonische ($n = 3$) trifft die Eigenfrequenz des Lagers exakt.
-Aus der Fourierreihe der Rechteck-Lagerkraft wissen wir aus Abschnitt 12.4,
-dass $n = 3$ eine ungerade Zahl ist und damit ein nichtverschwindender
-Koeffizient vorliegt: $b_3 = 4/(3\pi)$. Die Amplitude dieser Harmonischen
-beträgt
+Die Grundschwingung der Rechteckfunktion hat die Kreisfrequenz $1$ und liegt
+weit von $\omega_0 = 3$ entfernt. *Trotzdem wachsen die Ausschläge über alle
+Grenzen?* Ja, denn in der Rechteckfunktion steckt auch die Schwingung
+$\frac{2}{3\pi}\sin(3t)$, und die trifft die Eigenkreisfrequenz genau. Der
+Summand $-\frac{t}{9\pi}\cos(3t)$ wächst mit $t$.
+
+Ganz anders verhält sich $y'' + 4y = f(t)$ mit $\omega_0 = 2$. Die Schwingung mit
+$k = 2$ würde hier eine Resonanz auslösen. In der Rechteckfunktion kommt sie aber
+nicht vor, denn $a_2$ und $b_2$ sind null. Alle Summanden haben die Form
+$\frac{\sin(kt)}{4 - k^2}$ mit ungeradem $k$, und es ergibt sich die beschränkte
+Lösung
 
 \begin{equation*}
-\hat{F}_3 = b_3 \cdot F_0 = \frac{4}{3\pi}\,F_0 \approx 0.42\,F_0,
+y_p(t) = \frac{1}{8} + \frac{2}{\pi}\left(\frac{\sin(t)}{3} -
+\frac{\sin(3t)}{15} - \frac{\sin(5t)}{105} - \ldots\right).
 \end{equation*}
 
-wobei $F_0$ die Amplitude der Rechteck-Lagerkraft ist. Bezogen auf die
-Grundschwingung mit $\hat{F}_1 = \frac{4}{\pi}\,F_0$ ist das exakt ein
-Drittel, wie wir es in Abschnitt 13.3 im Spektrum abgelesen haben. Das ist
-kein vernachlässigbarer Anteil.
+Die Abbildung zeigt für beide DGL die Lösung mit $y(0) = 0$ und $y'(0) = 0$. Für
+$y'' + 4y = f(t)$ können wir sie sogar direkt angeben. Auf $[0, \pi)$ ist
+$f = 1$, und $y = \frac{1}{4}\big(1 - \cos(2t)\big)$ erfüllt dort
+$y'' + 4y = \cos(2t) + 1 - \cos(2t) = 1$ mit $y(0) = 0$ und $y'(0) = 0$. Bei
+$t = \pi$ ist wieder $y = 0$ und $y' = \frac{1}{2}\sin(2\pi) = 0$. Auf
+$[\pi, 2\pi)$ ist $f = 0$, und die Lösung bleibt in Ruhe, bis die Störfunktion
+wieder einschaltet. Die Ausschläge liegen also immer zwischen $0$ und
+$\frac{1}{2}$.
 
-%```{figure} pics/chap13_sec04_fig01.svg
-%---
-%name: chap13_sec04_fig01
-%---
-%Frequenzspektrum der Rechteck-Lagerkraft: Die Balken zeigen die Amplituden
-%$\hat{F}_n$ der ersten Harmonischen. Die dritte Harmonische bei
-%$75~\text{Hz}$ trifft die Eigenfrequenz des Lagers (rot markiert).
-%(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
-%```
+```{figure} pics/rectangle_resonance.svg
+---
+name: rectangle_resonance
+width: 100%
+---
+Darstellung der Lösungen von $y'' + 4y = f(t)$ und $y'' + 9y = f(t)$ mit
+$y(0) = 0$, $y'(0) = 0$ für die Rechteckfunktion $f$.
+(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
+```
 
-Das Brisante an diesem Ergebnis: Die Resonanz droht nicht etwa nur in einem
-kurzen Übergangsmoment, sondern genau bei der Betriebsdrehzahl
-$1500~\text{min}^{-1}$, also im Dauerbetrieb. Aus Kapitel 11 wissen wir, was
-das bedeutet: Trifft die Erregerfrequenz die Eigenfrequenz, wächst die
-Schwingungsamplitude ohne Dämpfung unbegrenzt an. Konstruktiv gibt es zwei
-Auswege, die Sie in der Technischen Mechanik und der Maschinendynamik
-vertiefen werden: Entweder verschiebt man die Eigenfrequenz der
-Lagerbaugruppe durch Änderung von Steifigkeit oder Masse aus dem Bereich der
-starken Spektrallinien heraus, oder man führt gezielt Dämpfung ein, die die
-Resonanzamplitude begrenzt.
+```{admonition} Wann löst eine periodische Störfunktion eine Resonanz aus?
+:class: note
+Sei $g$ eine periodische Störfunktion mit der Kreisfrequenz $\omega$ und den
+Fourierkoeffizienten $a_k$, $b_k$. Die DGL $y'' + \omega_0^2\,y = g(t)$ hat
+unbeschränkt wachsende Lösungen, wenn $\omega_0 = k\omega$ für ein $k$ gilt, bei
+dem $a_k$ oder $b_k$ nicht null ist. Ob die Grundschwingung nahe an
+$\omega_0$ liegt, entscheidet also nicht allein.
+```
 
-*Und was passiert beim Hochlaufen der Kurbelwelle von null auf die
-Betriebsdrehzahl?* Bei einer Drehzahl $N$ in $\text{min}^{-1}$ beträgt die
-Grundfrequenz $f_0 = N/60$, und die $n$-te Harmonische trifft die
-Eigenfrequenz $75~\text{Hz}$, sobald $n \cdot N/60 = 75~\text{Hz}$ gilt, also
-bei den kritischen Drehzahlen
+## Was bleibt für große $t$ übrig?
 
-\begin{equation*}
-N_{\text{krit}} = \frac{4500}{n}~\text{min}^{-1},
-\qquad n = 1, 3, 5, 7, 9, \ldots
-\end{equation*}
+Zurück zur gedämpften DGL $y'' + 3y' + 2y = f(t)$. Ihre allgemeine Lösung ist
+$y = C_1e^{-t} + C_2e^{-2t} + y_p$. Die homogenen Lösungen klingen ab, schon bei
+$t = 2\pi$ ist $e^{-t} \approx 0.0019$. Egal mit welchen Anfangswerten wir
+starten, nach kurzer Zeit bleibt nur $y_p$ übrig. Diese Lösung ist periodisch mit
+derselben Periode $2\pi$ wie die Störfunktion und heißt
+**eingeschwungener Zustand**. Die Abbildung zeigt die Lösung mit $y(0) = 1$ und
+$y'(0) = 0$. Nach etwa einer Periode ist sie von $y_p$ nicht mehr zu
+unterscheiden.
 
-Nur die ungeraden $n$ zählen, weil die geraden Koeffizienten der
-Rechteck-Lagerkraft verschwinden. Beim Hochlauf werden also nacheinander die
-Drehzahlen $500~\text{min}^{-1}$ ($n = 9$), etwa $643~\text{min}^{-1}$
-($n = 7$) und $900~\text{min}^{-1}$ ($n = 5$) durchfahren, bevor das System
-bei $1500~\text{min}^{-1}$ ($n = 3$) in der Betriebsresonanz landet. Die
-Stärke dieser Zwischenresonanzen nimmt mit $1/n$ ab: Bei
-$500~\text{min}^{-1}$ regt die neunte Harmonische mit immerhin
-$\hat{F}_9 = \frac{4}{9\pi}\,F_0 \approx 0.14\,F_0$ an. In der Praxis heißt
-das: Der Hochlauf muss schnell genug durch diese Drehzahlbereiche geführt
-werden, damit die Amplituden klein bleiben, und die Betriebsdrehzahl selbst
-darf bei dieser Auslegung so nicht stehenbleiben.
+```{figure} pics/steady_state.svg
+---
+name: steady_state
+width: 100%
+---
+Darstellung der Rechteckfunktion $f$, der Lösung von
+$y'' + 3y' + 2y = f(t)$ mit $y(0) = 1$, $y'(0) = 0$ und des eingeschwungenen
+Zustands $y_p$.
+(Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
+```
 
-Die Fourierzerlegung liefert hier also mehr als nur eine mathematische
-Darstellung. Sie zeigt, bei welchen Betriebsdrehzahlen kritische
-Resonanzzustände auftreten können, und zwar nicht nur für die
-Grundschwingung, sondern für alle harmonischen Anteile der Erregerkraft.
-In der Maschinenakustik und der Rotordynamik ist genau diese Analyse der
-Ausgangspunkt für die konstruktive Auslegung.
+*Warum sieht $y_p$ so viel glatter aus als $f$?* Die Schwingung $A\sin(kt) +
+B\cos(kt)$ aus dem ersten Abschnitt hat die Amplitude
+$\sqrt{A^2 + B^2} = \frac{1}{\sqrt{N_k}}$. Multipliziert mit dem
+Fourierkoeffizienten $\frac{2}{k\pi}$ ergibt das die Amplituden $0.201$ für
+$k = 1$, $0.0186$ für $k = 3$ und $0.0046$ für $k = 5$. In der Rechteckfunktion
+ist die Schwingung mit $k = 3$ noch ein Drittel so stark wie die
+Grundschwingung, in $y_p$ nur noch etwa ein Elftel. Weil
+$N_k = k^4 + 5k^2 + 4$ wie $k^4$ wächst, werden die Koeffizienten von $y_p$ wie
+$\frac{1}{k^3}$ kleiner statt wie $\frac{1}{k}$. Die DGL dämpft also hohe
+Frequenzen besonders stark, und $y_p$ ist fast eine reine Schwingung um den
+Mittelwert $\frac{1}{4}$. Tatsächlich liegt $y_p$ zwischen etwa $0.04$ und
+$0.46$, also ungefähr bei $\frac{1}{4} \pm 0.2$.
 
-## Ausblick: Von der Reihe zur Transformation
+## Zusammenfassung und Ausblick
 
-Die Fourierreihe, in reeller wie in komplexer Form, setzt ein periodisches
-Signal voraus. Viele technische Signale sind aber nicht periodisch: ein
-einzelner Stoß beim Anfahren, das Ausschwingen nach einer Notabschaltung,
-ein einmaliger Lastwechsel. *Wie zerlegt man ein solches Signal in seine
-Frequenzanteile?*
-
-Die Antwort gibt die **Fouriertransformation**, die Verallgemeinerung der
-Fourierreihe auf nicht-periodische Signale. Die komplexe Darstellung aus
-Abschnitt 13.3 ist dafür der natürliche Ausgangspunkt: Aus der Summe über
-die diskreten Frequenzen $n\omega_0$ wird ein Integral über ein
-kontinuierliches Frequenzspektrum $\hat{f}(\omega)$. Die Fouriertransformation
-ist das zentrale Werkzeug der modernen Signalverarbeitung, von der
-Schwingungsdiagnose über die Bildverarbeitung bis zur Kommunikationstechnik.
-In den Lehrveranstaltungen Regelungstechnik und Signalverarbeitung werden Sie
-diese Methode systematisch vertiefen.
-
-## Zusammenfassung: Kapitel 12 und 13
-
-Mit diesem Abschnitt schließen wir das Thema Fourierreihen ab. Der Weg führte
-von der periodischen Funktion (12.1) über Grundschwingung und Oberschwingungen
-(12.2) zu den Euler-Fourier-Formeln (12.3) und den konkreten Rechenbeispielen
-(12.4). In Kapitel 13 haben wir Symmetrie als Rechenhilfsmittel genutzt (13.1),
-das Konvergenzverhalten und das Gibbssche Phänomen analysiert (13.2), die
-komplexe Darstellung samt Amplitudenspektrum entwickelt (13.3) und schließlich
-die Brücke zur erzwungenen Schwingung aus Kapitel 11 geschlagen (13.4).
-
-Das durchgängige Leitbeispiel der Kurbelwelle hat dabei gezeigt, wie dieselbe
-physikalische Fragestellung, nämlich die periodische Lagerkraft einer
-rotierenden Welle, alle mathematischen Konzepte motiviert und verbindet. In
-der Maschinenakustik, der Rotordynamik und der Regelungstechnik werden Sie
-diese Werkzeuge auf komplexere Systeme anwenden und um die Fourier- und
-Laplace-Transformation erweitern.
+Eine periodische Störfunktion zerlegen wir in ihre Fourierreihe und lösen die
+DGL für jeden Summanden einzeln. Nach dem Superpositionsprinzip ergibt die Summe
+eine partikuläre Lösung. Ohne Dämpfung löst jede Schwingung der Störfunktion,
+deren Kreisfrequenz die Eigenkreisfrequenz trifft, eine Resonanz aus. Bei
+$y'' + 9y$ war das die Schwingung mit $k = 3$, während $y'' + 4y$ beschränkt
+blieb, weil die Rechteckfunktion keine Schwingung mit $k = 2$ enthält. Mit
+Dämpfung bleibt für große $t$ nur der eingeschwungene Zustand übrig, und die
+hohen Frequenzen werden stark gedämpft. Viele Signale in der Technik sind
+allerdings gar nicht periodisch, etwa ein einzelner Stoß. Für sie wird aus der
+Fourierreihe die Fouriertransformation, bei der die Summe über die
+Kreisfrequenzen $k\omega$ zu einem Integral über alle Kreisfrequenzen wird. Ihr
+und der verwandten Laplace-Transformation begegnen wir in der Regelungstechnik
+und der Signalverarbeitung wieder.

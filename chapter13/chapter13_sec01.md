@@ -3,257 +3,257 @@ authors:
   - name: Simone Gramsch
 ---
 
-# 13.1 Periodische Funktionen und periodische Fortsetzung
+# 13.1 Periodische Funktionen
 
-```{admonition} Dieses Kapitel wird gerade überarbeitet
-:class: warning
-Das Skript wird gerade an den neuen Zeitplan angepasst. Dieses Kapitel ist
-rechtzeitig vor der zugehörigen Vorlesung fertig überarbeitet. Bis dahin können
-sich Aufbau und Inhalt noch ändern.
-```
-
-In Abschnitt 11.4 haben wir gesehen, dass eine rotierende Unwucht eine
-periodische Kraft erzeugt und das System bei Resonanz zum Verhängnis werden
-kann. Dort haben wir diese Kraft einfach als $F(t) = F_0\,\sin(\Omega t)$
-angesetzt. Jetzt treten wir einen Schritt zurück und fragen: *Was macht eine
-Funktion überhaupt periodisch, und wie beschreiben wir solche Funktionen
-präzise?* Als Leitbeispiel dient uns eine Kurbelwelle, die mit
-$n = 1500~\text{min}^{-1}$ dreht und dabei eine periodische Kraft auf ein
-Pleuellager ausübt. Dieses Szenario begleitet uns durch den gesamten Abschnitt.
+In Kapitel 12.3 haben wir die DGL $y'' + 9y = \sin(\omega_g x)$ gelöst. Ihre
+Störfunktion wiederholt sich nach einem festen Abstand immer wieder, sie ist
+periodisch. Viele periodische Vorgänge sind aber keine reine Sinusfunktion,
+etwa ein Signal, das regelmäßig ein- und ausgeschaltet wird. In diesem und den
+folgenden Kapiteln lernen wir, solche Funktionen aus Sinus- und
+Kosinusfunktionen zusammenzusetzen. Im Maschinenbau treten periodische
+Funktionen überall dort auf, wo sich etwas dreht oder hin und her bewegt, etwa
+bei Wellen, Kolben und Zahnrädern.
 
 ## Lernziele
 
 ```{admonition} Lernziele
 :class: attention
-* [ ] Sie können erklären, was eine **periodische Funktion** ist, und die
-  definierende Eigenschaft $f(t + T) = f(t)$ anwenden.
-* [ ] Sie kennen die Begriffe **Periode** $T$, **Kreisfrequenz**
-  $\omega_0 = 2\pi/T$ und **Amplitude** und können alle drei Größen aus
-  einer gegebenen Schwingung ablesen oder berechnen.
-* [ ] Sie können eine auf einem Intervall definierte Funktion **periodisch
-  fortsetzen** und den Funktionswert an einer beliebigen Stelle der
-  Fortsetzung ablesen.
+* [ ] Sie können prüfen, ob eine Funktion **periodisch** ist, und ihre
+  **Periode** angeben.
+* [ ] Sie können **Amplitude**, Periode und **Kreisfrequenz** einer Funktion
+  $A\sin(\omega t + \varphi)$ ablesen und mit $T = \frac{2\pi}{\omega}$
+  umrechnen.
+* [ ] Sie können eine auf einem Intervall gegebene Funktion **periodisch
+  fortsetzen** und ihre Werte an beliebigen Stellen bestimmen.
+* [ ] Sie können entscheiden, ob eine Funktion **gerade**, **ungerade** oder
+  keines von beiden ist.
+* [ ] Sie können Integrale über symmetrische Intervalle mit Hilfe der Symmetrie
+  vereinfachen.
 ```
 
-## Was macht eine Funktion periodisch?
+## Wann wiederholt sich eine Funktion?
 
-Wir beobachten die Kurbelwelle: Nach jeder vollständigen Umdrehung befindet
-sich der Kolben wieder in derselben Position, die Kraft auf das Lager hat
-wieder denselben Wert. Was auch immer in einer Umdrehung passiert, es
-wiederholt sich in der nächsten exakt genauso. Dieses Muster kennen wir aus
-dem Alltag: Der Stundenzeiger einer Uhr zeigt nach zwölf Stunden wieder auf
-dieselbe Position, eine Melodie kehrt nach einer bestimmten Anzahl von Takten
-zum Anfang zurück.
+Periodische Funktionen beschreiben meistens Vorgänge, die in der Zeit ablaufen.
+Deshalb nennen wir die Variable ab jetzt $t$ statt $x$. Den Graphen von
+$\sin(t)$ kennen wir: Nach $2\pi$ wiederholt er sich, denn es gilt
+$\sin(t + 2\pi) = \sin(t)$ für alle $t$. Bei $\sin(2t)$ geht es schneller.
+Verschieben wir $t$ um $\pi$, so ist
 
-Das entscheidende Merkmal ist der feste Abstand, nach dem sich die
-Funktionswerte wiederholen. Wir nennen diesen Abstand die **Periode** und
-bezeichnen sie mit $T$.
+\begin{equation*}
+\sin\big(2(t + \pi)\big) = \sin(2t + 2\pi) = \sin(2t).
+\end{equation*}
+
+Der Graph von $\sin(2t)$ wiederholt sich also schon nach $\pi$. Natürlich
+wiederholt er sich dann auch nach $2\pi$, $3\pi$ und jedem anderen Vielfachen
+von $\pi$, aber $\pi$ ist der kleinste solche Abstand.
 
 ```{admonition} Was ist ... eine periodische Funktion?
 :class: note
-Eine Funktion $f$ heißt **periodisch** mit der **Periode** $T > 0$, wenn für
-alle $t$ gilt:
+Eine Funktion $f: \mathbb{R} \to \mathbb{R}$ heißt **periodisch**, wenn es eine
+Zahl $T > 0$ gibt mit
 
 \begin{equation*}
-f(t + T) = f(t).
+f(t + T) = f(t) \quad \text{für alle } t \in \mathbb{R}.
 \end{equation*}
 
-Der kleinste solche Wert $T$ heißt **Grundperiode** oder einfach die Periode
-von $f$.
+Die kleinste solche Zahl $T$ heißt **Periode** von $f$. Mit $T$ gilt auch
+$f(t + nT) = f(t)$ für alle ganzen Zahlen $n \in \mathbb{Z}$.
 ```
 
-Wenden wir das auf die Kurbelwelle an. Die Drehzahl $n = 1500~\text{min}^{-1}$
-bedeutet, dass die Welle in einer Minute $1500$ vollständige Umdrehungen
-ausführt. Die Zeit für eine einzige Umdrehung ist damit
+Was passiert, wenn wir zwei periodische Funktionen addieren? Wir betrachten
+$f(t) = \sin(2t) + \cos(t)$. Der erste Summand wiederholt sich nach $\pi$, der
+zweite erst nach $2\pi$. Nach $2\pi$ sind beide wieder am Anfang, also ist
+$f(t + 2\pi) = f(t)$ und $f$ ist periodisch. *Reicht vielleicht schon $\pi$?*
+Wir setzen ein und erhalten
+$f(t + \pi) = \sin(2t + 2\pi) + \cos(t + \pi) = \sin(2t) - \cos(t)$. Das stimmt
+nicht für alle $t$ mit $f(t)$ überein, etwa ist $f(0) = 1$, aber
+$f(\pi) = -1$. Die Periode von $f$ ist also $2\pi$. Eine Funktion wie
+$t^2 + 1$ ist dagegen nicht periodisch, denn sie wächst für große $t$ über alle
+Grenzen und kann ihre Werte nicht wiederholen.
 
-\begin{equation*}
-T = \frac{1}{n} = \frac{1}{1500~\text{min}^{-1}} = \frac{1}{25~\text{s}^{-1}}
-= 0.04~\text{s} = 40~\text{ms}.
-\end{equation*}
+Eine Sinusfunktion beschreiben wir durch drei Kenngrößen. Die Funktion
+$f(t) = 3\sin(2t)$ schwankt zwischen $-3$ und $3$, ihr größter Ausschlag ist
+also $3$. Ihre Periode ist $\pi$, wie wir eben gesehen haben. Auf einem
+Intervall der Länge $2\pi$ führt sie deshalb genau zwei volle Schwingungen aus,
+und das ist der Faktor $2$ vor dem $t$. Allgemein wächst das Argument von
+$\sin(\omega t)$ um $2\pi$, wenn $t$ um $\frac{2\pi}{\omega}$ wächst.
 
-Die Kraft auf das Lager hat also die Periode $T = 40~\text{ms}$. Das heißt
-konkret: Wenn wir den Kraftverlauf bei $t = 0$ kennen, dann ist der Kraftwert
-bei $t = 40~\text{ms}$ identisch, bei $t = 80~\text{ms}$ wieder identisch, und
-so weiter. Wir prüfen die Definitionsbedingung: $f(t + 0.04~\text{s}) = f(t)$
-für alle $t$. Jede Kurve, die den Kolbenhub korrekt modelliert, muss diese
-Gleichung erfüllen.
-
-## Wie liest man Kreisfrequenz und Amplitude ab?
-
-Die Periode $T$ ist eine natürliche Kenngröße, wenn wir an der Zeit denken.
-In der Schwingungslehre und der Regelungstechnik arbeitet man jedoch häufig
-lieber mit der **Kreisfrequenz** $\omega_0$, weil sie direkt in den Argumenten
-von Sinus- und Kosinusfunktionen auftaucht. Wir erinnern uns an Kapitel 11:
-Dort erschien $\omega_0 = \sqrt{k/m}$ als Eigenfrequenz des Feder-Masse-Systems.
-*Wie hängt diese Größe mit der Periode zusammen?*
-
-Eine Sinusfunktion der Form $\sin(\omega_0 t)$ durchläuft genau dann einen
-vollständigen Schwingungszyklus, wenn das Argument $\omega_0 t$ den Wert $2\pi$
-erreicht. Das geschieht zum Zeitpunkt $t = T$, also wenn $\omega_0 \cdot T =
-2\pi$ gilt. Auflösen nach $\omega_0$ liefert die Formel.
-
-```{admonition} Was sind ... Kreisfrequenz und Amplitude?
+```{admonition} Was sind ... Amplitude und Kreisfrequenz?
 :class: note
-Für eine periodische Schwingung mit Periode $T$ ist die **Kreisfrequenz**
+Für $A > 0$ und $\omega > 0$ hat die Funktion
 
 \begin{equation*}
-\omega_0 = \frac{2\pi}{T}.
+f(t) = A\sin(\omega t + \varphi)
 \end{equation*}
 
-Die **Amplitude** $\hat{f}$ ist der maximale Betrag, den die Funktion annimmt:
-
-\begin{equation*}
-\hat{f} = \max_{t} |f(t)|.
-\end{equation*}
-
-Die Einheit der Kreisfrequenz ist $\text{rad}\,\text{s}^{-1}$, also Radiant
-pro Sekunde.
+die **Amplitude** $A$ und die Periode $T = \frac{2\pi}{\omega}$. Die Zahl
+$\omega = \frac{2\pi}{T}$ heißt **Kreisfrequenz**. Sie gibt an, wie viele
+Schwingungen in ein Intervall der Länge $2\pi$ passen. Die Zahl $\varphi$
+verschiebt den Graphen nach links oder rechts und ändert weder Amplitude noch
+Periode. Dasselbe gilt für $A\cos(\omega t + \varphi)$. Auch bei jeder anderen
+periodischen Funktion mit Periode $T$ nennen wir $\omega = \frac{2\pi}{T}$ ihre
+Kreisfrequenz.
 ```
 
-Für unsere Kurbelwelle mit $T = 40~\text{ms} = 0.04~\text{s}$ ergibt sich
+Für $f(t) = 3\sin(2t)$ lesen wir die Amplitude $A = 3$ und die Kreisfrequenz
+$\omega = 2$ ab. Die Periode ist $T = \frac{2\pi}{2} = \pi$. Zur Probe setzen wir
+ein und erhalten $f(t + \pi) = 3\sin(2t + 2\pi) = 3\sin(2t) = f(t)$. Die
+Abbildung zeigt die Amplitude als größten Ausschlag und die Periode als Abstand
+zweier benachbarter Maxima. Jetzt können wir auch die Zahlen aus Kapitel 12
+deuten. Die homogenen Lösungen $\cos(3x)$ und $\sin(3x)$ von $y'' + 9y = 0$
+haben die Kreisfrequenz $\omega_0 = 3$, und die Störfunktion
+$\sin(\omega_g x)$ hat die Kreisfrequenz $\omega_g$. Die Resonanz mit immer
+größeren Ausschlägen trat genau dann auf, wenn beide Kreisfrequenzen gleich
+waren.
 
-\begin{equation*}
-\omega_0 = \frac{2\pi}{0.04~\text{s}} = 50\pi~\text{rad\,s}^{-1}
-\approx 157.1~\text{rad\,s}^{-1}.
-\end{equation*}
-
-Modellieren wir den Kolbenhub vereinfacht als $f(t) = 3\,\sin(\omega_0 t)$ mit
-der Hubhöhe in Zentimetern, dann beträgt die Amplitude $\hat{f} = 3~\text{cm}$.
-Der maximale Ausschlag des Kolbens aus der Mittellage beträgt also $3~\text{cm}$
-nach oben und $3~\text{cm}$ nach unten.
-
-Zur Kontrolle setzen wir $\omega_0 = 50\pi~\text{rad\,s}^{-1}$ und $T =
-0.04~\text{s}$ in die Definitionsbedingung ein:
-
-\begin{equation*}
-f(t + T) = 3\,\sin\!\bigl(50\pi\,(t + 0.04)\bigr)
-= 3\,\sin(50\pi\,t + 2\pi)
-= 3\,\sin(50\pi\,t)
-= f(t). \quad \checkmark
-\end{equation*}
-
-Der Term $2\pi$ im Argument verschiebt die Sinusfunktion um genau einen vollen
-Umlauf, der Funktionswert bleibt unverändert.
-
-```{figure} pics/chap12_sec01_fig01.svg
+```{figure} pics/sine_amplitude_period.svg
 ---
-name: chap12_sec01_fig01
+name: sine_amplitude_period
 ---
-Kolbenhub $f(t) = 3\,\sin(50\pi\,t)$ über zwei Perioden. Die Periode
-$T = 40~\text{ms}$ und die Amplitude $\hat{f} = 3~\text{cm}$ sind
-eingezeichnet.
+Darstellung von $f(t) = 3\sin(2t)$ mit Amplitude und Periode.
 (Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
 ```
 
-## Wie setzt man eine Funktion periodisch fort?
+## Wie setzen wir eine Funktion periodisch fort?
 
-In der Messtechnik und der Signalverarbeitung nehmen wir ein Signal oft nur
-über ein einziges Zeitfenster auf, beispielsweise genau eine Umdrehung der
-Kurbelwelle, also das Intervall $[0,\, T]$. Das Messgerät liefert uns eine
-Funktion $g$, die nur auf diesem Intervall definiert ist. *Was tun wir, wenn
-wir den Signalwert zu einem Zeitpunkt außerhalb des Messfensters benötigen?*
+Oft kennen wir eine Funktion nur auf einem Intervall und wissen, dass sie sich
+danach wiederholt. Als Beispiel nehmen wir ein Signal, das abwechselnd für die
+Dauer $\pi$ aus- und eingeschaltet ist. Auf dem Intervall $[-\pi, \pi)$ der
+Länge $2\pi$ beschreiben wir es durch
 
-Die Antwort liegt auf der Hand: Wir verlängern die Funktion, indem wir das
-Muster aus $[0, T]$ immer wieder nach rechts und nach links aneinanderhängen.
-Das nennt man die **periodische Fortsetzung** von $g$.
+\begin{equation*}
+f(t) = \begin{cases} 0, & -\pi \leq t < 0, \\ 1, & \phantom{-}0 \leq t < \pi.
+\end{cases}
+\end{equation*}
+
+Außerhalb dieses Intervalls soll sich das Muster mit der Periode $T = 2\pi$
+wiederholen, also $f(t + 2\pi) = f(t)$. Diese Funktion nennen wir die
+**Rechteckfunktion**. Sie begleitet uns durch das ganze Kapitel.
+
+*Welchen Wert hat $f$ an der Stelle $t = 7$?* Die Stelle liegt nicht in
+$[-\pi, \pi)$, denn $\pi \approx 3.14$. Wir ziehen deshalb die Periode ab und
+erhalten $7 - 2\pi \approx 0.72$. Diese Zahl liegt in $[0, \pi)$, also ist
+$f(7) = f(7 - 2\pi) = 1$. Bei $t = 10$ müssen wir zweimal abziehen. Nach dem
+ersten Mal ist $10 - 2\pi \approx 3.72$, und das ist noch größer als $\pi$.
+Nach dem zweiten Mal ist $10 - 4\pi \approx -2.57$, und diese Zahl liegt in
+$[-\pi, 0)$. Also ist $f(10) = 0$. Bei negativen Stellen addieren wir die
+Periode, etwa ist $-4 + 2\pi \approx 2.28$ und damit $f(-4) = 1$.
 
 ```{admonition} Was ist ... die periodische Fortsetzung?
 :class: note
-Sei $g$ eine Funktion, die auf dem Intervall $[0, T)$ definiert ist. Die
-**periodische Fortsetzung** von $g$ mit der Periode $T$ ist die Funktion
-$\tilde{g}$, die für jedes $t \in \mathbb{R}$ durch
+Sei $g$ eine Funktion auf einem Intervall $[a, a + T)$ der Länge $T > 0$. Die
+**periodische Fortsetzung** von $g$ ist die Funktion
 
 \begin{equation*}
-\tilde{g}(t) = g(t - k \cdot T)
+f(t) = g(t - nT),
 \end{equation*}
 
-definiert wird, wobei $k \in \mathbb{Z}$ die eindeutig bestimmte ganze Zahl
-ist, für die $t - k \cdot T \in [0, T)$ gilt.
+bei der wir die ganze Zahl $n$ so wählen, dass $t - nT$ in $[a, a + T)$ liegt.
+Sie stimmt auf $[a, a + T)$ mit $g$ überein und erfüllt $f(t + T) = f(t)$ für
+alle $t$. Kurz schreiben wir dafür $f(t + nT) = f(t)$ mit $n \in \mathbb{Z}$.
 ```
 
-Die Berechnung des richtigen $k$ funktioniert so: Wir suchen dasjenige
-ganzzahlige Vielfache von $T$, das wir von $t$ subtrahieren müssen, damit das
-Ergebnis im Grundintervall $[0, T)$ landet. Das entspricht der ganzzahligen
-Division von $t$ durch $T$, also
+Bei der Rechteckfunktion ist $a = -\pi$ und $T = 2\pi$, und für $t = 10$ haben
+wir oben $n = 2$ gewählt. *Warum ist das Intervall rechts offen?* Nehmen wir
+den Rand $\pi$ dazu und setzen dort wie auf $[0, \pi)$ den Wert $1$, so
+widerspricht das der Periodizität. Aus $f(\pi) = f(\pi - 2\pi) = f(-\pi)$ folgt
+nämlich $f(\pi) = 0$. Mit einem halboffenen Intervall bekommt jede Stelle genau
+einen Wert. In der Abbildung markiert ein voller Punkt einen Wert, der dazugehört,
+und ein leerer Punkt einen, der nicht dazugehört.
 
-\begin{equation*}
-k = \left\lfloor \frac{t}{T} \right\rfloor,
-\end{equation*}
-
-wobei $\lfloor \cdot \rfloor$ die Abrundungsfunktion bezeichnet.
-
-Konkret: Angenommen, die Messkurve des Kolbenhubs ist auf $[0, 40~\text{ms})$
-durch
-
-\begin{equation*}
-g(t) = 3\,\sin\!\left(\frac{2\pi}{T}\,t\right) + 0.5\,\sin\!\left(\frac{4\pi}{T}\,t\right),
-\quad t \in [0,\, 40~\text{ms}),
-\end{equation*}
-
-gegeben. Wir berechnen jetzt den Wert der periodischen Fortsetzung an zwei
-Stellen außerhalb des Messfensters.
-
-**Stelle $t_1 = 95~\text{ms}$:** Wir dividieren $95~\text{ms}$ durch
-$T = 40~\text{ms}$:
-
-\begin{equation*}
-\frac{t_1}{T} = \frac{95}{40} = 2.375
-\qquad \Rightarrow \qquad
-k = \lfloor 2.375 \rfloor = 2.
-\end{equation*}
-
-Der reduzierte Zeitpunkt ist $t_1 - 2 \cdot T = 95~\text{ms} - 80~\text{ms}
-= 15~\text{ms}$. Dieser Wert liegt in $[0, 40~\text{ms})$, also gilt
-
-\begin{equation*}
-\tilde{g}(95~\text{ms}) = g(15~\text{ms}).
-\end{equation*}
-
-**Stelle $t_2 = -15~\text{ms}$:** Hier liegt $t_2$ links vom Messfenster:
-
-\begin{equation*}
-\frac{t_2}{T} = \frac{-15}{40} = -0.375
-\qquad \Rightarrow \qquad
-k = \lfloor -0.375 \rfloor = -1.
-\end{equation*}
-
-Der reduzierte Zeitpunkt ist $t_2 - (-1) \cdot T = -15~\text{ms} +
-40~\text{ms} = 25~\text{ms}$. Dieser Wert liegt in $[0, 40~\text{ms})$, also
-
-\begin{equation*}
-\tilde{g}(-15~\text{ms}) = g(25~\text{ms}).
-\end{equation*}
-
-Zur Kontrolle prüfen wir, ob $\tilde{g}$ tatsächlich periodisch ist:
-
-\begin{equation*}
-\tilde{g}(t_2 + T) = \tilde{g}(-15~\text{ms} + 40~\text{ms})
-= \tilde{g}(25~\text{ms}) = g(25~\text{ms}) = \tilde{g}(t_2). \quad \checkmark
-\end{equation*}
-
-```{figure} pics/chap12_sec01_fig02.svg
+```{figure} pics/rectangle_continuation.svg
 ---
-name: chap12_sec01_fig02
+name: rectangle_continuation
 width: 100%
 ---
-Periodische Fortsetzung der Messkurve $g$ über mehrere Perioden. Die
-Grundperiode $[0, T)$ ist gelb hinterlegt. Die Auswertungsstellen
-$t_1 = 95~\text{ms}$ und $t_2 = -15~\text{ms}$ sind markiert und auf ihre
-reduzierten Zeitpunkte im Grundintervall zurückgeführt.
+Darstellung der periodisch fortgesetzten Rechteckfunktion mit dem
+Grundintervall $[-\pi, \pi)$ und der Stelle $t = 7$.
 (Quelle: eigene Abbildung; Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))
 ```
 
+## Wann ist eine Funktion gerade oder ungerade?
+
+Der Graph von $\cos(t)$ ist spiegelsymmetrisch zur $y$-Achse, denn es gilt
+$\cos(-t) = \cos(t)$. Dasselbe gilt für $t^2$. Der Graph von $\sin(t)$ ist
+dagegen punktsymmetrisch zum Ursprung, denn es gilt $\sin(-t) = -\sin(t)$.
+Dasselbe gilt für $t^3$. Weil die Beispiele $t^2$ und $t^3$ gerade und ungerade
+Exponenten haben, tragen diese Symmetrien die folgenden Namen.
+
+```{admonition} Was sind ... gerade und ungerade Funktionen?
+:class: note
+Eine Funktion $f$ heißt **gerade**, wenn $f(-t) = f(t)$ für alle $t$ gilt. Ihr
+Graph ist spiegelsymmetrisch zur $y$-Achse.
+
+Eine Funktion $f$ heißt **ungerade**, wenn $f(-t) = -f(t)$ für alle $t$ gilt.
+Ihr Graph ist punktsymmetrisch zum Ursprung.
+```
+
+Für eine ungerade Funktion folgt aus $f(-0) = -f(0)$ sofort $f(0) = 0$. Bei
+Produkten verhalten sich die Symmetrien wie Vorzeichen. Für $f(t) = t^2\sin(t)$
+ist zum Beispiel
+
+\begin{equation*}
+f(-t) = (-t)^2\sin(-t) = -t^2\sin(t) = -f(t).
+\end{equation*}
+
+Das Produkt einer geraden und einer ungeraden Funktion ist also ungerade, so wie
+das Produkt von $+1$ und $-1$ negativ ist. Ebenso ist das Produkt zweier gerader
+oder zweier ungerader Funktionen gerade, etwa $t \cdot \sin(t)$. Diese Regeln
+brauchen wir gleich beim Integrieren.
+
+*Was nützt uns die Symmetrie beim Integrieren?* Bei einer ungeraden Funktion
+liegt die Fläche links der $y$-Achse genau gespiegelt unter der $t$-Achse, wenn
+sie rechts darüber liegt, und umgekehrt. Über ein symmetrisches Intervall
+$[-a, a]$ heben sich beide Teile auf. Bei einer geraden Funktion sind beide
+Teile gleich, und wir können das halbe Intervall verdoppeln.
+
+```{admonition} Wie hilft Symmetrie beim Integrieren?
+:class: note
+Für $a > 0$ gilt
+
+\begin{equation*}
+\int_{-a}^{a} f(t)\,dt = 0, \quad \text{wenn } f \text{ ungerade ist}, \qquad
+\int_{-a}^{a} f(t)\,dt = 2\int_{0}^{a} f(t)\,dt, \quad \text{wenn } f
+\text{ gerade ist}.
+\end{equation*}
+```
+
+Damit ist $\int_{-\pi}^{\pi} t^2\sin(t)\,dt = 0$, ganz ohne zweimalige partielle
+Integration. Für die gerade Funktion $t^2$ ist
+$\int_{-1}^{1} t^2\,dt = 2\int_0^1 t^2\,dt = 2 \cdot \frac{1}{3} = \frac{2}{3}$,
+und das bestätigt die direkte Rechnung
+$\big[\frac{t^3}{3}\big]_{-1}^{1} = \frac{1}{3} + \frac{1}{3}$.
+
+Und die Rechteckfunktion? Es ist $f(-1) = 0$, aber $f(1) = 1$. Damit gilt weder
+$f(-1) = f(1)$ noch $f(-1) = -f(1)$, und $f$ ist weder gerade noch ungerade.
+Verschieben wir den Graphen aber um $\frac{1}{2}$ nach unten, so nimmt
+$h(t) = f(t) - \frac{1}{2}$ auf $(-\pi, 0)$ den Wert $-\frac{1}{2}$ und auf
+$(0, \pi)$ den Wert $\frac{1}{2}$ an. Außerhalb der Sprungstellen
+$0, \pm\pi, \pm 2\pi, \ldots$ gilt also $h(-t) = -h(t)$. An den Sprungstellen
+selbst stimmt das nicht, denn $h(0) = \frac{1}{2}$ ist nicht null. Einzelne
+Punkte ändern aber kein Integral, und deshalb dürfen wir $h$ beim Integrieren
+wie eine ungerade Funktion behandeln. Es folgt
+
+\begin{equation*}
+\int_{-\pi}^{\pi} f(t)\,dt
+= \int_{-\pi}^{\pi} \frac{1}{2}\,dt + \int_{-\pi}^{\pi} h(t)\,dt
+= \pi + 0 = \pi.
+\end{equation*}
+
+Die direkte Rechnung bestätigt das, denn $f$ ist nur auf $[0, \pi)$ von null
+verschieden, und dort ist $\int_0^{\pi} 1\,dt = \pi$.
+
 ## Zusammenfassung und Ausblick
 
-In diesem Abschnitt haben wir die drei grundlegenden Kenngrößen einer
-periodischen Funktion kennengelernt: die Periode $T$, die Kreisfrequenz
-$\omega_0 = 2\pi/T$ und die Amplitude $\hat{f}$. Außerdem haben wir gesehen,
-wie man eine auf einem Intervall gemessene Funktion durch periodische
-Fortsetzung auf die gesamte Zeitachse ausdehnt. Das Kurbelwellen-Beispiel hat
-dabei gezeigt, dass sich alle drei Größen direkt aus technischen Angaben wie
-der Drehzahl ablesen lassen.
-
-Reale Signale wie der Kolbenhub einer Kurbelwelle sind selten eine reine
-Sinusfunktion. In Abschnitt 12.2 werden wir sehen, dass sich solche Signale
-aus mehreren Schwingungen unterschiedlicher Frequenz zusammensetzen, und wir
-lernen die Begriffe Grundschwingung und Oberschwingung kennen.
+Eine periodische Funktion wiederholt sich nach ihrer Periode $T$. Bei
+$A\sin(\omega t + \varphi)$ lesen wir die Amplitude $A$ und die Kreisfrequenz
+$\omega$ ab, und es gilt $T = \frac{2\pi}{\omega}$. Eine Funktion auf einem
+Intervall der Länge $T$ setzen wir periodisch fort, indem wir das Muster immer
+wieder aneinanderhängen. Gerade und ungerade Funktionen erkennen wir an
+$f(-t) = \pm f(t)$, und über symmetrische Intervalle vereinfacht die Symmetrie
+das Integrieren. Die Rechteckfunktion ist weder gerade noch ungerade, wird es
+aber nach einer Verschiebung um $\frac{1}{2}$ bis auf die Sprungstellen. Im
+nächsten Kapitel setzen wir
+Sinus- und Kosinusfunktionen mit verschiedenen Kreisfrequenzen zusammen. *Kann
+eine Summe glatter Schwingungen eine Funktion mit Sprüngen wie die
+Rechteckfunktion annähern?*

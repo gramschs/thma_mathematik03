@@ -1,0 +1,126 @@
+\documentclass[11pt]{standalone}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\usepackage{libertinus}
+\usepackage{pgf,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\definecolor{my_darkgray}{HTML}{484949}
+\definecolor{my_lightgray}{HTML}{F3F4F4}
+\definecolor{my_darkblue}{HTML}{005A94}
+\definecolor{my_lightblue}{HTML}{CCDEE9}
+\definecolor{my_yellow}{HTML}{FFEC7F}
+\definecolor{my_red}{HTML}{E60000}
+\definecolor{my_orange}{HTML}{E87846}
+
+\begin{document}
+\begin{tikzpicture}[
+    show background rectangle,
+    background rectangle/.style={fill=my_lightgray, rounded corners=8pt},
+    inner frame sep=0.8cm
+]
+% ---------------------------------------------------------------
+%  Die Funktion t auf [0, pi) (dunkelblau, Intervall gelb) und drei
+%  Fortsetzungen (rot) auf [-2pi, 2pi]:
+%  oben:  gerade Fortsetzung, Dreieck d(t) = |t|, Periode 2pi
+%  Mitte: ungerade Fortsetzung, Saegezahn s(t) = t auf [-pi, pi)
+%  unten: periodische Fortsetzung mit Periode pi
+%  Volle Punkte: Randpunkt gehoert dazu, leere Punkte: nicht.
+%  axis equal weggelassen: Bei gleicher Skalierung waeren die drei
+%  Teilbilder zusammen sehr hoch.
+% ---------------------------------------------------------------
+\begin{axis}[
+    name=even,
+    axis lines = center,
+    xlabel = {$t$},
+    ylabel = {$d(t)$},
+    grid = both,
+    axis line style={thick},
+    width=14cm, height=4.6cm,
+    xmin=-7.0, xmax=7.2,
+    ymin=-0.6, ymax=4.0,
+    xtick={-6.2832, -3.1416, 3.1416, 6.2832},
+    xticklabels={$-2\pi$, $-\pi$, $\pi$, $2\pi$},
+    ytick={3.1416},
+    yticklabels={$\pi$},
+    title={gerade Fortsetzung},
+    title style={font=\small},
+    clip=false,
+]
+\fill[my_yellow, opacity=0.6]
+    (axis cs:0, -0.6) rectangle (axis cs:3.1416, 4.0);
+\draw[my_red, very thick] (axis cs:-6.2832,0) -- (axis cs:-3.1416,3.1416) -- (axis cs:0,0);
+\draw[my_red, very thick] (axis cs:3.1416,3.1416) -- (axis cs:6.2832,0);
+\draw[my_darkblue, ultra thick] (axis cs:0,0) -- (axis cs:3.1416,3.1416);
+\end{axis}
+\begin{axis}[
+    name=odd,
+    at={(even.south)}, anchor=north, yshift=-1.3cm,
+    axis lines = center,
+    xlabel = {$t$},
+    ylabel = {$s(t)$},
+    grid = both,
+    axis line style={thick},
+    width=14cm, height=4.6cm,
+    xmin=-7.0, xmax=7.2,
+    ymin=-4.0, ymax=4.0,
+    xtick={-6.2832, -3.1416, 3.1416, 6.2832},
+    xticklabels={$-2\pi$, $-\pi$, $\pi$, $2\pi$},
+    ytick={-3.1416, 3.1416},
+    yticklabels={$-\pi$, $\pi$},
+    title={ungerade Fortsetzung},
+    title style={font=\small},
+    clip=false,
+]
+\fill[my_yellow, opacity=0.6]
+    (axis cs:0, -4.0) rectangle (axis cs:3.1416, 4.0);
+\draw[my_red, very thick] (axis cs:-6.2832,0.0000) -- (axis cs:-3.1416,3.1416);
+\draw[my_red, thick, fill=my_lightgray] (axis cs:-3.1416,3.1416) circle (2.2pt);
+\draw[my_red, very thick] (axis cs:-3.1416,-3.1416) -- (axis cs:0.0000,0.0000);
+\fill[my_red] (axis cs:-3.1416,-3.1416) circle (2.2pt);
+\draw[my_darkblue, ultra thick] (axis cs:0.0000,0.0000) -- (axis cs:3.1416,3.1416);
+\draw[my_darkblue, thick, fill=my_lightgray] (axis cs:3.1416,3.1416) circle (2.2pt);
+\draw[my_red, very thick] (axis cs:3.1416,-3.1416) -- (axis cs:6.2832,0.0000);
+\fill[my_red] (axis cs:3.1416,-3.1416) circle (2.2pt);
+\end{axis}
+\begin{axis}[
+    name=per,
+    at={(odd.south)}, anchor=north, yshift=-1.3cm,
+    axis lines = center,
+    xlabel = {$t$},
+    ylabel = {$y$},
+    grid = both,
+    axis line style={thick},
+    width=14cm, height=4.6cm,
+    xmin=-7.0, xmax=7.2,
+    ymin=-0.6, ymax=4.0,
+    xtick={-6.2832, -3.1416, 3.1416, 6.2832},
+    xticklabels={$-2\pi$, $-\pi$, $\pi$, $2\pi$},
+    ytick={3.1416},
+    yticklabels={$\pi$},
+    title={periodische Fortsetzung mit Periode $\pi$},
+    title style={font=\small},
+    clip=false,
+]
+\fill[my_yellow, opacity=0.6]
+    (axis cs:0, -0.6) rectangle (axis cs:3.1416, 4.0);
+\draw[my_red, very thick] (axis cs:-6.2832,0.0000) -- (axis cs:-3.1416,3.1416);
+\fill[my_red] (axis cs:-6.2832,0.0000) circle (2.2pt);
+\draw[my_red, thick, fill=my_lightgray] (axis cs:-3.1416,3.1416) circle (2.2pt);
+\draw[my_red, very thick] (axis cs:-3.1416,0.0000) -- (axis cs:0.0000,3.1416);
+\fill[my_red] (axis cs:-3.1416,0.0000) circle (2.2pt);
+\draw[my_red, thick, fill=my_lightgray] (axis cs:0.0000,3.1416) circle (2.2pt);
+\draw[my_red, very thick] (axis cs:3.1416,0.0000) -- (axis cs:6.2832,3.1416);
+\fill[my_red] (axis cs:3.1416,0.0000) circle (2.2pt);
+\draw[my_red, thick, fill=my_lightgray] (axis cs:6.2832,3.1416) circle (2.2pt);
+\draw[my_darkblue, ultra thick] (axis cs:0.0000,0.0000) -- (axis cs:3.1416,3.1416);
+\fill[my_darkblue] (axis cs:0.0000,0.0000) circle (2.2pt);
+\draw[my_darkblue, thick, fill=my_lightgray] (axis cs:3.1416,3.1416) circle (2.2pt);
+\end{axis}
+\end{tikzpicture}
+\end{document}
